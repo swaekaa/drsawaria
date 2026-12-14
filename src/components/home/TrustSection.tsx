@@ -33,7 +33,7 @@ export function TrustSection() {
   return (
     <section
       aria-label="Practice highlights"
-      className="border-y border-border bg-surface"
+      className="border-y border-primary/20 bg-primary text-white"
     >
       <Container className="py-8 sm:py-10">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
@@ -45,14 +45,14 @@ export function TrustSection() {
                 delay={idx * 0.05}
                 className="flex items-start gap-3.5"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-secondary/50 bg-background text-primary">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-accent">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div className="space-y-0.5">
-                  <h2 className="font-sans text-sm font-semibold text-foreground">
+                  <h2 className="font-sans text-sm font-semibold text-white">
                     {item.title}
                   </h2>
-                  <p className="text-xs leading-relaxed text-muted">
+                  <p className="text-xs leading-relaxed text-white/75">
                     {item.subtitle}
                   </p>
                 </div>

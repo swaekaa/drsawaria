@@ -41,52 +41,65 @@ export function Specialities() {
         />
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {verifiedSpecialities.map((item, idx) => (
-            <Reveal key={item.id} delay={idx * 0.05}>
-              <article className="group flex h-full flex-col justify-between rounded-2xl border border-border bg-background/65 p-6 transition-colors duration-200 hover:border-secondary hover:bg-surface">
-                <div className="space-y-4">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-secondary/50 bg-surface text-primary transition-colors group-hover:bg-primary group-hover:text-white">
-                    <SpecialityIcon name={item.iconName} />
+          {verifiedSpecialities.map((item, idx) => {
+            const isWarm = idx % 2 === 1;
+            return (
+              <Reveal key={item.id} delay={idx * 0.05}>
+                <article
+                  className={`group flex h-full flex-col justify-between rounded-2xl border border-border border-t-2 bg-background/70 p-6 transition-colors duration-200 hover:border-secondary hover:bg-surface ${
+                    isWarm ? "border-t-accent/70" : "border-t-primary/65"
+                  }`}
+                >
+                  <div className="space-y-4">
+                    <div
+                      className={`flex h-11 w-11 items-center justify-center rounded-xl border transition-colors ${
+                        isWarm
+                          ? "border-accent/35 bg-surface-warm text-accent-deep group-hover:bg-accent group-hover:text-white"
+                          : "border-secondary/60 bg-surface-sage text-primary group-hover:bg-primary group-hover:text-white"
+                      }`}
+                    >
+                      <SpecialityIcon name={item.iconName} />
+                    </div>
+
+                    <div className="space-y-2">
+                      <h3 className="font-serif text-xl leading-snug text-foreground">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm leading-relaxed text-muted">
+                        {item.shortDescription}
+                      </p>
+                    </div>
+
+                    {item.conditions.length > 0 ? (
+                      <ul className="flex flex-wrap gap-1.5 pt-1">
+                        {item.conditions.slice(0, 3).map((condition) => (
+                          <li
+                            key={condition}
+                            className="rounded-full border border-border bg-surface px-2.5 py-0.5 text-xs text-muted"
+                          >
+                            {condition}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
                   </div>
 
-                  <div className="space-y-2">
-                    <h3 className="font-serif text-xl leading-snug text-foreground">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-muted">
-                      {item.shortDescription}
-                    </p>
+                  <div className="mt-6 border-t border-border/70 pt-4">
+                    <Link
+                      href={`/specialities/${item.slug}`}
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline underline-offset-4"
+                    >
+                      <span>Learn More</span>
+                      <ArrowRight
+                        className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </Link>
                   </div>
-
-                  {item.conditions.length > 0 ? (
-                    <ul className="flex flex-wrap gap-1.5 pt-1">
-                      {item.conditions.slice(0, 3).map((condition) => (
-                        <li
-                          key={condition}
-                          className="rounded-full border border-border bg-surface px-2.5 py-0.5 text-xs text-muted"
-                        >
-                          {condition}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </div>
-
-                <div className="mt-6 border-t border-border/70 pt-4">
-                  <Link
-                    href={`/specialities/${item.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline underline-offset-4"
-                  >
-                    <span>Learn More</span>
-                    <ArrowRight
-                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                </div>
-              </article>
-            </Reveal>
-          ))}
+                </article>
+              </Reveal>
+            );
+          })}
 
           <Reveal delay={verifiedSpecialities.length * 0.05}>
             <div className="flex h-full flex-col justify-between rounded-2xl border border-primary/15 bg-primary p-6 text-white">

@@ -36,7 +36,7 @@ const PRACTICE_PILLARS = [
  */
 export function WhyChooseUs() {
   return (
-    <Section tone="sage" spacing="default" ariaLabelledBy="why-choose-heading">
+    <Section tone="warm" spacing="default" ariaLabelledBy="why-choose-heading">
       <Container className="space-y-12">
         <SectionHeading
           headingId="why-choose-heading"
@@ -48,13 +48,13 @@ export function WhyChooseUs() {
         <div className="grid gap-6 sm:grid-cols-2">
           {PRACTICE_PILLARS.map((pillar, idx) => (
             <Reveal key={pillar.number} delay={idx * 0.06}>
-              <div className="flex h-full gap-4 rounded-2xl border border-border bg-surface p-6 sm:p-7">
+              <div className="flex h-full gap-4 rounded-2xl border border-accent/25 bg-surface p-6 sm:p-7">
                 <div className="flex flex-col items-center gap-2 pt-0.5">
-                  <span className="font-serif text-xl text-accent">
+                  <span className="font-serif text-xl text-accent-deep">
                     {pillar.number}
                   </span>
                   <CheckCircle2
-                    className="h-4 w-4 text-primary/70"
+                    className="h-4 w-4 text-primary"
                     aria-hidden="true"
                   />
                 </div>

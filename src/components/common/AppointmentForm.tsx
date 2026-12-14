@@ -11,11 +11,11 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { Button } from "@/components/common/Button";
 import { CLINIC_LOCATIONS, getClinicById } from "@/lib/clinics";
-import { formatTelHref, formatWhatsAppHref, SITE_CONFIG } from "@/lib/config";
+import { formatTelHref, SITE_CONFIG } from "@/lib/config";
 import type { ClinicId } from "@/lib/types";
 import {
   appointmentInquirySchema,
@@ -27,9 +27,26 @@ function isClinicId(value: string | null): value is ClinicId {
   return value === "rosa-manhattan" || value === "cosmos-regency";
 }
 
+interface InquirySuccessState {
+  values: AppointmentInquiryValues;
+  referenceId: string;
+  whatsappUrl: string;
+}
+
+const emptySubscribe = () => () => {};
+
+function getTodayIsoDate() {
+  return new Date().toISOString().split("T")[0];
+}
+
+function getServerTodayPlaceholder() {
+  return undefined;
+}
+
 /**
  * Appointment inquiry form with Zod validation, explicit clinic selection,
- * and pre-formatted WhatsApp handoff. Never claims confirmed booking status.
+ * server-side validation via /api/inquiries, and pre-formatted WhatsApp handoff.
+ * Never claims confirmed booking status.
  */
 export function AppointmentForm() {
   const searchParams = useSearchParams();
@@ -38,13 +55,20 @@ export function AppointmentForm() {
     ? clinicParam
     : "rosa-manhattan";
 
-  const [submittedData, setSubmittedData] =
-    useState<AppointmentInquiryValues | null>(null);
+  const todayMin = useSyncExternalStore(
+    emptySubscribe,
+    getTodayIsoDate,
+    getServerTodayPlaceholder
+  );
+  const [serverError, setServerError] = useState<string | null>(null);
+  const [submittedState, setSubmittedState] =
+    useState<InquirySuccessState | null>(null);
 
   const {
     register,
     handleSubmit,
     setValue,
+    setError,
     control,
     reset,
     formState: { errors, isSubmitting },
@@ -74,27 +98,60 @@ export function AppointmentForm() {
     }) ?? initialClinic;
   const selectedClinic = getClinicById(selectedClinicId);
 
-  const onSubmit = (data: AppointmentInquiryValues) => {
-    setSubmittedData(data);
+  const onSubmit = async (data: AppointmentInquiryValues) => {
+    setServerError(null);
+    try {
+      const response = await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      const payload = (await response.json()) as {
+        error?: string;
+        fieldErrors?: Partial<Record<keyof AppointmentInquiryValues, string[]>>;
+        referenceId?: string;
+        whatsappUrl?: string;
+      };
+
+      if (!response.ok) {
+        if (payload.fieldErrors) {
+          for (const [field, messages] of Object.entries(
+            payload.fieldErrors
+          )) {
+            const firstMessage = messages?.[0];
+            if (firstMessage) {
+              setError(field as keyof AppointmentInquiryValues, {
+                message: firstMessage,
+              });
+            }
+          }
+        }
+        setServerError(
+          payload.error || "Unable to prepare your inquiry. Please try again."
+        );
+        return;
+      }
+
+      if (!payload.referenceId || !payload.whatsappUrl) {
+        setServerError("Unexpected server response. Please try calling the clinic.");
+        return;
+      }
+
+      setSubmittedState({
+        values: data,
+        referenceId: payload.referenceId,
+        whatsappUrl: payload.whatsappUrl,
+      });
+    } catch {
+      setServerError(
+        `Network error while preparing your inquiry. Please call ${SITE_CONFIG.contact.primaryPhone} directly.`
+      );
+    }
   };
 
-  if (submittedData) {
-    const clinic = getClinicById(submittedData.preferredClinic);
-    const lines = [
-      "Hello, I would like to submit an appointment inquiry for Dr. Namish Sawaria.",
-      `Clinic: ${clinic.name}`,
-      `Parent/Guardian: ${submittedData.parentName}`,
-      `Contact Number: ${submittedData.phone}`,
-      submittedData.childAge ? `Child's Age: ${submittedData.childAge}` : null,
-      `Preferred Date: ${submittedData.preferredDate}`,
-      `Preferred Session: ${submittedData.preferredTime}`,
-      submittedData.message ? `Note: ${submittedData.message}` : null,
-    ].filter(Boolean);
-
-    const whatsappHref = formatWhatsAppHref(
-      clinic.whatsappNumber || SITE_CONFIG.contact.whatsappNumber,
-      lines.join("\n")
-    );
+  if (submittedState) {
+    const clinic = getClinicById(submittedState.values.preferredClinic);
 
     return (
       <div
@@ -103,20 +160,20 @@ export function AppointmentForm() {
         className="rounded-2xl border border-secondary bg-surface p-6 sm:p-8 space-y-6"
       >
         <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-sage text-primary">
             <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
           </div>
           <div className="space-y-1">
-            <p className="text-xs font-semibold uppercase tracking-wider text-accent">
-              Inquiry Prepared — Pending Clinic Confirmation
+            <p className="text-xs font-semibold uppercase tracking-wider text-accent-deep">
+              Inquiry Ready ({submittedState.referenceId}) &mdash; Not Yet Confirmed
             </p>
             <h3 className="font-serif text-2xl text-foreground">
-              Send your inquiry to {clinic.address.building}
+              Complete your inquiry for {clinic.address.building}
             </h3>
             <p className="text-sm leading-relaxed text-muted">
-              This is an appointment inquiry, not a confirmed booking. Please
-              send the prepared message on WhatsApp or call the clinic directly
-              to confirm slot availability.
+              This is an appointment inquiry, not a confirmed booking. Send the
+              prepared message via WhatsApp or call the clinic directly so our
+              team can confirm slot availability.
             </p>
           </div>
         </div>
@@ -129,26 +186,27 @@ export function AppointmentForm() {
           <div>
             <dt className="text-xs text-muted">Parent / Guardian</dt>
             <dd className="font-medium text-foreground">
-              {submittedData.parentName}
+              {submittedState.values.parentName}
             </dd>
           </div>
           <div>
             <dt className="text-xs text-muted">Contact Number</dt>
             <dd className="font-medium text-foreground">
-              {submittedData.phone}
+              {submittedState.values.phone}
             </dd>
           </div>
           <div>
             <dt className="text-xs text-muted">Preferred Date &amp; Session</dt>
             <dd className="font-medium text-foreground">
-              {submittedData.preferredDate} &bull; {submittedData.preferredTime}
+              {submittedState.values.preferredDate} &bull;{" "}
+              {submittedState.values.preferredTime}
             </dd>
           </div>
         </dl>
 
         <div className="flex flex-wrap items-center gap-3">
           <Button
-            href={whatsappHref}
+            href={submittedState.whatsappUrl}
             external
             size="lg"
             leftIcon={<MessageCircle className="h-4 w-4" aria-hidden="true" />}
@@ -170,10 +228,9 @@ export function AppointmentForm() {
             variant="ghost"
             size="sm"
             onClick={() => {
-              setSubmittedData(null);
-              reset({
-                ...submittedData,
-              });
+              const prevValues = submittedState.values;
+              setSubmittedState(null);
+              reset(prevValues);
             }}
             leftIcon={<RotateCcw className="h-4 w-4" aria-hidden="true" />}
           >
@@ -200,10 +257,20 @@ export function AppointmentForm() {
         </p>
       </div>
 
+      {serverError ? (
+        <div
+          role="alert"
+          className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+        >
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{serverError}</span>
+        </div>
+      ) : null}
+
       {/* Explicit Clinic Selector */}
       <fieldset className="space-y-2.5">
         <legend className="text-sm font-medium text-foreground">
-          Select Preferred Clinic <span className="text-accent">*</span>
+          Select Preferred Clinic <span className="text-accent-deep">*</span>
         </legend>
         <div className="grid gap-3 sm:grid-cols-2">
           {CLINIC_LOCATIONS.map((clinic) => {
@@ -213,7 +280,7 @@ export function AppointmentForm() {
                 key={clinic.id}
                 className={`flex cursor-pointer flex-col gap-1 rounded-xl border p-4 transition-colors ${
                   isSelected
-                    ? "border-primary bg-primary/5"
+                    ? "border-primary bg-surface-sage/70"
                     : "border-border bg-background/60 hover:border-secondary"
                 }`}
               >
@@ -263,7 +330,7 @@ export function AppointmentForm() {
             htmlFor="parentName"
             className="block text-sm font-medium text-foreground"
           >
-            Parent / Guardian Name <span className="text-accent">*</span>
+            Parent / Guardian Name <span className="text-accent-deep">*</span>
           </label>
           <input
             id="parentName"
@@ -287,7 +354,7 @@ export function AppointmentForm() {
             htmlFor="phone"
             className="block text-sm font-medium text-foreground"
           >
-            Contact Number <span className="text-accent">*</span>
+            Contact Number <span className="text-accent-deep">*</span>
           </label>
           <input
             id="phone"
@@ -334,11 +401,12 @@ export function AppointmentForm() {
             htmlFor="preferredDate"
             className="block text-sm font-medium text-foreground"
           >
-            Preferred Date <span className="text-accent">*</span>
+            Preferred Date <span className="text-accent-deep">*</span>
           </label>
           <input
             id="preferredDate"
             type="date"
+            min={todayMin}
             aria-invalid={Boolean(errors.preferredDate)}
             {...register("preferredDate")}
             className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground focus:border-primary focus:bg-surface focus:outline-none"
@@ -357,7 +425,7 @@ export function AppointmentForm() {
           htmlFor="preferredTime"
           className="block text-sm font-medium text-foreground"
         >
-          Preferred Session <span className="text-accent">*</span>
+          Preferred Session <span className="text-accent-deep">*</span>
         </label>
         <select
           id="preferredTime"
@@ -413,7 +481,7 @@ export function AppointmentForm() {
           disabled={isSubmitting}
           leftIcon={<Calendar className="h-4 w-4" aria-hidden="true" />}
         >
-          Prepare Appointment Inquiry
+          {isSubmitting ? "Preparing Inquiry..." : "Prepare Appointment Inquiry"}
         </Button>
       </div>
     </form>

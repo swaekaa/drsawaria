@@ -12,13 +12,18 @@ import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { Button } from "@/components/common/Button";
 import { Container } from "@/components/common/Container";
 import { ImageSlot } from "@/components/common/ImageSlot";
+import { JsonLd } from "@/components/common/JsonLd";
 import { Reveal } from "@/components/common/Reveal";
 import { Section } from "@/components/common/Section";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { DisplayHeading, Eyebrow, LeadText } from "@/components/common/Typography";
 import { FinalCTA } from "@/components/home/FinalCTA";
 import { DOCTOR_PROFILE } from "@/lib/doctor";
-import { buildPageMetadata } from "@/lib/seo";
+import {
+  buildBreadcrumbSchema,
+  buildPageMetadata,
+  buildPhysicianSchema,
+} from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   title: "About Dr. Namish Sawaria | Pediatrician in Thane",
@@ -30,8 +35,21 @@ export const metadata = buildPageMetadata({
 export default function AboutPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          buildPhysicianSchema(),
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "About Doctor", path: "/about" },
+          ]),
+        ]}
+      />
       {/* Hero / Introduction */}
-      <Section tone="ivory" spacing="default">
+      <Section
+        tone="ivory"
+        spacing="default"
+        className="bg-gradient-to-br from-background via-[#F5EFE9] to-surface-sage/50"
+      >
         <Container className="space-y-8">
           <Breadcrumbs
             items={[{ label: "Home", href: "/" }, { label: "About Doctor" }]}

@@ -15,7 +15,11 @@ import { DOCTOR_PROFILE } from "@/lib/doctor";
  */
 export function Hero() {
   return (
-    <Section tone="ivory" spacing="none" className="py-12 sm:py-16 lg:py-24">
+    <Section
+      tone="ivory"
+      spacing="none"
+      className="bg-gradient-to-br from-background via-[#F5EFE9] to-surface-sage/60 py-12 sm:py-16 lg:py-24"
+    >
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12">
           <Reveal className="space-y-7 lg:col-span-6">
@@ -73,7 +77,7 @@ export function Hero() {
             <div className="relative mx-auto max-w-lg lg:max-w-none">
               <div
                 aria-hidden="true"
-                className="absolute -top-4 -right-4 -z-10 hidden h-full w-full rounded-2xl border border-secondary/50 bg-secondary/15 sm:block"
+                className="absolute -top-4 -right-4 -z-10 hidden h-full w-full rounded-2xl border border-accent/35 bg-surface-warm sm:block"
               />
               <ImageSlot
                 aspectRatio="portrait"
@@ -84,16 +88,18 @@ export function Hero() {
                 className="max-h-[34rem] w-full"
               />
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface px-5 py-4 sm:absolute sm:right-5 sm:bottom-5 sm:left-5 sm:mt-0">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/20 bg-primary px-5 py-4 text-white sm:absolute sm:right-5 sm:bottom-5 sm:left-5 sm:mt-0">
                 <div>
-                  <p className="font-serif text-lg leading-snug text-foreground">
+                  <p className="font-serif text-lg leading-snug text-white">
                     {DOCTOR_PROFILE.fullName}
                   </p>
-                  <p className="text-xs text-muted">
+                  <p className="text-xs text-secondary">
                     {DOCTOR_PROFILE.title} &bull; L.H. Hiranandani Hospital
                   </p>
                 </div>
-                <Badge tone="sage">{DOCTOR_PROFILE.experienceLabel}</Badge>
+                <Badge tone="terracotta" className="bg-accent text-white border-accent">
+                  {DOCTOR_PROFILE.experienceLabel}
+                </Badge>
               </div>
             </div>
           </Reveal>

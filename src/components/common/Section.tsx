@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-type SectionTone = "ivory" | "white" | "sage" | "forest";
+type SectionTone = "ivory" | "white" | "sage" | "warm" | "forest";
 type SectionSpacing = "default" | "compact" | "spacious" | "none";
 
 interface SectionProps {
@@ -16,7 +16,8 @@ interface SectionProps {
 const TONE_CLASSES: Record<SectionTone, string> = {
   ivory: "bg-background text-foreground",
   white: "bg-surface text-foreground",
-  sage: "bg-secondary/20 text-foreground",
+  sage: "bg-surface-sage text-foreground",
+  warm: "bg-surface-warm text-foreground",
   forest: "bg-primary text-white",
 };
 

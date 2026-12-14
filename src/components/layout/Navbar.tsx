@@ -1,12 +1,12 @@
 "use client";
 
-import { Calendar, Menu } from "lucide-react";
+import { Calendar, Menu, Phone } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/common/Button";
 import { Container } from "@/components/common/Container";
-import { SITE_CONFIG } from "@/lib/config";
+import { formatTelHref, SITE_CONFIG } from "@/lib/config";
 import { MobileMenu } from "./MobileMenu";
 
 /**
@@ -104,6 +104,14 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-3">
+            <a
+              href={formatTelHref(SITE_CONFIG.contact.primaryPhone)}
+              className="hidden items-center gap-1.5 text-sm font-medium text-primary hover:text-accent-deep transition-colors xl:inline-flex"
+            >
+              <Phone className="h-3.5 w-3.5 text-accent-deep" aria-hidden="true" />
+              <span>{SITE_CONFIG.contact.primaryPhone}</span>
+            </a>
+
             <div className="hidden sm:block">
               <Button
                 href="/contact#appointment-inquiry"

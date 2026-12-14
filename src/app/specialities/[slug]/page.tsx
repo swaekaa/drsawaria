@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { Button } from "@/components/common/Button";
 import { Container } from "@/components/common/Container";
+import { JsonLd } from "@/components/common/JsonLd";
 import { Reveal } from "@/components/common/Reveal";
 import { Section } from "@/components/common/Section";
 import { SpecialityIcon } from "@/components/common/SpecialityIcon";
@@ -12,7 +13,7 @@ import { DisplayHeading, Eyebrow, LeadText } from "@/components/common/Typograph
 import { FinalCTA } from "@/components/home/FinalCTA";
 import { CLINIC_LOCATIONS } from "@/lib/clinics";
 import { DOCTOR_PROFILE } from "@/lib/doctor";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 import { getSpecialityBySlug, getVerifiedSpecialities } from "@/lib/specialities";
 
 export function generateStaticParams() {
@@ -62,7 +63,18 @@ export default async function SpecialityDetailPage({
 
   return (
     <>
-      <Section tone="ivory" spacing="default">
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Specialities", path: "/specialities" },
+          { name: speciality.title, path: `/specialities/${speciality.slug}` },
+        ])}
+      />
+      <Section
+        tone="ivory"
+        spacing="default"
+        className="bg-gradient-to-br from-background via-[#F5EFE9] to-surface-sage/50"
+      >
         <Container className="space-y-8">
           <Breadcrumbs
             items={[

@@ -20,7 +20,11 @@ export function ClinicCard({
   const whatsappMessage = `Hello, I would like to inquire about an appointment with Dr. Namish Sawaria at the ${clinic.address.building} (${clinic.address.area}) clinic.`;
 
   return (
-    <article className="flex h-full flex-col justify-between rounded-2xl border border-border bg-surface p-6 sm:p-8 transition-colors duration-200 hover:border-secondary">
+    <article
+      className={`flex h-full flex-col justify-between rounded-2xl border border-border border-t-4 bg-surface p-6 sm:p-8 transition-colors duration-200 hover:border-secondary ${
+        clinic.isPrimary ? "border-t-accent" : "border-t-primary"
+      }`}
+    >
       <div className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Badge tone={clinic.isPrimary ? "terracotta" : "sage"}>

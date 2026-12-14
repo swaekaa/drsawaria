@@ -1,16 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  /* Approved Healthcare Brand Palette */
+  /* Approved Healthcare Brand Palette + Warm Tints */
   --color-primary: #234b43;
   --color-primary-hover: #1b3b35;
   --color-secondary: #a9bdaf;
   --color-background: #f8f7f2;
   --color-surface: #ffffff;
+  --color-surface-warm: #f4ece5;
+  --color-surface-sage: #ebf1ec;
   --color-text: #252d2a;
-  --color-text-secondary: #69766f;
+  --color-text-secondary: #5a6760;
   --color-accent: #c98e76;
-  --color-border: rgba(169, 189, 175, 0.45);
+  --color-accent-deep: #9e5d44;
+  --color-border: rgba(169, 189, 175, 0.52);
 
   /* Spacing & Layout System */
   --container-max: 75rem; /* 1200px */
@@ -27,9 +30,12 @@
   --color-secondary: var(--color-secondary);
   --color-background: var(--color-background);
   --color-surface: var(--color-surface);
+  --color-surface-warm: var(--color-surface-warm);
+  --color-surface-sage: var(--color-surface-sage);
   --color-foreground: var(--color-text);
   --color-muted: var(--color-text-secondary);
   --color-accent: var(--color-accent);
+  --color-accent-deep: var(--color-accent-deep);
   --color-border: var(--color-border);
 
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;

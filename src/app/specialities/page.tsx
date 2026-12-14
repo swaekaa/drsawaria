@@ -3,12 +3,13 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { Button } from "@/components/common/Button";
 import { Container } from "@/components/common/Container";
+import { JsonLd } from "@/components/common/JsonLd";
 import { Reveal } from "@/components/common/Reveal";
 import { Section } from "@/components/common/Section";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { SpecialityIcon } from "@/components/common/SpecialityIcon";
 import { FinalCTA } from "@/components/home/FinalCTA";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 import { getVerifiedSpecialities } from "@/lib/specialities";
 
 export const metadata = buildPageMetadata({
@@ -23,7 +24,17 @@ export default function SpecialitiesPage() {
 
   return (
     <>
-      <Section tone="ivory" spacing="default">
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Specialities", path: "/specialities" },
+        ])}
+      />
+      <Section
+        tone="ivory"
+        spacing="default"
+        className="bg-gradient-to-br from-background via-[#F5EFE9] to-surface-sage/50"
+      >
         <Container className="space-y-8">
           <Breadcrumbs
             items={[{ label: "Home", href: "/" }, { label: "Specialities" }]}

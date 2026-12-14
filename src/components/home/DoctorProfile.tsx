@@ -13,7 +13,7 @@ import { DOCTOR_PROFILE } from "@/lib/doctor";
  */
 export function DoctorProfile() {
   return (
-    <Section tone="white" spacing="default" bordered ariaLabelledBy="doctor-profile-heading">
+    <Section tone="sage" spacing="default" bordered ariaLabelledBy="doctor-profile-heading">
       <Container>
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <Reveal className="lg:col-span-5">
@@ -33,13 +33,13 @@ export function DoctorProfile() {
               </DisplayHeading>
               <div className="flex flex-wrap gap-2 pt-1">
                 <Badge tone="forest">{DOCTOR_PROFILE.title}</Badge>
-                <Badge tone="sage">{DOCTOR_PROFILE.experienceLabel}</Badge>
+                <Badge tone="terracotta">{DOCTOR_PROFILE.experienceLabel}</Badge>
               </div>
             </div>
 
-            <LeadText>{DOCTOR_PROFILE.biography[0]}</LeadText>
+            <LeadText tone="default">{DOCTOR_PROFILE.biography[0]}</LeadText>
 
-            <div className="grid gap-4 rounded-2xl border border-border bg-background p-5 sm:grid-cols-2">
+            <div className="grid gap-4 rounded-2xl border border-border bg-surface p-5 sm:grid-cols-2">
               <div className="space-y-2">
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
                   <GraduationCap className="h-4 w-4 text-accent" aria-hidden="true" />

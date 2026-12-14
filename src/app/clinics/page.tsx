@@ -4,13 +4,18 @@ import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { Button } from "@/components/common/Button";
 import { Container } from "@/components/common/Container";
 import { ImageSlot } from "@/components/common/ImageSlot";
+import { JsonLd } from "@/components/common/JsonLd";
 import { Reveal } from "@/components/common/Reveal";
 import { Section } from "@/components/common/Section";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { FinalCTA } from "@/components/home/FinalCTA";
 import { CLINIC_LOCATIONS } from "@/lib/clinics";
 import { formatTelHref, formatWhatsAppHref } from "@/lib/config";
-import { buildPageMetadata } from "@/lib/seo";
+import {
+  buildAllClinicSchemas,
+  buildBreadcrumbSchema,
+  buildPageMetadata,
+} from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   title: "Our Clinics in Thane West | Rosa Manhattan & Cosmos Regency",
@@ -22,7 +27,20 @@ export const metadata = buildPageMetadata({
 export default function ClinicsPage() {
   return (
     <>
-      <Section tone="ivory" spacing="default">
+      <JsonLd
+        data={[
+          ...buildAllClinicSchemas(),
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Our Clinics", path: "/clinics" },
+          ]),
+        ]}
+      />
+      <Section
+        tone="ivory"
+        spacing="default"
+        className="bg-gradient-to-br from-background via-[#F5EFE9] to-surface-sage/50"
+      >
         <Container className="space-y-8">
           <Breadcrumbs
             items={[{ label: "Home", href: "/" }, { label: "Our Clinics" }]}

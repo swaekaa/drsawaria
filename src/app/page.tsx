@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/common/JsonLd";
 import { ClinicLocations } from "@/components/home/ClinicLocations";
 import { DoctorProfile } from "@/components/home/DoctorProfile";
 import { FAQ } from "@/components/home/FAQ";
@@ -8,7 +9,12 @@ import { Specialities } from "@/components/home/Specialities";
 import { Testimonials } from "@/components/home/Testimonials";
 import { TrustSection } from "@/components/home/TrustSection";
 import { WhyChooseUs } from "@/components/home/WhyChooseUs";
-import { buildPageMetadata } from "@/lib/seo";
+import {
+  buildAllClinicSchemas,
+  buildPageMetadata,
+  buildPhysicianSchema,
+  buildWebsiteSchema,
+} from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   title: "Pediatrician & Newborn Specialist in Thane | Dr. Namish Sawaria",
@@ -20,6 +26,13 @@ export const metadata = buildPageMetadata({
 export default function Home() {
   return (
     <>
+      <JsonLd
+        data={[
+          buildWebsiteSchema(),
+          buildPhysicianSchema(),
+          ...buildAllClinicSchemas(),
+        ]}
+      />
       <Hero />
       <TrustSection />
       <Introduction />

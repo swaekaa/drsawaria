@@ -7,7 +7,7 @@ interface EyebrowProps {
 }
 
 const EYEBROW_TONES = {
-  accent: "text-accent",
+  accent: "text-accent-deep",
   primary: "text-primary",
   light: "text-secondary",
 };

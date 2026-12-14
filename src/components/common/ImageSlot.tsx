@@ -19,7 +19,7 @@ const ASPECT_CLASSES = {
 
 /**
  * Editorial image frame supporting Next.js optimized local photography
- * and clean, clearly labelled placeholders until authentic photos are supplied.
+ * and warm architectural placeholders until authentic photos are supplied.
  */
 export function ImageSlot({
   src,
@@ -32,7 +32,7 @@ export function ImageSlot({
 }: ImageSlotProps) {
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl border border-border bg-secondary/15 ${ASPECT_CLASSES[aspectRatio]} ${className}`.trim()}
+      className={`relative overflow-hidden rounded-2xl border border-secondary/60 bg-surface-sage ${ASPECT_CLASSES[aspectRatio]} ${className}`.trim()}
     >
       {src ? (
         <Image
@@ -47,15 +47,24 @@ export function ImageSlot({
         <div
           role="img"
           aria-label={alt}
-          className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-background via-secondary/15 to-secondary/30 p-6 text-center sm:p-8"
+          className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#FBF8F4] via-[#EEF3EE] to-[#F3E9E2] p-6 text-center sm:p-8"
         >
-          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-secondary/60 bg-surface text-primary">
-            <ImageIcon className="h-5 w-5" aria-hidden="true" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-14 -right-14 h-44 w-44 rounded-full border border-accent/25 bg-accent/10"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-16 -left-16 h-52 w-52 rounded-full border border-primary/15 bg-primary/5"
+          />
+
+          <div className="relative mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-accent/40 bg-surface text-primary">
+            <ImageIcon className="h-5 w-5 text-accent-deep" aria-hidden="true" />
           </div>
-          <p className="font-serif text-lg text-foreground">
+          <p className="relative font-serif text-xl text-foreground">
             {placeholderTitle}
           </p>
-          <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-muted">
+          <p className="relative mt-2 max-w-xs text-xs leading-relaxed text-muted">
             {placeholderHint}
           </p>
         </div>

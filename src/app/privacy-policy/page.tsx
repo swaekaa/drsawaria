@@ -1,10 +1,11 @@
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { Container } from "@/components/common/Container";
+import { JsonLd } from "@/components/common/JsonLd";
 import { Section } from "@/components/common/Section";
 import { DisplayHeading, Eyebrow } from "@/components/common/Typography";
 import { CLINIC_LOCATIONS } from "@/lib/clinics";
 import { formatTelHref, SITE_CONFIG } from "@/lib/config";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   title: "Privacy Policy & Medical Disclaimer",
@@ -16,6 +17,12 @@ export const metadata = buildPageMetadata({
 export default function PrivacyPolicyPage() {
   return (
     <Section tone="ivory" spacing="default">
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Privacy Policy", path: "/privacy-policy" },
+        ])}
+      />
       <Container size="narrow" className="space-y-10">
         <Breadcrumbs
           items={[{ label: "Home", href: "/" }, { label: "Privacy Policy" }]}

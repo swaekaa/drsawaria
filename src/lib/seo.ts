@@ -70,13 +70,63 @@ export function buildPhysicianSchema() {
 }
 
 export function buildMedicalClinicSchema(clinic: ClinicLocation) {
+  const openingHoursSpecification =
+    clinic.id === "rosa-manhattan"
+      ? [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            opens: "09:00",
+            closes: "12:30",
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            opens: "16:00",
+            closes: "19:30",
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: "Saturday",
+            opens: "09:00",
+            closes: "13:30",
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: "Saturday",
+            opens: "16:00",
+            closes: "20:00",
+          },
+        ]
+      : [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            opens: "10:00",
+            closes: "13:30",
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            opens: "18:00",
+            closes: "20:30",
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Saturday", "Sunday"],
+            opens: "11:00",
+            closes: "13:00",
+          },
+        ];
+
   return {
     "@context": "https://schema.org",
     "@type": "MedicalClinic",
     name: clinic.name,
-    url: `${SITE_CONFIG.siteUrl}/clinics`,
+    url: `${SITE_CONFIG.siteUrl}/clinics#${clinic.id}`,
     telephone: clinic.phone || SITE_CONFIG.contact.primaryPhone,
     medicalSpecialty: "Pediatrics",
+    openingHoursSpecification,
     address: {
       "@type": "PostalAddress",
       streetAddress: `${clinic.address.unit}, ${clinic.address.building}`,
