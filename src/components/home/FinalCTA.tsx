@@ -1,0 +1,65 @@
+import { Calendar, Phone } from "lucide-react";
+import { Button } from "@/components/common/Button";
+import { Container } from "@/components/common/Container";
+import { Reveal } from "@/components/common/Reveal";
+import { Section } from "@/components/common/Section";
+import { SectionHeading } from "@/components/common/SectionHeading";
+import { formatTelHref, SITE_CONFIG } from "@/lib/config";
+
+/**
+ * Editorial closing call-to-action guiding families to submit an appointment inquiry or call.
+ */
+export function FinalCTA() {
+  return (
+    <Section tone="forest" spacing="default" ariaLabelledBy="final-cta-heading">
+      <Container>
+        <Reveal className="mx-auto max-w-3xl space-y-7 text-center">
+          <SectionHeading
+            headingId="final-cta-heading"
+            eyebrow="Appointments & Inquiries"
+            title="Your child's health deserves thoughtful care."
+            description="Request a consultation at either our Rosa Manhattan (near Hiranandani Estate) or Cosmos Regency (Waghbil) clinic in Thane West."
+            align="center"
+            tone="light"
+          />
+
+          <div className="flex flex-wrap items-center justify-center gap-3.5 pt-1">
+            <Button
+              href="/contact#appointment-inquiry"
+              variant="accent"
+              size="lg"
+              leftIcon={<Calendar className="h-4 w-4" aria-hidden="true" />}
+            >
+              Book an Appointment
+            </Button>
+            <Button
+              href="/contact"
+              variant="secondary"
+              size="lg"
+            >
+              Contact the Clinic
+            </Button>
+          </div>
+
+          <p className="text-sm text-white/80">
+            Prefer to speak directly? Call{" "}
+            <a
+              href={formatTelHref(SITE_CONFIG.contact.primaryPhone)}
+              className="inline-flex items-center gap-1.5 font-medium text-white underline decoration-secondary underline-offset-4 hover:text-secondary"
+            >
+              <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{SITE_CONFIG.contact.primaryPhone}</span>
+            </a>{" "}
+            or{" "}
+            <a
+              href={formatTelHref(SITE_CONFIG.contact.secondaryPhone)}
+              className="font-medium text-white underline decoration-secondary underline-offset-4 hover:text-secondary"
+            >
+              {SITE_CONFIG.contact.secondaryPhone}
+            </a>
+          </p>
+        </Reveal>
+      </Container>
+    </Section>
+  );
+}

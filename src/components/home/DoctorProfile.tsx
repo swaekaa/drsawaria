@@ -1,0 +1,97 @@
+import { ArrowRight, Building, GraduationCap, Stethoscope } from "lucide-react";
+import { Badge } from "@/components/common/Badge";
+import { Button } from "@/components/common/Button";
+import { Container } from "@/components/common/Container";
+import { ImageSlot } from "@/components/common/ImageSlot";
+import { Reveal } from "@/components/common/Reveal";
+import { Section } from "@/components/common/Section";
+import { DisplayHeading, Eyebrow, LeadText } from "@/components/common/Typography";
+import { DOCTOR_PROFILE } from "@/lib/doctor";
+
+/**
+ * Editorial homepage section introducing Dr. Namish Sawaria's verified credentials and background.
+ */
+export function DoctorProfile() {
+  return (
+    <Section tone="white" spacing="default" bordered ariaLabelledBy="doctor-profile-heading">
+      <Container>
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <Reveal className="lg:col-span-5">
+            <ImageSlot
+              aspectRatio="portrait"
+              alt={`Placeholder for authentic portrait of ${DOCTOR_PROFILE.fullName}`}
+              placeholderTitle={DOCTOR_PROFILE.fullName}
+              placeholderHint="Replace with verified portrait photograph of Dr. Namish Sawaria (public/images/doctor/)."
+            />
+          </Reveal>
+
+          <Reveal delay={0.08} className="space-y-6 lg:col-span-7">
+            <div className="space-y-3">
+              <Eyebrow>Meet the Doctor</Eyebrow>
+              <DisplayHeading id="doctor-profile-heading" as="h2" size="section">
+                {DOCTOR_PROFILE.fullName}
+              </DisplayHeading>
+              <div className="flex flex-wrap gap-2 pt-1">
+                <Badge tone="forest">{DOCTOR_PROFILE.title}</Badge>
+                <Badge tone="sage">{DOCTOR_PROFILE.experienceLabel}</Badge>
+              </div>
+            </div>
+
+            <LeadText>{DOCTOR_PROFILE.biography[0]}</LeadText>
+
+            <div className="grid gap-4 rounded-2xl border border-border bg-background p-5 sm:grid-cols-2">
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
+                  <GraduationCap className="h-4 w-4 text-accent" aria-hidden="true" />
+                  <span>Qualifications</span>
+                </div>
+                <ul className="space-y-1 text-sm text-foreground">
+                  {DOCTOR_PROFILE.qualifications.map((qual) => (
+                    <li key={qual.degree}>
+                      <span className="font-medium">{qual.degree}</span>
+                    </li>
+                  ))}
+                  <li className="pt-0.5 text-xs text-muted">
+                    G.S. Medical College &amp; KEM Hospital, Mumbai
+                  </li>
+                </ul>
+              </div>
+
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
+                  <Stethoscope className="h-4 w-4 text-accent" aria-hidden="true" />
+                  <span>Specializations</span>
+                </div>
+                <ul className="space-y-1 text-sm text-foreground">
+                  {DOCTOR_PROFILE.coreSpecializations.map((spec) => (
+                    <li key={spec}>{spec}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-2.5 text-sm text-muted">
+              <Building className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+              <p>
+                Consultant Pediatrician at{" "}
+                <span className="font-medium text-foreground">
+                  L.H. Hiranandani Hospital, Thane
+                </span>
+                ; previously served with the Thane Municipal Corporation.
+              </p>
+            </div>
+
+            <div className="pt-1">
+              <Button
+                href="/about"
+                rightIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+              >
+                Meet Your Doctor
+              </Button>
+            </div>
+          </Reveal>
+        </div>
+      </Container>
+    </Section>
+  );
+}
