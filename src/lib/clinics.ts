@@ -47,11 +47,13 @@ export const CLINIC_LOCATIONS: readonly ClinicLocation[] = [
     googleMapsUrl: undefined,
     googleMapsEmbedUrl:
       "https://maps.google.com/maps?q=Dr%20Sawarias%20child%20n%20newborn%20clinic,%20office%201%201st%20floor,%20new%20clinic,%20Rosa%20Manhattan,%20at,%20near%20hiranandani%20estate,%20Waghbil,%20Thane%20West,%20Thane,%20Maharashtra%20400607&t=m&z=15&ie=UTF8&output=embed",
+    imageUrl: "/images/clinics/rosa-manhattan-waiting-lounge.jpg",
+    imageAlt:
+      "Waiting lounge inside Dr. Sawaria's Child & Newborn Clinic at Rosa Manhattan, Thane West",
     pendingVerification: [
       "Confirm Sunday consultation status for Rosa Manhattan.",
       "Confirm verified Google Maps Place / Share URL.",
       "Confirm clinic-specific phone/landline assignment.",
-      "Supply authentic clinic exterior/interior photos.",
     ],
   },
   {

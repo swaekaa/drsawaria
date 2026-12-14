@@ -32,6 +32,8 @@ export interface ClinicLocation {
   mapQuery: string;
   googleMapsUrl?: string;
   googleMapsEmbedUrl?: string;
+  imageUrl?: string;
+  imageAlt?: string;
   pendingVerification: readonly string[];
 }
 

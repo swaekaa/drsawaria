@@ -80,11 +80,13 @@ export function Hero() {
                 className="absolute -top-4 -right-4 -z-10 hidden h-full w-full rounded-2xl border border-accent/35 bg-surface-warm sm:block"
               />
               <ImageSlot
+                src="/images/doctor/dr-namish-sawaria-portrait.jpg"
                 aspectRatio="portrait"
+                objectPositionClass="object-[50%_20%]"
                 priority
-                alt="Placeholder for authentic photograph of Dr. Namish Sawaria consulting with a child in a bright clinic room"
+                alt="Dr. Namish Sawaria seated at his pediatric clinic consultation desk with stethoscope"
                 placeholderTitle="Authentic Clinical Photography"
-                placeholderHint="Replace with high-resolution portrait of Dr. Namish Sawaria consulting in clinic (public/images/doctor/)."
+                placeholderHint="Dr. Namish Sawaria portrait"
                 className="max-h-[34rem] w-full"
               />
 

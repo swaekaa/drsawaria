@@ -212,8 +212,12 @@ export default function ClinicsPage() {
 
                 <Reveal delay={0.08} className="space-y-6 lg:col-span-6">
                   <ImageSlot
+                    src={clinic.imageUrl}
                     aspectRatio="landscape"
-                    alt={`Placeholder for authentic photograph of ${clinic.name}`}
+                    alt={
+                      clinic.imageAlt ||
+                      `Placeholder for authentic photograph of ${clinic.name}`
+                    }
                     placeholderTitle={`${clinic.address.building} Clinic Photo`}
                     placeholderHint={`Replace with verified photograph of ${clinic.address.building}, ${clinic.address.unit} (public/images/clinics/).`}
                   />

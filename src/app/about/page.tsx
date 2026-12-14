@@ -95,11 +95,13 @@ export default function AboutPage() {
 
             <Reveal delay={0.08} className="lg:col-span-5">
               <ImageSlot
+                src="/images/doctor/dr-namish-sawaria-portrait.jpg"
                 aspectRatio="portrait"
+                objectPositionClass="object-[50%_20%]"
                 priority
-                alt={`Placeholder for authentic portrait of ${DOCTOR_PROFILE.fullName}`}
+                alt={`Portrait of ${DOCTOR_PROFILE.fullName} at his clinic consultation desk`}
                 placeholderTitle={DOCTOR_PROFILE.fullName}
-                placeholderHint="Replace with verified portrait photograph of Dr. Namish Sawaria (public/images/doctor/)."
+                placeholderHint="Portrait of Dr. Namish Sawaria"
               />
             </Reveal>
           </div>
@@ -255,31 +257,51 @@ export default function AboutPage() {
         </Container>
       </Section>
 
-      {/* Clinic Gallery Placeholders */}
+      {/* Clinic Gallery */}
       <Section tone="white" spacing="default" bordered ariaLabelledBy="gallery-heading">
         <Container className="space-y-10">
           <SectionHeading
             headingId="gallery-heading"
             eyebrow="Practice Environment"
-            title="Inside our Thane West clinics."
-            description="Dedicated spaces for authentic consultation room and clinic photography."
+            title="Inside our Rosa Manhattan clinic."
+            description="Authentic photographs from our consultation rooms, pediatric examination area, and welcoming waiting lounge near Hiranandani Estate."
           />
 
           <div className="grid gap-6 md:grid-cols-2">
             <Reveal>
               <ImageSlot
+                src="/images/clinics/rosa-manhattan-waiting-lounge.jpg"
                 aspectRatio="landscape"
-                alt="Placeholder for Rosa Manhattan clinic interior photograph"
-                placeholderTitle="Rosa Manhattan Clinic"
-                placeholderHint="Replace with verified photograph of Rosa Manhattan, Office 1 (public/images/clinics/)."
+                alt="Waiting lounge with cushioned bench and child-friendly mural at Rosa Manhattan clinic"
+                placeholderTitle="Rosa Manhattan Waiting Lounge"
+                placeholderHint="Waiting lounge"
               />
             </Reveal>
-            <Reveal delay={0.08}>
+            <Reveal delay={0.06}>
               <ImageSlot
+                src="/images/clinics/rosa-manhattan-reception.jpg"
                 aspectRatio="landscape"
-                alt="Placeholder for Cosmos Regency clinic interior photograph"
-                placeholderTitle="Cosmos Regency Clinic"
-                placeholderHint="Replace with verified photograph of Cosmos Regency, Shop 16 (public/images/clinics/)."
+                alt="Reception desk and framed medical degree certificates at Rosa Manhattan clinic"
+                placeholderTitle="Reception & Credentials"
+                placeholderHint="Reception area"
+              />
+            </Reveal>
+            <Reveal delay={0.1}>
+              <ImageSlot
+                src="/images/clinics/rosa-manhattan-exam-room.jpg"
+                aspectRatio="landscape"
+                alt="Pediatric examination room with cushioned examination bed and panda wall art"
+                placeholderTitle="Pediatric Examination Area"
+                placeholderHint="Examination room"
+              />
+            </Reveal>
+            <Reveal delay={0.14}>
+              <ImageSlot
+                src="/images/clinics/rosa-manhattan-consultation-room.jpg"
+                aspectRatio="landscape"
+                alt="Dr. Sawaria's consultation desk and child height chart inside Rosa Manhattan clinic"
+                placeholderTitle="Consultation Room"
+                placeholderHint="Consultation room"
               />
             </Reveal>
           </div>

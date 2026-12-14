@@ -18,10 +18,11 @@ export function DoctorProfile() {
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <Reveal className="lg:col-span-5">
             <ImageSlot
-              aspectRatio="portrait"
-              alt={`Placeholder for authentic portrait of ${DOCTOR_PROFILE.fullName}`}
+              src="/images/clinics/rosa-manhattan-reception.jpg"
+              aspectRatio="landscape"
+              alt="Clinic reception desk and framed medical qualifications of Dr. Namish Sawaria at Rosa Manhattan"
               placeholderTitle={DOCTOR_PROFILE.fullName}
-              placeholderHint="Replace with verified portrait photograph of Dr. Namish Sawaria (public/images/doctor/)."
+              placeholderHint="Clinic reception and medical credentials"
             />
           </Reveal>
 

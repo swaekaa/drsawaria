@@ -16,10 +16,11 @@ export function Introduction() {
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <Reveal className="lg:col-span-5">
             <ImageSlot
+              src="/images/clinics/rosa-manhattan-waiting-lounge.jpg"
               aspectRatio="landscape"
-              alt="Placeholder for warm clinic environment photograph"
+              alt="Warm pediatric clinic waiting lounge with cushioned seating and child-friendly wall art at Rosa Manhattan"
               placeholderTitle="Warm, Child-Friendly Clinics"
-              placeholderHint="Replace with verified interior photograph of the consultation room (public/images/clinics/)."
+              placeholderHint="Clinic waiting lounge"
             />
           </Reveal>
 

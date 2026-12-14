@@ -5,6 +5,7 @@ interface ImageSlotProps {
   src?: string;
   alt: string;
   aspectRatio?: "portrait" | "landscape" | "square";
+  objectPositionClass?: string;
   placeholderTitle: string;
   placeholderHint: string;
   priority?: boolean;
@@ -25,6 +26,7 @@ export function ImageSlot({
   src,
   alt,
   aspectRatio = "portrait",
+  objectPositionClass = "object-center",
   placeholderTitle,
   placeholderHint,
   priority = false,
@@ -41,7 +43,7 @@ export function ImageSlot({
           fill
           priority={priority}
           sizes="(max-width: 768px) 100vw, 50vw"
-          className="object-cover"
+          className={`object-cover ${objectPositionClass}`.trim()}
         />
       ) : (
         <div
