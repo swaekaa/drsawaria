@@ -8,6 +8,13 @@ import { getVerifiedSpecialities } from "@/lib/specialities";
 
 const COPYRIGHT_YEAR = 2026;
 
+const SOCIAL_LABELS: Record<string, string> = {
+  instagram: "Instagram",
+  facebook: "Facebook",
+  linkedin: "LinkedIn",
+  googleBusiness: "Google Reviews",
+};
+
 /**
  * Editorial site footer presenting brand identity, navigation, verified specialities,
  * both independent clinic locations, contact links, and medical disclaimer.
@@ -87,7 +94,7 @@ export function Footer() {
                     rel="noopener noreferrer"
                     className="hover:text-white transition-colors"
                   >
-                    {platform}
+                    {SOCIAL_LABELS[platform] ?? platform}
                   </a>
                 ))}
               </div>

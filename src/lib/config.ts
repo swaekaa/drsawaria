@@ -24,11 +24,12 @@ export const SITE_CONFIG: SiteConfig = {
     email: process.env.NEXT_PUBLIC_CLINIC_EMAIL || undefined,
   },
   social: {
-    // TODO: Add verified social media and Google Business Profile links when provided
+    // TODO: Add verified social media profile links when provided
     instagram: undefined,
     facebook: undefined,
     linkedin: undefined,
-    googleBusiness: undefined,
+    googleBusiness:
+      "https://www.google.com/search?q=dr+namish+sawaria#lrd=0x3be7bbc74a083daf:0x62ffa3e14f0a86b2,1,,,,",
   },
   navigation: [
     { label: "Home", href: "/" },
