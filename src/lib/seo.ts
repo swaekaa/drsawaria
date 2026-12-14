@@ -30,11 +30,20 @@ export function buildPageMetadata({
       siteName: SITE_CONFIG.brandName,
       locale: "en_IN",
       type: "website",
+      images: [
+        {
+          url: `${SITE_CONFIG.siteUrl}/opengraph-image`,
+          width: 1200,
+          height: 630,
+          alt: `${SITE_CONFIG.brandName} — ${DOCTOR_PROFILE.fullName}`,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: [`${SITE_CONFIG.siteUrl}/opengraph-image`],
     },
   };
 }

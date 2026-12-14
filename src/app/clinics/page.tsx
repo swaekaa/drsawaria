@@ -18,7 +18,7 @@ import {
 } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Our Clinics in Thane West | Rosa Manhattan & Cosmos Regency",
+  title: "Our Clinics in Thane West (Rosa Manhattan & Cosmos Regency)",
   description:
     "Visit Dr. Namish Sawaria's pediatric clinics in Thane West: Rosa Manhattan (Office 1, near Hiranandani Estate) and Cosmos Regency (Shop 16, Waghbil). View timings and directions.",
   path: "/clinics",

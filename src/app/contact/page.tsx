@@ -13,7 +13,7 @@ import { formatTelHref, formatWhatsAppHref, SITE_CONFIG } from "@/lib/config";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Contact & Appointment Inquiry | Dr. Sawaria's Clinic, Thane",
+  title: "Contact & Appointment Inquiry in Thane",
   description:
     "Request a pediatric consultation with Dr. Namish Sawaria in Thane West via WhatsApp, phone (+91 9321075099 / 022-46197032), or our appointment inquiry form.",
   path: "/contact",

@@ -41,7 +41,7 @@ export async function generateMetadata({
   }
 
   return buildPageMetadata({
-    title: `${speciality.title} in Thane | Dr. Namish Sawaria`,
+    title: `${speciality.title} in Thane`,
     description: `${speciality.shortDescription} Consult Dr. Namish Sawaria at Rosa Manhattan or Cosmos Regency in Thane West.`,
     path: `/specialities/${speciality.slug}`,
   });
