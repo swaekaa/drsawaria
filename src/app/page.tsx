@@ -1,50 +1,75 @@
+import { ArrowRight, Calendar } from "lucide-react";
+import { Badge } from "@/components/common/Badge";
+import { Button } from "@/components/common/Button";
+import { ClinicCard } from "@/components/common/ClinicCard";
+import { Container } from "@/components/common/Container";
+import { Reveal } from "@/components/common/Reveal";
+import { Section } from "@/components/common/Section";
+import { SectionHeading } from "@/components/common/SectionHeading";
 import { CLINIC_LOCATIONS } from "@/lib/clinics";
-import { SITE_CONFIG } from "@/lib/config";
 import { DOCTOR_PROFILE } from "@/lib/doctor";
 
 export default function Home() {
   return (
-    <main className="flex-1 section-spacing">
-      <div className="layout-container space-y-12">
-        <header className="max-w-3xl space-y-4 border-b border-border pb-8">
-          <p className="eyebrow-label">Project Initialization</p>
-          <h1 className="heading-hero">{SITE_CONFIG.brandName}</h1>
-          <p className="text-lg text-muted">
-            {DOCTOR_PROFILE.fullName} — {DOCTOR_PROFILE.title} (
-            {DOCTOR_PROFILE.experienceLabel})
-          </p>
-          <p className="text-sm text-muted">
-            {SITE_CONFIG.tagline}. Foundation setup is active and ready for
-            Phase 3 design system and page implementation.
-          </p>
-        </header>
+    <>
+      <Section tone="ivory" spacing="default">
+        <Container>
+          <Reveal className="max-w-3xl space-y-6">
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge tone="sage">{DOCTOR_PROFILE.experienceLabel}</Badge>
+              <Badge tone="ivory">MBBS &bull; DCH &bull; DNB (KEM, Mumbai)</Badge>
+            </div>
 
-        <section aria-labelledby="clinics-preview-heading" className="space-y-6">
-          <h2 id="clinics-preview-heading" className="heading-card">
-            Configured Clinic Locations
-          </h2>
-          <div className="grid gap-6 md:grid-cols-2">
-            {CLINIC_LOCATIONS.map((clinic) => (
-              <article
-                key={clinic.id}
-                className="rounded-2xl border border-border bg-surface p-6 space-y-3"
+            <SectionHeading
+              as="h1"
+              size="hero"
+              eyebrow="Design System & Core Layout"
+              title="Healthy beginnings. Happier futures."
+              description={`${DOCTOR_PROFILE.fullName}, ${DOCTOR_PROFILE.title} in Thane West. Phase 3 design tokens, typography, navigation, and clinic components are active and ready for full homepage assembly in Phase 4.`}
+            />
+
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <Button
+                href="/contact#appointment-inquiry"
+                leftIcon={<Calendar className="h-4 w-4" aria-hidden="true" />}
               >
-                <p className="eyebrow-label">{clinic.label}</p>
-                <h3 className="heading-card">{clinic.name}</h3>
-                <p className="text-sm text-muted">{clinic.formattedAddress}</p>
-                <ul className="space-y-1 pt-2 text-sm text-foreground">
-                  {clinic.timings.map((slot) => (
-                    <li key={slot.days}>
-                      <span className="font-medium">{slot.days}:</span>{" "}
-                      {slot.sessions.join(" & ")}
-                    </li>
-                  ))}
-                </ul>
-              </article>
+                Book an Appointment
+              </Button>
+              <Button
+                href="/clinics"
+                variant="secondary"
+                rightIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+              >
+                Explore Our Clinics
+              </Button>
+            </div>
+          </Reveal>
+        </Container>
+      </Section>
+
+      <Section
+        tone="white"
+        spacing="default"
+        bordered
+        ariaLabelledBy="phase3-clinics-heading"
+      >
+        <Container className="space-y-10">
+          <SectionHeading
+            headingId="phase3-clinics-heading"
+            eyebrow="Two Thane West Locations"
+            title="Independent Clinic Cards"
+            description="Both clinic locations are modeled and rendered independently from centralized configuration."
+          />
+
+          <div className="grid gap-6 md:grid-cols-2">
+            {CLINIC_LOCATIONS.map((clinic, idx) => (
+              <Reveal key={clinic.id} delay={idx * 0.08}>
+                <ClinicCard clinic={clinic} />
+              </Reveal>
             ))}
           </div>
-        </section>
-      </div>
-    </main>
+        </Container>
+      </Section>
+    </>
   );
 }
