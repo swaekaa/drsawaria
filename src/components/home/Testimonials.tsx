@@ -63,13 +63,7 @@ export function Testimonials() {
             <div className="grid gap-6 md:grid-cols-2">
               {approvedTestimonials.map((item, idx) => (
                 <Reveal key={item.id} delay={idx * 0.06}>
-                  <blockquote
-                    className={`flex h-full flex-col justify-between rounded-2xl border border-border border-t-2 bg-background/70 p-6 sm:p-8 ${
-                      idx % 2 === 0
-                        ? "border-t-primary/60"
-                        : "border-t-accent/70"
-                    }`}
-                  >
+                  <blockquote className="flex h-full flex-col justify-between rounded-2xl border border-border bg-background/70 p-6 transition-colors duration-200 hover:border-primary/35 sm:p-8">
                     <div className="space-y-4">
                       <div className="flex items-center justify-between gap-3">
                         <div

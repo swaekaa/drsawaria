@@ -45,11 +45,7 @@ export function Specialities() {
             const isWarm = idx % 2 === 1;
             return (
               <Reveal key={item.id} delay={idx * 0.05}>
-                <article
-                  className={`group flex h-full flex-col justify-between rounded-2xl border border-border border-t-2 bg-background/70 p-6 transition-colors duration-200 hover:border-secondary hover:bg-surface ${
-                    isWarm ? "border-t-accent/70" : "border-t-primary/65"
-                  }`}
-                >
+                <article className="group flex h-full flex-col justify-between rounded-2xl border border-border bg-background/70 p-6 transition-colors duration-200 hover:border-primary/35 hover:bg-surface">
                   <div className="space-y-4">
                     <div
                       className={`flex h-11 w-11 items-center justify-center rounded-xl border transition-colors ${
