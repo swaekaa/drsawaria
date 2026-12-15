@@ -85,6 +85,8 @@ export interface SpecialityItem {
   overview: string;
   conditions: readonly string[];
   iconName: SpecialityIconName;
+  imageUrl?: string;
+  imageAlt?: string;
   featuredOnHome: boolean;
   verificationStatus: SpecialityVerificationStatus;
 }

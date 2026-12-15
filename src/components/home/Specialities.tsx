@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/common/Button";
 import { Container } from "@/components/common/Container";
@@ -9,7 +10,7 @@ import { SpecialityIcon } from "@/components/common/SpecialityIcon";
 import { getVerifiedSpecialities } from "@/lib/specialities";
 
 /**
- * Editorial grid displaying verified pediatric specialities and conditions treated.
+ * Editorial grid displaying verified pediatric specialities with relevant photography.
  */
 export function Specialities() {
   const verifiedSpecialities = getVerifiedSpecialities().filter(
@@ -43,31 +44,48 @@ export function Specialities() {
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {verifiedSpecialities.map((item, idx) => {
             const isWarm = idx % 2 === 1;
+            const isPortraitCrop = item.slug === "general-pediatrics";
             return (
               <Reveal key={item.id} delay={idx * 0.05}>
-                <article className="group flex h-full flex-col justify-between rounded-2xl border border-border bg-background/70 p-6 transition-colors duration-200 hover:border-primary/35 hover:bg-surface">
-                  <div className="space-y-4">
-                    <div
-                      className={`flex h-11 w-11 items-center justify-center rounded-xl border transition-colors ${
-                        isWarm
-                          ? "border-accent/35 bg-surface-warm text-accent-deep group-hover:bg-accent group-hover:text-white"
-                          : "border-secondary/60 bg-surface-sage text-primary group-hover:bg-primary group-hover:text-white"
-                      }`}
-                    >
-                      <SpecialityIcon name={item.iconName} />
-                    </div>
+                <article className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-background/70 transition-colors duration-200 hover:border-primary/35 hover:bg-surface">
+                  <div>
+                    {item.imageUrl ? (
+                      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border/80 bg-surface-sage">
+                        <Image
+                          src={item.imageUrl}
+                          alt={item.imageAlt || item.title}
+                          fill
+                          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          className={`object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
+                            isPortraitCrop ? "object-[50%_22%]" : "object-center"
+                          }`}
+                        />
+                      </div>
+                    ) : null}
 
-                    <div className="space-y-2">
-                      <h3 className="font-serif text-xl leading-snug text-foreground">
-                        {item.title}
-                      </h3>
+                    <div className="space-y-3.5 p-6">
+                      <div className="flex items-center gap-3">
+                        <div
+                          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-colors ${
+                            isWarm
+                              ? "border-accent/35 bg-surface-warm text-accent-deep group-hover:bg-accent group-hover:text-white"
+                              : "border-secondary/60 bg-surface-sage text-primary group-hover:bg-primary group-hover:text-white"
+                          }`}
+                        >
+                          <SpecialityIcon name={item.iconName} className="h-4 w-4" />
+                        </div>
+                        <h3 className="font-serif text-xl leading-snug text-foreground">
+                          {item.title}
+                        </h3>
+                      </div>
+
                       <p className="text-sm leading-relaxed text-muted">
                         {item.shortDescription}
                       </p>
                     </div>
                   </div>
 
-                  <div className="mt-6 border-t border-border/70 pt-4">
+                  <div className="mx-6 mb-6 border-t border-border/70 pt-4">
                     <Link
                       href={`/specialities/${item.slug}`}
                       className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline underline-offset-4"
@@ -85,7 +103,7 @@ export function Specialities() {
           })}
 
           <Reveal delay={verifiedSpecialities.length * 0.05}>
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-primary/15 bg-primary p-6 text-white">
+            <div className="flex h-full flex-col justify-between rounded-2xl border border-primary/15 bg-primary p-6 sm:p-7 text-white">
               <div className="space-y-3">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-secondary">
                   Need Guidance?

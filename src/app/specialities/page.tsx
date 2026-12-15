@@ -1,4 +1,5 @@
 import { ArrowRight, CheckCircle2, Info } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { Button } from "@/components/common/Button";
@@ -59,45 +60,63 @@ export default function SpecialitiesPage() {
           <div className="grid gap-6 md:grid-cols-2">
             {specialities.map((item, idx) => (
               <Reveal key={item.id} delay={idx * 0.05}>
-                <article className="flex h-full flex-col justify-between rounded-2xl border border-border bg-background/60 p-6 sm:p-8">
-                  <div className="space-y-5">
-                    <div className="flex items-center gap-4">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-secondary/60 bg-surface text-primary">
-                        <SpecialityIcon name={item.iconName} className="h-6 w-6" />
-                      </div>
-                      <h3 className="font-serif text-2xl leading-snug text-foreground">
-                        {item.title}
-                      </h3>
-                    </div>
-
-                    <p className="text-sm leading-relaxed text-muted sm:text-base">
-                      {item.overview}
-                    </p>
-
-                    {item.conditions.length > 0 ? (
-                      <div className="space-y-2 border-t border-border/70 pt-4">
-                        <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-                          Key Areas Addressed
-                        </p>
-                        <ul className="space-y-1.5 text-sm text-foreground">
-                          {item.conditions.map((condition) => (
-                            <li
-                              key={condition}
-                              className="flex items-start gap-2"
-                            >
-                              <CheckCircle2
-                                className="mt-0.5 h-4 w-4 shrink-0 text-primary/75"
-                                aria-hidden="true"
-                              />
-                              <span>{condition}</span>
-                            </li>
-                          ))}
-                        </ul>
+                <article className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-background/60 transition-colors duration-200 hover:border-primary/35 hover:bg-surface">
+                  <div>
+                    {item.imageUrl ? (
+                      <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-border/80 bg-surface-sage">
+                        <Image
+                          src={item.imageUrl}
+                          alt={item.imageAlt || item.title}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                          className={`object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
+                            item.slug === "general-pediatrics"
+                              ? "object-[50%_22%]"
+                              : "object-center"
+                          }`}
+                        />
                       </div>
                     ) : null}
+
+                    <div className="space-y-5 p-6 sm:p-8">
+                      <div className="flex items-center gap-4">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-secondary/60 bg-surface text-primary">
+                          <SpecialityIcon name={item.iconName} className="h-6 w-6" />
+                        </div>
+                        <h3 className="font-serif text-2xl leading-snug text-foreground">
+                          {item.title}
+                        </h3>
+                      </div>
+
+                      <p className="text-sm leading-relaxed text-muted sm:text-base">
+                        {item.overview}
+                      </p>
+
+                      {item.conditions.length > 0 ? (
+                        <div className="space-y-2 border-t border-border/70 pt-4">
+                          <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+                            Key Areas Addressed
+                          </p>
+                          <ul className="space-y-1.5 text-sm text-foreground">
+                            {item.conditions.map((condition) => (
+                              <li
+                                key={condition}
+                                className="flex items-start gap-2"
+                              >
+                                <CheckCircle2
+                                  className="mt-0.5 h-4 w-4 shrink-0 text-primary/75"
+                                  aria-hidden="true"
+                                />
+                                <span>{condition}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ) : null}
+                    </div>
                   </div>
 
-                  <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-5">
+                  <div className="mx-6 mb-6 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-5 sm:mx-8 sm:mb-8">
                     <Link
                       href={`/specialities/${item.slug}`}
                       className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline underline-offset-4"

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { Button } from "@/components/common/Button";
 import { Container } from "@/components/common/Container";
+import { ImageSlot } from "@/components/common/ImageSlot";
 import { JsonLd } from "@/components/common/JsonLd";
 import { Reveal } from "@/components/common/Reveal";
 import { Section } from "@/components/common/Section";
@@ -84,26 +85,46 @@ export default async function SpecialityDetailPage({
             ]}
           />
 
-          <div className="max-w-3xl space-y-5">
-            <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-secondary/60 bg-surface text-primary">
-              <SpecialityIcon name={speciality.iconName} className="h-6 w-6" />
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="space-y-5 lg:col-span-7">
+              <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-secondary/60 bg-surface text-primary">
+                <SpecialityIcon name={speciality.iconName} className="h-6 w-6" />
+              </div>
+              <Eyebrow>Pediatric Care Area</Eyebrow>
+              <DisplayHeading as="h1" size="hero">
+                {speciality.title}
+              </DisplayHeading>
+              <LeadText>{speciality.overview}</LeadText>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Button
+                  href="/contact#appointment-inquiry"
+                  leftIcon={<Calendar className="h-4 w-4" aria-hidden="true" />}
+                >
+                  Request an Appointment
+                </Button>
+                <Button href="/clinics" variant="secondary">
+                  Clinic Locations &amp; Timings
+                </Button>
+              </div>
             </div>
-            <Eyebrow>Pediatric Care Area</Eyebrow>
-            <DisplayHeading as="h1" size="hero">
-              {speciality.title}
-            </DisplayHeading>
-            <LeadText>{speciality.overview}</LeadText>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Button
-                href="/contact#appointment-inquiry"
-                leftIcon={<Calendar className="h-4 w-4" aria-hidden="true" />}
-              >
-                Request an Appointment
-              </Button>
-              <Button href="/clinics" variant="secondary">
-                Clinic Locations &amp; Timings
-              </Button>
-            </div>
+
+            {speciality.imageUrl ? (
+              <div className="lg:col-span-5">
+                <ImageSlot
+                  src={speciality.imageUrl}
+                  aspectRatio="landscape"
+                  objectPositionClass={
+                    speciality.slug === "general-pediatrics"
+                      ? "object-[50%_22%]"
+                      : "object-center"
+                  }
+                  priority
+                  alt={speciality.imageAlt || speciality.title}
+                  placeholderTitle={speciality.title}
+                  placeholderHint={speciality.title}
+                />
+              </div>
+            ) : null}
           </div>
         </Container>
       </Section>
