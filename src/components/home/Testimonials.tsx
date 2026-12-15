@@ -32,7 +32,7 @@ export function Testimonials() {
             eyebrow="Families We Serve"
             title="Words from parents."
             align="center"
-            description="Authentic Google reviews from families visiting Dr. Namish Sawaria in Thane West."
+            description="Google reviews from families visiting Dr. Namish Sawaria in Thane West."
           />
 
           <div className="inline-flex items-center gap-2.5 rounded-full border border-border bg-background px-4 py-1.5 text-sm">
