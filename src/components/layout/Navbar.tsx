@@ -1,6 +1,7 @@
 "use client";
 
 import { Calendar, Menu, Phone } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -42,23 +43,15 @@ export function Navbar() {
             className="group flex items-center gap-3 focus-visible:rounded-lg"
             aria-label={`${SITE_CONFIG.brandName}, Home`}
           >
-            <span
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-secondary/60 bg-primary text-white transition-colors group-hover:bg-primary-hover"
-              aria-hidden="true"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                className="h-5 w-5"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M12 4v16" />
-                <path d="M4 12h16" />
-                <circle cx="12" cy="12" r="9" className="opacity-35" />
-              </svg>
+            <span className="relative flex h-11 w-11 shrink-0 overflow-hidden rounded-full border border-border bg-white transition-transform duration-200 group-hover:scale-105">
+              <Image
+                src="/images/brand/dr-sawaria-logo.png"
+                alt="Dr. Sawaria Clinic logo"
+                width={44}
+                height={44}
+                priority
+                className="h-full w-full object-cover"
+              />
             </span>
             <span className="flex flex-col">
               <span className="font-serif text-xl leading-tight text-primary">

@@ -1,4 +1,5 @@
 import { MapPin, MessageCircle, Phone } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/common/Container";
 import { CLINIC_LOCATIONS } from "@/lib/clinics";
@@ -31,13 +32,24 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Brand & Contact */}
           <div className="space-y-5 lg:col-span-4">
-            <div className="space-y-2">
-              <p className="font-serif text-2xl text-white">
-                {SITE_CONFIG.brandName}
-              </p>
-              <p className="text-xs font-medium uppercase tracking-[0.12em] text-secondary">
-                {DOCTOR_PROFILE.fullName} &bull; MBBS, DCH, DNB
-              </p>
+            <div className="flex items-center gap-3.5">
+              <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full border border-white/20 bg-white">
+                <Image
+                  src="/images/brand/dr-sawaria-logo.png"
+                  alt="Dr. Sawaria Clinic logo"
+                  width={48}
+                  height={48}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="space-y-1">
+                <p className="font-serif text-2xl leading-tight text-white">
+                  {SITE_CONFIG.brandName}
+                </p>
+                <p className="text-xs font-medium uppercase tracking-[0.12em] text-secondary">
+                  {DOCTOR_PROFILE.fullName} &bull; MBBS, DCH, DNB
+                </p>
+              </div>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-white/80">
               {SITE_CONFIG.description}
