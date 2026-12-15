@@ -69,19 +69,6 @@ export function Specialities() {
                         {item.shortDescription}
                       </p>
                     </div>
-
-                    {item.conditions.length > 0 ? (
-                      <ul className="flex flex-wrap gap-1.5 pt-1">
-                        {item.conditions.slice(0, 3).map((condition) => (
-                          <li
-                            key={condition}
-                            className="rounded-full border border-border bg-surface px-2.5 py-0.5 text-xs text-muted"
-                          >
-                            {condition}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
                   </div>
 
                   <div className="mt-6 border-t border-border/70 pt-4">

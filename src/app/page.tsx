@@ -8,7 +8,6 @@ import { Introduction } from "@/components/home/Introduction";
 import { Specialities } from "@/components/home/Specialities";
 import { Testimonials } from "@/components/home/Testimonials";
 import { TrustSection } from "@/components/home/TrustSection";
-import { WhyChooseUs } from "@/components/home/WhyChooseUs";
 import {
   buildAllClinicSchemas,
   buildPageMetadata,
@@ -37,7 +36,6 @@ export default function Home() {
       <TrustSection />
       <Introduction />
       <Specialities />
-      <WhyChooseUs />
       <DoctorProfile />
       <ClinicLocations />
       <Testimonials />

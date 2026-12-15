@@ -14,7 +14,7 @@ import { FAQS } from "@/lib/faqs";
  * timings, and appointment inquiries.
  */
 export function FAQ() {
-  const [openId, setOpenId] = useState<string | null>(FAQS[0]?.id ?? null);
+  const [openId, setOpenId] = useState<string | null>(null);
 
   const handleToggle = (id: string) => {
     setOpenId((prev) => (prev === id ? null : id));

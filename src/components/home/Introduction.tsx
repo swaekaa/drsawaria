@@ -30,15 +30,8 @@ export function Introduction() {
               headingId="care-philosophy-heading"
               eyebrow="Care Philosophy"
               title="Care that grows with your child."
-              description="Every stage from the newborn weeks to school years brings new questions for parents. Thoughtful pediatric care means unhurried listening, clear explanations, and clinical decisions grounded in decades of hands-on experience."
+              description="Every stage from the newborn weeks to school years brings new questions. Thoughtful pediatric care means unhurried listening, remembering your child's history, and clear guidance for parents."
             />
-
-            <p className="text-base leading-relaxed text-muted">
-              At Dr. Sawaria&apos;s clinics in Thane West, families find calm,
-              consistent medical guidance for routine immunizations, newborn
-              health checks, respiratory concerns, and seasonal childhood
-              illnesses — led personally by Dr. Namish Sawaria.
-            </p>
 
             <div className="pt-1">
               <Button
