@@ -3,6 +3,7 @@ import { Button } from "@/components/common/Button";
 import { Container } from "@/components/common/Container";
 import { ImageSlot } from "@/components/common/ImageSlot";
 import { Reveal } from "@/components/common/Reveal";
+import { ScrollParallax } from "@/components/common/ScrollParallax";
 import { Section } from "@/components/common/Section";
 import { SectionHeading } from "@/components/common/SectionHeading";
 
@@ -13,19 +14,21 @@ export function Introduction() {
   return (
     <Section tone="ivory" spacing="default" ariaLabelledBy="care-philosophy-heading">
       <Container>
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          <Reveal className="lg:col-span-5">
-            <ImageSlot
-              src="/images/clinics/rosa-manhattan-waiting-lounge.jpg"
-              aspectRatio="landscape"
-              imageClassName="scale-[1.08] origin-center group-hover:scale-[1.12]"
-              alt="Warm pediatric clinic waiting lounge with cushioned seating and child-friendly wall art at Rosa Manhattan"
-              placeholderTitle="Warm, Child-Friendly Clinics"
-              placeholderHint="Clinic waiting lounge"
-            />
+        <div className="grid items-center gap-10 overflow-x-clip lg:grid-cols-12 lg:gap-14">
+          <Reveal direction="left" className="lg:col-span-5">
+            <ScrollParallax offset={14}>
+              <ImageSlot
+                src="/images/clinics/rosa-manhattan-waiting-lounge.jpg"
+                aspectRatio="landscape"
+                imageClassName="scale-[1.08] origin-center group-hover:scale-[1.12]"
+                alt="Warm pediatric clinic waiting lounge with cushioned seating and child-friendly wall art at Rosa Manhattan"
+                placeholderTitle="Warm, Child-Friendly Clinics"
+                placeholderHint="Clinic waiting lounge"
+              />
+            </ScrollParallax>
           </Reveal>
 
-          <Reveal delay={0.08} className="space-y-6 lg:col-span-7">
+          <Reveal direction="right" delay={0.1} className="space-y-6 lg:col-span-7">
             <SectionHeading
               headingId="care-philosophy-heading"
               eyebrow="Care Philosophy"

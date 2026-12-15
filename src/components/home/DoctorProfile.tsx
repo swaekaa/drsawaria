@@ -4,6 +4,7 @@ import { Button } from "@/components/common/Button";
 import { Container } from "@/components/common/Container";
 import { ImageSlot } from "@/components/common/ImageSlot";
 import { Reveal } from "@/components/common/Reveal";
+import { ScrollParallax } from "@/components/common/ScrollParallax";
 import { Section } from "@/components/common/Section";
 import { DisplayHeading, Eyebrow, LeadText } from "@/components/common/Typography";
 import { DOCTOR_PROFILE } from "@/lib/doctor";
@@ -15,19 +16,21 @@ export function DoctorProfile() {
   return (
     <Section tone="sage" spacing="default" bordered ariaLabelledBy="doctor-profile-heading">
       <Container>
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          <Reveal className="lg:col-span-5">
-            <ImageSlot
-              src="/images/clinics/rosa-manhattan-reception.jpg"
-              aspectRatio="landscape"
-              imageClassName="scale-[1.16] origin-[48%_48%] group-hover:scale-[1.2]"
-              alt="Clinic reception desk and framed medical qualifications of Dr. Namish Sawaria at Rosa Manhattan"
-              placeholderTitle={DOCTOR_PROFILE.fullName}
-              placeholderHint="Clinic reception and medical credentials"
-            />
+        <div className="grid items-center gap-10 overflow-x-clip lg:grid-cols-12 lg:gap-14">
+          <Reveal direction="left" className="lg:col-span-5">
+            <ScrollParallax offset={14}>
+              <ImageSlot
+                src="/images/clinics/rosa-manhattan-reception.jpg"
+                aspectRatio="landscape"
+                imageClassName="scale-[1.16] origin-[48%_48%] group-hover:scale-[1.2]"
+                alt="Clinic reception desk and framed medical qualifications of Dr. Namish Sawaria at Rosa Manhattan"
+                placeholderTitle={DOCTOR_PROFILE.fullName}
+                placeholderHint="Clinic reception and medical credentials"
+              />
+            </ScrollParallax>
           </Reveal>
 
-          <Reveal delay={0.08} className="space-y-6 lg:col-span-7">
+          <Reveal direction="right" delay={0.1} className="space-y-6 lg:col-span-7">
             <div className="space-y-3">
               <Eyebrow>Meet the Doctor</Eyebrow>
               <DisplayHeading id="doctor-profile-heading" as="h2" size="section">

@@ -18,7 +18,7 @@ export function FinalCTA() {
       ariaLabelledBy="final-cta-heading"
     >
       <Container>
-        <Reveal className="mx-auto max-w-3xl space-y-7 text-center">
+        <Reveal direction="scale" className="mx-auto max-w-3xl space-y-7 text-center">
           <SectionHeading
             headingId="final-cta-heading"
             eyebrow="Appointments & Inquiries"

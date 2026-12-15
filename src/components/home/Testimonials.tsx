@@ -26,7 +26,7 @@ export function Testimonials() {
       ariaLabelledBy="testimonials-heading"
     >
       <Container className="space-y-10">
-        <div className="space-y-5 text-center">
+        <Reveal direction="scale" className="space-y-5 text-center">
           <SectionHeading
             headingId="testimonials-heading"
             eyebrow="Families We Serve"
@@ -56,14 +56,14 @@ export function Testimonials() {
               {GOOGLE_REVIEWS_SUMMARY.platform}
             </span>
           </div>
-        </div>
+        </Reveal>
 
         {approvedTestimonials.length > 0 ? (
           <>
             <div className="grid gap-6 md:grid-cols-2">
               {approvedTestimonials.map((item, idx) => (
-                <Reveal key={item.id} delay={idx * 0.06}>
-                  <blockquote className="flex h-full flex-col justify-between rounded-2xl border border-border bg-background/70 p-6 transition-colors duration-200 hover:border-primary/35 sm:p-8">
+                <Reveal key={item.id} delay={idx * 0.09}>
+                  <blockquote className="flex h-full flex-col justify-between rounded-2xl border border-border bg-background/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 sm:p-8">
                     <div className="space-y-4">
                       <div className="flex items-center justify-between gap-3">
                         <div

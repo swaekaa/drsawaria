@@ -4,6 +4,7 @@ import { Button } from "@/components/common/Button";
 import { Container } from "@/components/common/Container";
 import { ImageSlot } from "@/components/common/ImageSlot";
 import { Reveal } from "@/components/common/Reveal";
+import { ScrollParallax } from "@/components/common/ScrollParallax";
 import { Section } from "@/components/common/Section";
 import { DisplayHeading, Eyebrow, LeadText } from "@/components/common/Typography";
 import { formatTelHref, SITE_CONFIG } from "@/lib/config";
@@ -73,8 +74,8 @@ export function Hero() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.1} className="relative lg:col-span-6">
-            <div className="relative mx-auto max-w-lg lg:max-w-none">
+          <Reveal delay={0.12} direction="scale" className="relative lg:col-span-6">
+            <ScrollParallax offset={14} className="relative mx-auto max-w-lg lg:max-w-none">
               <div
                 aria-hidden="true"
                 className="absolute -top-4 -right-4 -z-10 hidden h-full w-full rounded-2xl border border-accent/35 bg-surface-warm sm:block"
@@ -104,7 +105,7 @@ export function Hero() {
                   {DOCTOR_PROFILE.experienceLabel}
                 </Badge>
               </div>
-            </div>
+            </ScrollParallax>
           </Reveal>
         </div>
       </Container>

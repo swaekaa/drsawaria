@@ -25,29 +25,31 @@ export function Specialities() {
       ariaLabelledBy="specialities-heading"
     >
       <Container className="space-y-12">
-        <SectionHeading
-          headingId="specialities-heading"
-          eyebrow="Clinical Focus Areas"
-          title="Pediatric care across infancy and childhood."
-          description="Consultations covering newborn care, routine vaccinations, respiratory allergies, and common childhood infections."
-          action={
-            <Button
-              href="/specialities"
-              variant="secondary"
-              rightIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
-            >
-              All Specialities
-            </Button>
-          }
-        />
+        <Reveal>
+          <SectionHeading
+            headingId="specialities-heading"
+            eyebrow="Clinical Focus Areas"
+            title="Pediatric care across infancy and childhood."
+            description="Consultations covering newborn care, routine vaccinations, respiratory allergies, and common childhood infections."
+            action={
+              <Button
+                href="/specialities"
+                variant="secondary"
+                rightIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+              >
+                All Specialities
+              </Button>
+            }
+          />
+        </Reveal>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {verifiedSpecialities.map((item, idx) => {
             const isWarm = idx % 2 === 1;
             const isPortraitCrop = item.slug === "general-pediatrics";
             return (
-              <Reveal key={item.id} delay={idx * 0.05}>
-                <article className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-background/70 transition-colors duration-200 hover:border-primary/35 hover:bg-surface">
+              <Reveal key={item.id} delay={idx * 0.08}>
+                <article className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-background/70 transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:bg-surface">
                   <div>
                     {item.imageUrl ? (
                       <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border/80 bg-surface-sage">
@@ -102,7 +104,7 @@ export function Specialities() {
             );
           })}
 
-          <Reveal delay={verifiedSpecialities.length * 0.05}>
+          <Reveal delay={verifiedSpecialities.length * 0.08}>
             <div className="flex h-full flex-col justify-between rounded-2xl border border-primary/15 bg-primary p-6 sm:p-7 text-white">
               <div className="space-y-3">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-secondary">

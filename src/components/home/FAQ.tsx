@@ -23,15 +23,17 @@ export function FAQ() {
   return (
     <Section tone="ivory" spacing="default" ariaLabelledBy="faq-heading">
       <Container size="narrow" className="space-y-10">
-        <SectionHeading
-          headingId="faq-heading"
-          eyebrow="Common Questions"
-          title="Frequently asked questions."
-          align="center"
-          description="Quick answers about visiting Dr. Sawaria's clinics in Thane West."
-        />
-
         <Reveal>
+          <SectionHeading
+            headingId="faq-heading"
+            eyebrow="Common Questions"
+            title="Frequently asked questions."
+            align="center"
+            description="Quick answers about visiting Dr. Sawaria's clinics in Thane West."
+          />
+        </Reveal>
+
+        <Reveal delay={0.08}>
           <div className="divide-y divide-border rounded-2xl border border-border bg-surface">
             {FAQS.map((item) => {
               const isOpen = openId === item.id;

@@ -9,6 +9,7 @@ import { Button } from "@/components/common/Button";
 import { Container } from "@/components/common/Container";
 import { formatTelHref, SITE_CONFIG } from "@/lib/config";
 import { MobileMenu } from "./MobileMenu";
+import { ScrollProgress } from "./ScrollProgress";
 
 /**
  * Sticky editorial site header with scroll surface transition, active states, and mobile drawer.
@@ -127,6 +128,7 @@ export function Navbar() {
             </button>
           </div>
         </Container>
+        <ScrollProgress />
       </header>
 
       <MobileMenu
