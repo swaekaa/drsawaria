@@ -1,4 +1,5 @@
 import { ExternalLink, MessageSquareQuote, Quote, Star } from "lucide-react";
+import Image from "next/image";
 import { Button } from "@/components/common/Button";
 import { Container } from "@/components/common/Container";
 import { Reveal } from "@/components/common/Reveal";
@@ -99,11 +100,26 @@ export function Testimonials() {
                         &ldquo;{item.quote}&rdquo;
                       </p>
                     </div>
-                    <footer className="mt-6 flex items-center justify-between border-t border-border/70 pt-4 text-sm">
-                      <cite className="font-medium not-italic text-primary">
-                        {item.author}
-                      </cite>
-                      <span className="text-xs text-muted">{item.source}</span>
+                    <footer className="mt-6 flex items-center justify-between gap-3 border-t border-border/70 pt-4 text-sm">
+                      <div className="flex items-center gap-3">
+                        <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-border bg-surface-sage">
+                          <Image
+                            src={item.avatarUrl}
+                            alt={`${item.author} display picture`}
+                            width={44}
+                            height={44}
+                            className="h-full w-full scale-110 object-cover"
+                          />
+                        </div>
+                        <div>
+                          <cite className="block font-medium not-italic text-primary">
+                            {item.author}
+                          </cite>
+                          <span className="text-xs text-muted">
+                            {item.source}
+                          </span>
+                        </div>
+                      </div>
                     </footer>
                   </blockquote>
                 </Reveal>
