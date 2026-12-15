@@ -1,14 +1,17 @@
-import { ExternalLink, MessageSquareQuote, Quote } from "lucide-react";
+import { ExternalLink, MessageSquareQuote, Quote, Star } from "lucide-react";
 import { Button } from "@/components/common/Button";
 import { Container } from "@/components/common/Container";
 import { Reveal } from "@/components/common/Reveal";
 import { Section } from "@/components/common/Section";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { SITE_CONFIG } from "@/lib/config";
-import { getApprovedTestimonials } from "@/lib/testimonials";
+import {
+  getApprovedTestimonials,
+  GOOGLE_REVIEWS_SUMMARY,
+} from "@/lib/testimonials";
 
 /**
- * Patient feedback section displaying verified reviews and a direct Google Reviews link.
+ * Patient feedback section displaying verbatim Google reviews and verified rating summary.
  */
 export function Testimonials() {
   const approvedTestimonials = getApprovedTestimonials();
@@ -21,14 +24,38 @@ export function Testimonials() {
       bordered
       ariaLabelledBy="testimonials-heading"
     >
-      <Container className="space-y-12">
-        <SectionHeading
-          headingId="testimonials-heading"
-          eyebrow="Families We Serve"
-          title="Words from parents."
-          align="center"
-          description="Authentic parent experiences with Dr. Namish Sawaria's pediatric care in Thane West."
-        />
+      <Container className="space-y-10">
+        <div className="space-y-5 text-center">
+          <SectionHeading
+            headingId="testimonials-heading"
+            eyebrow="Families We Serve"
+            title="Words from parents."
+            align="center"
+            description="Authentic Google reviews from families visiting Dr. Namish Sawaria in Thane West."
+          />
+
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-border bg-background px-4 py-1.5 text-sm">
+            <span className="font-semibold text-foreground">
+              {GOOGLE_REVIEWS_SUMMARY.rating}
+            </span>
+            <span
+              className="flex items-center gap-0.5 text-accent-deep"
+              aria-label={`${GOOGLE_REVIEWS_SUMMARY.rating} out of 5 stars`}
+            >
+              {Array.from({ length: 5 }).map((_, idx) => (
+                <Star
+                  key={idx}
+                  className="h-3.5 w-3.5 fill-current"
+                  aria-hidden="true"
+                />
+              ))}
+            </span>
+            <span className="text-xs text-muted">
+              Based on {GOOGLE_REVIEWS_SUMMARY.reviewCount}{" "}
+              {GOOGLE_REVIEWS_SUMMARY.platform}
+            </span>
+          </div>
+        </div>
 
         {approvedTestimonials.length > 0 ? (
           <>
@@ -43,15 +70,31 @@ export function Testimonials() {
                     }`}
                   >
                     <div className="space-y-4">
-                      <div
-                        className={`inline-flex h-9 w-9 items-center justify-center rounded-xl ${
-                          idx % 2 === 0
-                            ? "bg-surface-sage text-primary"
-                            : "bg-surface-warm text-accent-deep"
-                        }`}
-                      >
-                        <Quote className="h-4 w-4" aria-hidden="true" />
+                      <div className="flex items-center justify-between gap-3">
+                        <div
+                          className={`inline-flex h-9 w-9 items-center justify-center rounded-xl ${
+                            idx % 2 === 0
+                              ? "bg-surface-sage text-primary"
+                              : "bg-surface-warm text-accent-deep"
+                          }`}
+                        >
+                          <Quote className="h-4 w-4" aria-hidden="true" />
+                        </div>
+
+                        <div
+                          className="flex items-center gap-0.5 text-accent-deep"
+                          aria-label={`${item.rating} out of 5 stars`}
+                        >
+                          {Array.from({ length: item.rating }).map((_, sIdx) => (
+                            <Star
+                              key={sIdx}
+                              className="h-3.5 w-3.5 fill-current"
+                              aria-hidden="true"
+                            />
+                          ))}
+                        </div>
                       </div>
+
                       <p className="text-base leading-relaxed text-foreground">
                         &ldquo;{item.quote}&rdquo;
                       </p>
@@ -60,9 +103,7 @@ export function Testimonials() {
                       <cite className="font-medium not-italic text-primary">
                         {item.author}
                       </cite>
-                      {item.source ? (
-                        <span className="text-xs text-muted">{item.source}</span>
-                      ) : null}
+                      <span className="text-xs text-muted">{item.source}</span>
                     </footer>
                   </blockquote>
                 </Reveal>
@@ -79,7 +120,7 @@ export function Testimonials() {
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   }
                 >
-                  Read More Reviews on Google
+                  Read All {GOOGLE_REVIEWS_SUMMARY.reviewCount} Reviews on Google
                 </Button>
               </div>
             ) : null}

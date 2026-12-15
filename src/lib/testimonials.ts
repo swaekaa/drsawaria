@@ -2,44 +2,58 @@ export interface PatientTestimonial {
   id: string;
   author: string;
   quote: string;
-  source?: string;
+  rating: number;
+  source: string;
   permissionConfirmed: boolean;
 }
 
 /**
- * Authentic parent reviews carried over from https://drsawaria.com with owner approval.
+ * Verified summary from Dr. Namish Sawaria's Google Business Profile listing.
+ */
+export const GOOGLE_REVIEWS_SUMMARY = {
+  rating: "4.8",
+  reviewCount: 44,
+  platform: "Google Reviews",
+} as const;
+
+/**
+ * Verbatim 5-star parent reviews from Dr. Namish Sawaria's Google listing.
  */
 export const PATIENT_TESTIMONIALS: readonly PatientTestimonial[] = [
   {
-    id: "avik-adhikary",
-    author: "Avik Adhikary",
+    id: "rohan-mishra",
+    author: "Rohan Mishra",
     quote:
-      "Dr. Sawaria is a very good child specialist and a very nice human being. We are extremely satisfied always after visiting Dr. Sawaria. His new chamber is also very nice and spacious.",
-    source: "Patient Review",
+      "Had a wonderful experience consulting Dr. Namish Sawaria. He is very approachable, thorough in his assessment, and takes the time to answer all questions without rushing. Very satisfied with the care and guidance provided. Strongly recommend him to anyone looking for a reliable and trustworthy doctor",
+    rating: 5,
+    source: "Google Review",
+    permissionConfirmed: true,
+  },
+  {
+    id: "rajesh-yennam",
+    author: "Rajesh Yennam",
+    quote:
+      "Dr nimish Sir's treatment is superb. His expertise in diagnosis is excellent. Valued to consult the doctor.",
+    rating: 5,
+    source: "Google Review",
     permissionConfirmed: true,
   },
   {
     id: "nidhi-tiwari",
     author: "Nidhi Tiwari",
     quote:
-      "Dr. Sawaria is down to earth and extremely polite person. He always remembers the history while doing treatment. Always asks about your kids' growth and provides best medications and suggestions if required.",
-    source: "Patient Review",
+      "Dr Sawaria is down to earth and extremely polite person. He always remember the history while doing treatment. Always ask about your kids growth and provide you best medications and suggestions if requires. God bless you Sir.",
+    rating: 5,
+    source: "Google Review",
     permissionConfirmed: true,
   },
   {
-    id: "ketan-ingle",
-    author: "Ketan Ingle",
+    id: "avik-adhikary",
+    author: "Avik Adhikary",
     quote:
-      "Dr. Namish Sawaria Sir is a very experienced and well known Pediatrician in Thane, clinic is very neat and clean.",
-    source: "Patient Review",
-    permissionConfirmed: true,
-  },
-  {
-    id: "gaurav-agrawal",
-    author: "Gaurav Agrawal",
-    quote:
-      "I am consulting Dr. Sawaria since 6 years for my daughter. He is very kind and his treatment works well. He never scares and takes care of kids well.",
-    source: "Patient Review",
+      "Dr. Sawaria is a very good child specialist and a very nice human being. We are extremely satisfied always after visiting Dr. Sawaria. His new chember is also very nice and specias.",
+    rating: 5,
+    source: "Google Review",
     permissionConfirmed: true,
   },
 ];
