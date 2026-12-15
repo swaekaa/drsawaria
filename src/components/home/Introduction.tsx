@@ -30,7 +30,7 @@ export function Introduction() {
               headingId="care-philosophy-heading"
               eyebrow="Care Philosophy"
               title="Care that grows with your child."
-              description="Every stage from the newborn weeks to school years brings new questions. Thoughtful pediatric care means unhurried listening, remembering your child's history, and clear guidance for parents."
+              description="Every stage from the newborn weeks to school years brings new questions. Good pediatric care means listening carefully, remembering your child's medical history, and giving parents clear, practical guidance."
             />
 
             <div className="pt-1">

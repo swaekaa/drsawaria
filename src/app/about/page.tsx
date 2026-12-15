@@ -28,7 +28,7 @@ import {
 export const metadata = buildPageMetadata({
   title: "About Dr. Namish Sawaria | Pediatrician in Thane",
   description:
-    "Learn about Dr. Namish Sawaria (MBBS, DCH, DNB — KEM Hospital, Mumbai), Senior Consultant Pediatrician with 25+ years of experience in newborn and child healthcare in Thane.",
+    "Learn about Dr. Namish Sawaria (MBBS, DCH, DNB from KEM Hospital, Mumbai), Senior Consultant Pediatrician with over 25 years of experience in newborn and child healthcare in Thane.",
   path: "/about",
 });
 
@@ -194,7 +194,7 @@ export default function AboutPage() {
                       className="border-b border-border/70 pb-3 last:border-none last:pb-0"
                     >
                       <p className="font-semibold text-foreground">
-                        {qual.degree} — {qual.fullName}
+                        {qual.degree}: {qual.fullName}
                       </p>
                       <p className="text-xs text-muted">{qual.institution}</p>
                     </li>

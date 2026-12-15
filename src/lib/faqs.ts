@@ -21,7 +21,7 @@ export const FAQS: readonly FaqItem[] = [
     id: "clinic-timings",
     question: "What are the consultation timings at each clinic?",
     answer:
-      "Rosa Manhattan (near Hiranandani Estate): Mon–Fri 9:00 AM–12:30 PM & 4:00 PM–7:30 PM; Sat 9:00 AM–1:30 PM & 4:00 PM–8:00 PM. Cosmos Regency (Waghbil): Mon–Fri 10:00 AM–1:30 PM & 6:00 PM–8:30 PM; Sat & Sun 11:00 AM–1:00 PM.",
+      "At Rosa Manhattan (near Hiranandani Estate), consultations are held Monday to Friday from 9:00 AM to 12:30 PM and 4:00 PM to 7:30 PM, and on Saturday from 9:00 AM to 1:30 PM and 4:00 PM to 8:00 PM. At Cosmos Regency (Waghbil), consultations are held Monday to Friday from 10:00 AM to 1:30 PM and 6:00 PM to 8:30 PM, and on Saturday and Sunday from 11:00 AM to 1:00 PM.",
     category: "timings",
     // TODO: Update Rosa Manhattan Sunday status once confirmed
     needsConfirmation: true,

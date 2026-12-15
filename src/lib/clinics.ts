@@ -9,9 +9,9 @@ export const CLINIC_LOCATIONS: readonly ClinicLocation[] = [
   {
     id: "rosa-manhattan",
     slug: "rosa-manhattan-hiranandani-estate",
-    label: "New Clinic — Near Hiranandani Estate",
+    label: "New Clinic, Near Hiranandani Estate",
     // TODO: Confirm official clinic subtitle/display name for Rosa Manhattan location
-    name: "Dr. Sawaria's Child & Newborn Clinic — Rosa Manhattan",
+    name: "Dr. Sawaria's Child & Newborn Clinic (Rosa Manhattan)",
     isPrimary: true,
     address: {
       building: "Rosa Manhattan",
@@ -31,16 +31,16 @@ export const CLINIC_LOCATIONS: readonly ClinicLocation[] = [
     email: SITE_CONFIG.contact.email,
     timings: [
       {
-        days: "Monday – Friday",
-        sessions: ["9:00 AM – 12:30 PM", "4:00 PM – 7:30 PM"],
+        days: "Monday to Friday",
+        sessions: ["9:00 AM to 12:30 PM", "4:00 PM to 7:30 PM"],
       },
       {
         days: "Saturday",
-        sessions: ["9:00 AM – 1:30 PM", "4:00 PM – 8:00 PM"],
+        sessions: ["9:00 AM to 1:30 PM", "4:00 PM to 8:00 PM"],
       },
     ],
     // TODO: Confirm Sunday availability for Rosa Manhattan (not listed on existing site)
-    sundayNote: "Sunday hours unconfirmed — please call before visiting.",
+    sundayNote: "Please call ahead to confirm Sunday hours before visiting.",
     mapQuery:
       "Dr Sawarias child n newborn clinic, office 1 1st floor, Rosa Manhattan, near Hiranandani Estate, Waghbil, Thane West, Thane, Maharashtra 400607",
     // TODO: Add verified Google Maps Place / Share URL for Rosa Manhattan clinic
@@ -59,9 +59,9 @@ export const CLINIC_LOCATIONS: readonly ClinicLocation[] = [
   {
     id: "cosmos-regency",
     slug: "cosmos-regency-waghbil",
-    label: "Waghbil Clinic — Cosmos Regency",
+    label: "Waghbil Clinic, Cosmos Regency",
     // TODO: Confirm official clinic subtitle/display name for Cosmos Regency location
-    name: "Dr. Sawaria's Clinic — Cosmos Regency",
+    name: "Dr. Sawaria's Clinic (Cosmos Regency)",
     isPrimary: false,
     address: {
       building: "Cosmos Regency",
@@ -80,15 +80,15 @@ export const CLINIC_LOCATIONS: readonly ClinicLocation[] = [
     email: SITE_CONFIG.contact.email,
     timings: [
       {
-        days: "Monday – Friday",
-        sessions: ["10:00 AM – 1:30 PM", "6:00 PM – 8:30 PM"],
+        days: "Monday to Friday",
+        sessions: ["10:00 AM to 1:30 PM", "6:00 PM to 8:30 PM"],
       },
       {
         days: "Saturday & Sunday",
-        sessions: ["11:00 AM – 1:00 PM"],
+        sessions: ["11:00 AM to 1:00 PM"],
       },
     ],
-    sundayNote: "Sunday: 11:00 AM – 1:00 PM",
+    sundayNote: "Sunday: 11:00 AM to 1:00 PM",
     mapQuery: "Cosmos Regency, Shop 16, Waghbil, Thane, Maharashtra",
     // TODO: Add verified Google Maps Place / Share URL and embed URL for Cosmos Regency
     googleMapsUrl: undefined,

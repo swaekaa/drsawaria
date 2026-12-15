@@ -35,7 +35,7 @@ export function buildPageMetadata({
           url: `${SITE_CONFIG.siteUrl}/opengraph-image`,
           width: 1200,
           height: 630,
-          alt: `${SITE_CONFIG.brandName} — ${DOCTOR_PROFILE.fullName}`,
+          alt: `${SITE_CONFIG.brandName}, ${DOCTOR_PROFILE.fullName}`,
         },
       ],
     },

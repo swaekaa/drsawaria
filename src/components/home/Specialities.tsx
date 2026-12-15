@@ -27,8 +27,8 @@ export function Specialities() {
         <SectionHeading
           headingId="specialities-heading"
           eyebrow="Clinical Focus Areas"
-          title="Thoughtful care across newborn and childhood health."
-          description="Evidence-based pediatric consultations covering newborn care, immunizations, respiratory allergies, and common childhood infections."
+          title="Pediatric care across infancy and childhood."
+          description="Consultations covering newborn care, routine vaccinations, respiratory allergies, and common childhood infections."
           action={
             <Button
               href="/specialities"

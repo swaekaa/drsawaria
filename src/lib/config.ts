@@ -13,7 +13,7 @@ export const SITE_CONFIG: SiteConfig = {
   shortBrandName: "Dr. Sawaria",
   tagline: "Compassionate Pediatric & Newborn Care in Thane",
   description:
-    "Pediatric and newborn healthcare by Dr. Namish Sawaria (MBBS, DCH, DNB) across two clinics in Thane West — near Hiranandani Estate and Waghbil.",
+    "Pediatric and newborn healthcare by Dr. Namish Sawaria (MBBS, DCH, DNB) across two clinics in Thane West, near Hiranandani Estate and in Waghbil.",
   contact: {
     // Verified on https://drsawaria.com/contact
     primaryPhone: process.env.NEXT_PUBLIC_PRIMARY_PHONE || "+91 9321075099",

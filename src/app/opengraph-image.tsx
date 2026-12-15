@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Dr. Namish Sawaria — Pediatric & Newborn Care in Thane West";
+  "Dr. Namish Sawaria, Pediatric and Newborn Care in Thane West";
 export const size = {
   width: 1200,
   height: 630,

@@ -34,9 +34,9 @@ export function Hero() {
                 <span className="font-medium text-foreground">
                   {DOCTOR_PROFILE.fullName}
                 </span>{" "}
-                ({DOCTOR_PROFILE.qualifications.map((q) => q.degree).join(", ")})
-                — bringing over {DOCTOR_PROFILE.yearsOfExperience} years of
-                clinical experience to families across Thane West.
+                ({DOCTOR_PROFILE.qualifications.map((q) => q.degree).join(", ")}
+                ), with over {DOCTOR_PROFILE.yearsOfExperience} years of
+                clinical experience caring for families across Thane West.
               </LeadText>
             </div>
 

@@ -165,7 +165,7 @@ export function AppointmentForm() {
           </div>
           <div className="space-y-1">
             <p className="text-xs font-semibold uppercase tracking-wider text-accent-deep">
-              Inquiry Ready ({submittedState.referenceId}) &mdash; Not Yet Confirmed
+              Inquiry Ready ({submittedState.referenceId}) &bull; Pending Clinic Confirmation
             </p>
             <h3 className="font-serif text-2xl text-foreground">
               Complete your inquiry for {clinic.address.building}
@@ -472,8 +472,8 @@ export function AppointmentForm() {
 
       <div className="flex flex-col gap-3 border-t border-border/80 pt-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-muted">
-          Note: Submitting prepares an inquiry — slots are confirmed directly by
-          the clinic team.
+          Note: Submitting prepares an inquiry only. Appointment slots are
+          confirmed directly by the clinic team.
         </p>
         <Button
           type="submit"

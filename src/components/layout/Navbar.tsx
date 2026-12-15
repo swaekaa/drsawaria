@@ -40,7 +40,7 @@ export function Navbar() {
           <Link
             href="/"
             className="group flex items-center gap-3 focus-visible:rounded-lg"
-            aria-label={`${SITE_CONFIG.brandName} — Home`}
+            aria-label={`${SITE_CONFIG.brandName}, Home`}
           >
             <span
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-secondary/60 bg-primary text-white transition-colors group-hover:bg-primary-hover"

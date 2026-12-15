@@ -18,7 +18,7 @@ import {
 export const metadata = buildPageMetadata({
   title: "Pediatrician & Newborn Specialist in Thane | Dr. Namish Sawaria",
   description:
-    "Dr. Namish Sawaria (MBBS, DCH, DNB) offers compassionate newborn, infant, and child healthcare at two clinics in Thane West — near Hiranandani Estate and Waghbil.",
+    "Dr. Namish Sawaria (MBBS, DCH, DNB) offers compassionate newborn, infant, and child healthcare at two clinics in Thane West, near Hiranandani Estate and in Waghbil.",
   path: "/",
 });
 
