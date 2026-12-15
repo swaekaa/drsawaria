@@ -19,7 +19,6 @@ export function Introduction() {
               src="/images/clinics/rosa-manhattan-waiting-lounge.jpg"
               aspectRatio="landscape"
               imageClassName="scale-[1.08] origin-center group-hover:scale-[1.12]"
-              caption="Rosa Manhattan Clinic — Waiting Lounge"
               alt="Warm pediatric clinic waiting lounge with cushioned seating and child-friendly wall art at Rosa Manhattan"
               placeholderTitle="Warm, Child-Friendly Clinics"
               placeholderHint="Clinic waiting lounge"

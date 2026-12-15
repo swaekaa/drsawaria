@@ -1,6 +1,5 @@
 import { ImageIcon } from "lucide-react";
 import Image from "next/image";
-import { ImageLightbox } from "./ImageLightbox";
 
 interface ImageSlotProps {
   src?: string;
@@ -8,8 +7,6 @@ interface ImageSlotProps {
   aspectRatio?: "portrait" | "landscape" | "square";
   objectPositionClass?: string;
   imageClassName?: string;
-  zoomable?: boolean;
-  caption?: string;
   placeholderTitle: string;
   placeholderHint: string;
   priority?: boolean;
@@ -24,7 +21,7 @@ const ASPECT_CLASSES = {
 
 /**
  * Editorial image frame supporting Next.js optimized local photography,
- * custom focal zooming, click-to-zoom lightbox, and architectural placeholders.
+ * custom focal zooming, and warm architectural placeholders.
  */
 export function ImageSlot({
   src,
@@ -32,8 +29,6 @@ export function ImageSlot({
   aspectRatio = "portrait",
   objectPositionClass = "object-center",
   imageClassName = "",
-  zoomable = true,
-  caption,
   placeholderTitle,
   placeholderHint,
   priority = false,
@@ -44,19 +39,14 @@ export function ImageSlot({
       className={`group relative overflow-hidden rounded-2xl border border-secondary/60 bg-surface-sage ${ASPECT_CLASSES[aspectRatio]} ${className}`.trim()}
     >
       {src ? (
-        <>
-          <Image
-            src={src}
-            alt={alt}
-            fill
-            priority={priority}
-            sizes="(max-width: 768px) 100vw, 50vw"
-            className={`object-cover transition-transform duration-300 ${objectPositionClass} ${imageClassName}`.trim()}
-          />
-          {zoomable ? (
-            <ImageLightbox src={src} alt={alt} caption={caption} />
-          ) : null}
-        </>
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          priority={priority}
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className={`object-cover transition-transform duration-300 ${objectPositionClass} ${imageClassName}`.trim()}
+        />
       ) : (
         <div
           role="img"

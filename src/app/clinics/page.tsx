@@ -215,7 +215,6 @@ export default function ClinicsPage() {
                     src={clinic.imageUrl}
                     aspectRatio="landscape"
                     imageClassName="scale-[1.08] origin-center group-hover:scale-[1.12]"
-                    caption={clinic.name}
                     alt={
                       clinic.imageAlt ||
                       `Placeholder for authentic photograph of ${clinic.name}`
