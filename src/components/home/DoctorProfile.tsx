@@ -20,6 +20,8 @@ export function DoctorProfile() {
             <ImageSlot
               src="/images/clinics/rosa-manhattan-reception.jpg"
               aspectRatio="landscape"
+              imageClassName="scale-[1.16] origin-[48%_48%] group-hover:scale-[1.2]"
+              caption="Rosa Manhattan Clinic — Reception & Framed Credentials"
               alt="Clinic reception desk and framed medical qualifications of Dr. Namish Sawaria at Rosa Manhattan"
               placeholderTitle={DOCTOR_PROFILE.fullName}
               placeholderHint="Clinic reception and medical credentials"

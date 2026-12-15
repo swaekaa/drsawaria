@@ -82,7 +82,9 @@ export function Hero() {
               <ImageSlot
                 src="/images/doctor/dr-namish-sawaria-portrait.jpg"
                 aspectRatio="portrait"
-                objectPositionClass="object-[50%_20%]"
+                objectPositionClass="object-[50%_36%]"
+                imageClassName="scale-[1.38] origin-[50%_38%]"
+                caption="Dr. Namish Sawaria — Senior Consultant Pediatrician"
                 priority
                 alt="Dr. Namish Sawaria seated at his pediatric clinic consultation desk with stethoscope"
                 placeholderTitle="Authentic Clinical Photography"

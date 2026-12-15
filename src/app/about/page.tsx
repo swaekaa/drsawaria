@@ -97,7 +97,9 @@ export default function AboutPage() {
               <ImageSlot
                 src="/images/doctor/dr-namish-sawaria-portrait.jpg"
                 aspectRatio="portrait"
-                objectPositionClass="object-[50%_20%]"
+                objectPositionClass="object-[50%_36%]"
+                imageClassName="scale-[1.38] origin-[50%_38%]"
+                caption={`${DOCTOR_PROFILE.fullName} — Senior Consultant Pediatrician`}
                 priority
                 alt={`Portrait of ${DOCTOR_PROFILE.fullName} at his clinic consultation desk`}
                 placeholderTitle={DOCTOR_PROFILE.fullName}
@@ -272,6 +274,8 @@ export default function AboutPage() {
               <ImageSlot
                 src="/images/clinics/rosa-manhattan-waiting-lounge.jpg"
                 aspectRatio="landscape"
+                imageClassName="scale-[1.08] origin-center group-hover:scale-[1.12]"
+                caption="Rosa Manhattan Clinic — Waiting Lounge"
                 alt="Waiting lounge with cushioned bench and child-friendly mural at Rosa Manhattan clinic"
                 placeholderTitle="Rosa Manhattan Waiting Lounge"
                 placeholderHint="Waiting lounge"
@@ -281,6 +285,8 @@ export default function AboutPage() {
               <ImageSlot
                 src="/images/clinics/rosa-manhattan-reception.jpg"
                 aspectRatio="landscape"
+                imageClassName="scale-[1.16] origin-[48%_48%] group-hover:scale-[1.2]"
+                caption="Rosa Manhattan Clinic — Reception & Framed Credentials"
                 alt="Reception desk and framed medical degree certificates at Rosa Manhattan clinic"
                 placeholderTitle="Reception & Credentials"
                 placeholderHint="Reception area"
@@ -290,6 +296,8 @@ export default function AboutPage() {
               <ImageSlot
                 src="/images/clinics/rosa-manhattan-exam-room.jpg"
                 aspectRatio="landscape"
+                imageClassName="scale-[1.12] origin-[45%_55%] group-hover:scale-[1.16]"
+                caption="Rosa Manhattan Clinic — Pediatric Examination Area"
                 alt="Pediatric examination room with cushioned examination bed and panda wall art"
                 placeholderTitle="Pediatric Examination Area"
                 placeholderHint="Examination room"
@@ -299,6 +307,8 @@ export default function AboutPage() {
               <ImageSlot
                 src="/images/clinics/rosa-manhattan-consultation-room.jpg"
                 aspectRatio="landscape"
+                imageClassName="scale-[1.14] origin-[52%_52%] group-hover:scale-[1.18]"
+                caption="Rosa Manhattan Clinic — Consultation Room"
                 alt="Dr. Sawaria's consultation desk and child height chart inside Rosa Manhattan clinic"
                 placeholderTitle="Consultation Room"
                 placeholderHint="Consultation room"
