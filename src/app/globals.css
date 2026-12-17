@@ -119,6 +119,18 @@ body {
   outline-offset: 2px;
 }
 
+/* Text Selection Contrast (light surfaces & deep forest green surfaces) */
+::selection {
+  background-color: rgba(201, 142, 118, 0.32);
+  color: var(--color-text);
+}
+
+.bg-primary::selection,
+.bg-primary ::selection {
+  background-color: var(--color-surface-warm);
+  color: var(--color-primary);
+}
+
 /* Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
   html {
