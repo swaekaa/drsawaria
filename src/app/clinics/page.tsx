@@ -132,7 +132,7 @@ export default function ClinicsPage() {
                             </p>
                           ))}
                         </div>
-                        <p className="text-xs text-muted">{clinic.sundayNote}</p>
+                        <p className="text-[13px] text-muted">{clinic.sundayNote}</p>
                       </div>
                     </div>
 
@@ -242,7 +242,7 @@ export default function ClinicsPage() {
                       <p className="font-serif text-lg text-foreground">
                         Google Maps Pin Pending Verification
                       </p>
-                      <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                      <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
                         Verified Google Maps directions for{" "}
                         {clinic.address.building} ({clinic.address.unit},{" "}
                         {clinic.address.area}) will be embedded once confirmed.

@@ -7,6 +7,7 @@ import { Reveal } from "@/components/common/Reveal";
 import { Section } from "@/components/common/Section";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { SpecialityIcon } from "@/components/common/SpecialityIcon";
+import { getBlurDataUrl } from "@/lib/blur-placeholders";
 import { getVerifiedSpecialities } from "@/lib/specialities";
 
 /**
@@ -47,6 +48,9 @@ export function Specialities() {
           {verifiedSpecialities.map((item, idx) => {
             const isWarm = idx % 2 === 1;
             const isPortraitCrop = item.slug === "general-pediatrics";
+            const blurDataURL = item.imageUrl
+              ? getBlurDataUrl(item.imageUrl)
+              : undefined;
             return (
               <Reveal key={item.id} delay={idx * 0.08}>
                 <article className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-background/70 transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:bg-surface">
@@ -57,6 +61,8 @@ export function Specialities() {
                           src={item.imageUrl}
                           alt={item.imageAlt || item.title}
                           fill
+                          placeholder={blurDataURL ? "blur" : undefined}
+                          blurDataURL={blurDataURL}
                           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           className={`object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
                             isPortraitCrop ? "object-[50%_22%]" : "object-center"

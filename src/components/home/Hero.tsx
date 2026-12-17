@@ -1,5 +1,4 @@
 import { ArrowRight, Calendar, MapPin, Phone } from "lucide-react";
-import { Badge } from "@/components/common/Badge";
 import { Button } from "@/components/common/Button";
 import { Container } from "@/components/common/Container";
 import { ImageSlot } from "@/components/common/ImageSlot";
@@ -19,7 +18,7 @@ export function Hero() {
     <Section
       tone="ivory"
       spacing="none"
-      className="bg-gradient-to-br from-background via-[#F5EFE9] to-surface-sage/60 py-12 sm:py-16 lg:py-24"
+      className="bg-gradient-to-br from-background via-[#F5EFE9] to-surface-sage/60 py-10 sm:py-14 lg:py-[88px]"
     >
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12">
@@ -94,18 +93,13 @@ export function Hero() {
                 className="max-h-[34rem] w-full"
               />
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/20 bg-primary px-5 py-4 text-white sm:absolute sm:right-5 sm:bottom-5 sm:left-5 sm:mt-0">
-                <div>
-                  <p className="font-serif text-lg leading-snug text-white">
-                    {DOCTOR_PROFILE.fullName}
-                  </p>
-                  <p className="text-xs text-secondary">
-                    {DOCTOR_PROFILE.title} &bull; L.H. Hiranandani Hospital
-                  </p>
-                </div>
-                <Badge tone="terracotta" className="bg-[#A9603F] text-white border-[#A9603F]">
-                  {DOCTOR_PROFILE.experienceLabel}
-                </Badge>
+              <div className="mt-4 rounded-xl border border-primary/20 bg-primary px-5 py-4 text-white sm:absolute sm:right-5 sm:bottom-5 sm:left-5 sm:mt-0">
+                <p className="font-serif text-lg leading-snug text-white">
+                  {DOCTOR_PROFILE.fullName}
+                </p>
+                <p className="text-[13px] text-secondary">
+                  {DOCTOR_PROFILE.title} &bull; L.H. Hiranandani Hospital
+                </p>
               </div>
             </ScrollParallax>
           </Reveal>

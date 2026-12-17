@@ -7,22 +7,22 @@ const TRUST_ITEMS = [
   {
     icon: Award,
     title: `${DOCTOR_PROFILE.yearsOfExperience}+ Years Experience`,
-    subtitle: "Dedicated pediatric & child healthcare in Thane",
+    subtitle: "Child & newborn care",
   },
   {
     icon: Stethoscope,
     title: "KEM Hospital Alumni",
-    subtitle: "MBBS, DCH & DNB in Pediatrics, Mumbai",
+    subtitle: "MBBS, DCH & DNB",
   },
   {
     icon: Baby,
-    title: "Neonatology & Emergency",
-    subtitle: "Specialized newborn & respiratory care",
+    title: "Neonatology Focus",
+    subtitle: "Newborn & respiratory care",
   },
   {
     icon: Building2,
-    title: "Two Thane West Clinics",
-    subtitle: "Rosa Manhattan & Cosmos Regency, Waghbil",
+    title: "Two Thane Clinics",
+    subtitle: "Hiranandani Estate & Waghbil",
   },
 ] as const;
 
@@ -35,7 +35,7 @@ export function TrustSection() {
       aria-label="Practice highlights"
       className="border-y border-primary/20 bg-primary text-white"
     >
-      <Container className="py-8 sm:py-10">
+      <Container className="py-8 lg:py-10">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {TRUST_ITEMS.map((item, idx) => {
             const Icon = item.icon;
@@ -52,7 +52,7 @@ export function TrustSection() {
                   <h2 className="font-sans text-sm font-semibold text-white">
                     {item.title}
                   </h2>
-                  <p className="text-xs leading-relaxed text-white/75">
+                  <p className="text-[13px] leading-snug text-white/80">
                     {item.subtitle}
                   </p>
                 </div>

@@ -23,9 +23,9 @@ const TONE_CLASSES: Record<SectionTone, string> = {
 
 const SPACING_CLASSES: Record<SectionSpacing, string> = {
   none: "",
-  compact: "py-10 sm:py-14",
-  default: "py-16 sm:py-20 lg:py-24",
-  spacious: "py-20 sm:py-24 lg:py-32",
+  compact: "py-8 lg:py-10",
+  default: "py-8 sm:py-12 lg:py-16",
+  spacious: "py-10 sm:py-14 lg:py-[88px]",
 };
 
 /**

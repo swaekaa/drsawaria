@@ -198,7 +198,7 @@ export default function AboutPage() {
                       <p className="font-semibold text-foreground">
                         {qual.degree}: {qual.fullName}
                       </p>
-                      <p className="text-xs text-muted">{qual.institution}</p>
+                      <p className="text-[13px] text-muted">{qual.institution}</p>
                     </li>
                   ))}
                 </ul>
@@ -247,7 +247,7 @@ export default function AboutPage() {
                         {aff.organization}
                       </p>
                       <p className="text-muted">{aff.role}</p>
-                      <p className="text-xs text-muted">
+                      <p className="text-[13px] text-muted">
                         {aff.location} &bull;{" "}
                         {aff.status === "current" ? "Current" : "Previous"}
                       </p>

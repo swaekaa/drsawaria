@@ -56,7 +56,7 @@ export function DoctorProfile() {
                       <span className="font-medium">{qual.degree}</span>
                     </li>
                   ))}
-                  <li className="pt-0.5 text-xs text-muted">
+                  <li className="pt-0.5 text-[13px] text-muted">
                     G.S. Medical College &amp; KEM Hospital, Mumbai
                   </li>
                 </ul>

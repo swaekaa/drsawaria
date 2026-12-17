@@ -10,6 +10,7 @@ import { Section } from "@/components/common/Section";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { SpecialityIcon } from "@/components/common/SpecialityIcon";
 import { FinalCTA } from "@/components/home/FinalCTA";
+import { getBlurDataUrl } from "@/lib/blur-placeholders";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 import { getVerifiedSpecialities } from "@/lib/specialities";
 
@@ -58,7 +59,11 @@ export default function SpecialitiesPage() {
           </h2>
 
           <div className="grid gap-6 md:grid-cols-2">
-            {specialities.map((item, idx) => (
+            {specialities.map((item, idx) => {
+              const blurDataURL = item.imageUrl
+                ? getBlurDataUrl(item.imageUrl)
+                : undefined;
+              return (
               <Reveal key={item.id} delay={idx * 0.05}>
                 <article className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-background/60 transition-colors duration-200 hover:border-primary/35 hover:bg-surface">
                   <div>
@@ -68,6 +73,8 @@ export default function SpecialitiesPage() {
                           src={item.imageUrl}
                           alt={item.imageAlt || item.title}
                           fill
+                          placeholder={blurDataURL ? "blur" : undefined}
+                          blurDataURL={blurDataURL}
                           sizes="(max-width: 768px) 100vw, 50vw"
                           className={`object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
                             item.slug === "general-pediatrics"
@@ -135,10 +142,11 @@ export default function SpecialitiesPage() {
                   </div>
                 </article>
               </Reveal>
-            ))}
+              );
+            })}
           </div>
 
-          <div className="flex items-start gap-3 rounded-2xl border border-border bg-background p-5 text-xs leading-relaxed text-muted sm:text-sm">
+          <div className="flex items-start gap-3 rounded-2xl border border-border bg-background p-5 text-[13px] leading-relaxed text-muted sm:text-sm">
             <Info
               className="mt-0.5 h-4 w-4 shrink-0 text-primary"
               aria-hidden="true"

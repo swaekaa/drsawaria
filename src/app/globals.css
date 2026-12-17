@@ -19,8 +19,8 @@
   /* Spacing & Layout System */
   --container-max: 75rem; /* 1200px */
   --container-gutter: 1.5rem;
-  --section-y-sm: 4rem;
-  --section-y-lg: 6rem;
+  --section-y-sm: 2rem;
+  --section-y-lg: 4rem;
   --radius-card: 1rem;
   --radius-pill: 9999px;
 }

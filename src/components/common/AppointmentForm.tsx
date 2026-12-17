@@ -304,7 +304,7 @@ export function AppointmentForm() {
                     className="h-4 w-4 accent-[#234B43]"
                   />
                 </div>
-                <span className="text-xs text-[#5A6760]">
+                <span className="text-[13px] text-[#5A6760]">
                   {clinic.address.unit}, {clinic.address.area}
                 </span>
               </label>
@@ -313,13 +313,13 @@ export function AppointmentForm() {
         </div>
 
         {errors.preferredClinic ? (
-          <p className="flex items-center gap-1.5 text-xs text-red-700" role="alert">
+          <p className="flex items-center gap-1.5 text-[13px] text-red-700" role="alert">
             <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{errors.preferredClinic.message}</span>
           </p>
         ) : null}
 
-        <div className="flex items-start gap-2.5 rounded-xl border border-border/80 bg-background px-4 py-3 text-xs text-[#5A6760]">
+        <div className="flex items-start gap-2.5 rounded-xl border border-border/80 bg-background px-4 py-3 text-[13px] text-[#5A6760]">
           <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
           <div>
             <span className="font-medium text-foreground">
@@ -356,11 +356,11 @@ export function AppointmentForm() {
               {...register("parentName")}
               className={FIELD_CLASSES}
             />
-            <p id="parentName-hint" className="text-xs text-[#5A6760]">
+            <p id="parentName-hint" className="text-[13px] text-[#5A6760]">
               Full name of parent or accompanying guardian.
             </p>
             {errors.parentName ? (
-              <p className="text-xs text-red-700" role="alert">
+              <p className="text-[13px] text-red-700" role="alert">
                 {errors.parentName.message}
               </p>
             ) : null}
@@ -383,11 +383,11 @@ export function AppointmentForm() {
               {...register("phone")}
               className={FIELD_CLASSES}
             />
-            <p id="phone-hint" className="text-xs text-[#5A6760]">
+            <p id="phone-hint" className="text-[13px] text-[#5A6760]">
               10-digit Indian mobile number or 022 landline.
             </p>
             {errors.phone ? (
-              <p className="text-xs text-red-700" role="alert">
+              <p className="text-[13px] text-red-700" role="alert">
                 {errors.phone.message}
               </p>
             ) : null}
@@ -400,7 +400,9 @@ export function AppointmentForm() {
             className="block text-sm font-medium text-foreground"
           >
             Child&apos;s Age{" "}
-            <span className="text-xs font-normal text-[#5A6760]">(Optional)</span>
+            <span className="text-[13px] font-normal text-[#5A6760]">
+              (Optional)
+            </span>
           </label>
           <input
             id="childAge"
@@ -411,11 +413,11 @@ export function AppointmentForm() {
             {...register("childAge")}
             className={FIELD_CLASSES}
           />
-          <p id="childAge-hint" className="text-xs text-[#5A6760]">
+          <p id="childAge-hint" className="text-[13px] text-[#5A6760]">
             Include months or years to help us prepare.
           </p>
           {errors.childAge ? (
-            <p className="text-xs text-red-700" role="alert">
+            <p className="text-[13px] text-red-700" role="alert">
               {errors.childAge.message}
             </p>
           ) : null}
@@ -445,11 +447,11 @@ export function AppointmentForm() {
               {...register("preferredDate")}
               className={FIELD_CLASSES}
             />
-            <p id="preferredDate-hint" className="text-xs text-[#5A6760]">
+            <p id="preferredDate-hint" className="text-[13px] text-[#5A6760]">
               Choose today or an upcoming consultation date.
             </p>
             {errors.preferredDate ? (
-              <p className="text-xs text-red-700" role="alert">
+              <p className="text-[13px] text-red-700" role="alert">
                 {errors.preferredDate.message}
               </p>
             ) : null}
@@ -475,11 +477,11 @@ export function AppointmentForm() {
                 </option>
               ))}
             </select>
-            <p id="preferredTime-hint" className="text-xs text-[#5A6760]">
+            <p id="preferredTime-hint" className="text-[13px] text-[#5A6760]">
               Select morning, evening, or weekend session.
             </p>
             {errors.preferredTime ? (
-              <p className="text-xs text-red-700" role="alert">
+              <p className="text-[13px] text-red-700" role="alert">
                 {errors.preferredTime.message}
               </p>
             ) : null}
@@ -492,7 +494,9 @@ export function AppointmentForm() {
             className="block text-sm font-medium text-foreground"
           >
             Reason for Visit / Note{" "}
-            <span className="text-xs font-normal text-[#5A6760]">(Optional)</span>
+            <span className="text-[13px] font-normal text-[#5A6760]">
+              (Optional)
+            </span>
           </label>
           <textarea
             id="message"
@@ -503,11 +507,11 @@ export function AppointmentForm() {
             {...register("message")}
             className="min-h-[96px] w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground placeholder:text-[#5A6760] focus:border-primary focus:bg-surface focus:outline-none"
           />
-          <p id="message-hint" className="text-xs text-[#5A6760]">
+          <p id="message-hint" className="text-[13px] text-[#5A6760]">
             Keep notes brief and avoid sharing sensitive medical records.
           </p>
           {errors.message ? (
-            <p className="text-xs text-red-700" role="alert">
+            <p className="text-[13px] text-red-700" role="alert">
               {errors.message.message}
             </p>
           ) : null}
@@ -515,7 +519,7 @@ export function AppointmentForm() {
       </fieldset>
 
       <div className="flex flex-col gap-3 border-t border-border/80 pt-5">
-        <p className="text-xs text-[#5A6760]">
+        <p className="text-[13px] text-[#5A6760]">
           Note: Submitting prepares an inquiry only. Appointment slots are
           confirmed directly by the clinic team.
         </p>

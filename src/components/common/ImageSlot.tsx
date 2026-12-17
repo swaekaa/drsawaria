@@ -1,5 +1,6 @@
 import { ImageIcon } from "lucide-react";
 import Image from "next/image";
+import { getBlurDataUrl } from "@/lib/blur-placeholders";
 
 interface ImageSlotProps {
   src?: string;
@@ -34,6 +35,8 @@ export function ImageSlot({
   priority = false,
   className = "",
 }: ImageSlotProps) {
+  const blurDataURL = src ? getBlurDataUrl(src) : undefined;
+
   return (
     <div
       className={`group relative overflow-hidden rounded-2xl border border-secondary/60 bg-surface-sage ${ASPECT_CLASSES[aspectRatio]} ${className}`.trim()}
@@ -44,6 +47,9 @@ export function ImageSlot({
           alt={alt}
           fill
           priority={priority}
+          fetchPriority={priority ? "high" : undefined}
+          placeholder={blurDataURL ? "blur" : undefined}
+          blurDataURL={blurDataURL}
           sizes="(max-width: 768px) 100vw, 50vw"
           className={`object-cover transition-transform duration-300 ${objectPositionClass} ${imageClassName}`.trim()}
         />
@@ -68,7 +74,7 @@ export function ImageSlot({
           <p className="relative font-serif text-xl text-foreground">
             {placeholderTitle}
           </p>
-          <p className="relative mt-2 max-w-xs text-xs leading-relaxed text-muted">
+          <p className="relative mt-2 max-w-xs text-[13px] leading-relaxed text-muted">
             {placeholderHint}
           </p>
         </div>

@@ -121,7 +121,7 @@ export default function ContactPage() {
                 <h3 className="font-serif text-xl text-foreground">
                   Important Notice for Parents
                 </h3>
-                <p className="text-xs leading-relaxed text-muted">
+                <p className="text-[13px] leading-relaxed text-muted">
                   Website inquiries and WhatsApp messages are for scheduling and
                   general clinic coordination. In case of an acute medical
                   emergency, please seek immediate in-person emergency care.

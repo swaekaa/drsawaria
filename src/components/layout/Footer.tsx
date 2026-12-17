@@ -1,4 +1,4 @@
-import { MapPin, MessageCircle, Phone } from "lucide-react";
+import { MapPin, MessageCircle, Phone, Star } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/common/Container";
@@ -6,29 +6,21 @@ import { CLINIC_LOCATIONS } from "@/lib/clinics";
 import { formatTelHref, formatWhatsAppHref, SITE_CONFIG } from "@/lib/config";
 import { DOCTOR_PROFILE } from "@/lib/doctor";
 import { getVerifiedSpecialities } from "@/lib/specialities";
+import { GOOGLE_REVIEWS_SUMMARY } from "@/lib/testimonials";
 
 const COPYRIGHT_YEAR = 2026;
 
-const SOCIAL_LABELS: Record<string, string> = {
-  instagram: "Instagram",
-  facebook: "Facebook",
-  linkedin: "LinkedIn",
-  googleBusiness: "Google Reviews",
-};
-
 /**
  * Editorial site footer presenting brand identity, navigation, verified specialities,
- * both independent clinic locations, contact links, and medical disclaimer.
+ * both independent clinic locations, Google rating link, and medical disclaimer.
  */
 export function Footer() {
   const specialities = getVerifiedSpecialities();
-  const socialEntries = Object.entries(SITE_CONFIG.social).filter(
-    (entry): entry is [string, string] => Boolean(entry[1])
-  );
+  const googleReviewsUrl = SITE_CONFIG.social.googleBusiness;
 
   return (
     <footer className="border-t border-primary/15 bg-primary text-white">
-      <Container className="py-14 sm:py-16 lg:py-20">
+      <Container className="py-12 sm:py-14 lg:py-16">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Brand & Contact */}
           <div className="space-y-5 lg:col-span-4">
@@ -51,13 +43,16 @@ export function Footer() {
                 </p>
               </div>
             </div>
-            <p className="max-w-sm text-sm leading-relaxed text-white/80">
+            <p className="max-w-sm text-sm leading-relaxed text-white/85">
               {SITE_CONFIG.description}
             </p>
 
-            <div className="space-y-2 pt-1 text-sm">
+            <div className="space-y-2.5 pt-1 text-sm">
               <div className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-secondary" aria-hidden="true" />
+                <Phone
+                  className="h-4 w-4 shrink-0 text-secondary"
+                  aria-hidden="true"
+                />
                 <div className="flex flex-wrap items-center gap-x-2">
                   <a
                     href={formatTelHref(SITE_CONFIG.contact.primaryPhone)}
@@ -70,7 +65,7 @@ export function Footer() {
                   </span>
                   <a
                     href={formatTelHref(SITE_CONFIG.contact.secondaryPhone)}
-                    className="text-white/85 hover:text-secondary transition-colors"
+                    className="text-white/90 hover:text-secondary transition-colors"
                   >
                     {SITE_CONFIG.contact.secondaryPhone}
                   </a>
@@ -94,23 +89,25 @@ export function Footer() {
                   WhatsApp Appointment Inquiry
                 </a>
               </div>
-            </div>
 
-            {socialEntries.length > 0 ? (
-              <div className="flex flex-wrap gap-4 pt-2 text-xs uppercase tracking-wider text-secondary">
-                {socialEntries.map(([platform, url]) => (
+              {googleReviewsUrl ? (
+                <div className="flex items-center gap-2.5 pt-0.5">
+                  <Star
+                    className="h-4 w-4 shrink-0 fill-accent text-accent"
+                    aria-hidden="true"
+                  />
                   <a
-                    key={platform}
-                    href={url}
+                    href={googleReviewsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-white transition-colors"
+                    className="text-sm text-white/90 hover:text-secondary transition-colors"
                   >
-                    {SOCIAL_LABELS[platform] ?? platform}
+                    {GOOGLE_REVIEWS_SUMMARY.rating} / 5 on Google (
+                    {GOOGLE_REVIEWS_SUMMARY.reviewCount} reviews)
                   </a>
-                ))}
-              </div>
-            ) : null}
+                </div>
+              ) : null}
+            </div>
           </div>
 
           {/* Navigation */}
@@ -123,7 +120,7 @@ export function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-white/80 hover:text-white transition-colors"
+                    className="text-white/85 hover:text-white transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -142,7 +139,7 @@ export function Footer() {
                 <li key={speciality.id}>
                   <Link
                     href={`/specialities/${speciality.slug}`}
-                    className="text-white/80 hover:text-white transition-colors"
+                    className="text-white/85 hover:text-white transition-colors"
                   >
                     {speciality.title}
                   </Link>
@@ -166,10 +163,10 @@ export function Footer() {
                     />
                     <span>{clinic.address.building}</span>
                   </p>
-                  <p className="pl-5 text-xs leading-relaxed text-white/75">
+                  <p className="pl-5 text-sm leading-relaxed text-white/80">
                     {clinic.formattedAddress}
                   </p>
-                  <p className="pl-5 text-xs text-secondary">
+                  <p className="pl-5 text-sm text-secondary">
                     {clinic.timings[0]?.days}:{" "}
                     {clinic.timings[0]?.sessions.join(" & ")}
                   </p>
@@ -180,9 +177,9 @@ export function Footer() {
         </div>
 
         {/* Bottom Legal & Medical Disclaimer */}
-        <div className="mt-12 space-y-4 border-t border-white/15 pt-8 text-xs text-white/70">
+        <div className="mt-10 space-y-4 border-t border-white/15 pt-8 text-sm text-white/80">
           <p className="leading-relaxed">
-            <strong className="font-medium text-white/90">
+            <strong className="font-medium text-white">
               Medical Disclaimer:
             </strong>{" "}
             Content on {SITE_CONFIG.domain} is provided for general

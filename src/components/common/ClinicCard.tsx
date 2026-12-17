@@ -70,7 +70,7 @@ export function ClinicCard({
                     </span>
                   </div>
                 ))}
-                <p className="text-xs text-muted">{clinic.sundayNote}</p>
+                <p className="text-[13px] text-muted">{clinic.sundayNote}</p>
               </div>
             </div>
 

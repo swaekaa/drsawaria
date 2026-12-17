@@ -117,7 +117,7 @@ export default function PrivacyPolicyPage() {
               </a>
               .
             </p>
-            <ul className="space-y-1 pt-2 text-xs text-muted">
+            <ul className="space-y-1 pt-2 text-[13px] text-muted">
               {CLINIC_LOCATIONS.map((clinic) => (
                 <li key={clinic.id}>
                   <span className="font-medium text-foreground">

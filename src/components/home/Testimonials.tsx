@@ -51,7 +51,7 @@ export function Testimonials() {
                 />
               ))}
             </span>
-            <span className="text-xs text-muted">
+            <span className="text-[13px] text-muted">
               Based on {GOOGLE_REVIEWS_SUMMARY.reviewCount}{" "}
               {GOOGLE_REVIEWS_SUMMARY.platform}
             </span>
@@ -60,10 +60,10 @@ export function Testimonials() {
 
         {approvedTestimonials.length > 0 ? (
           <>
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid items-start gap-6 md:grid-cols-2">
               {approvedTestimonials.map((item, idx) => (
                 <Reveal key={item.id} delay={idx * 0.09}>
-                  <blockquote className="flex h-full flex-col justify-between rounded-2xl border border-border bg-background/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 sm:p-8">
+                  <blockquote className="flex flex-col justify-between rounded-2xl border border-border bg-background/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 sm:p-8">
                     <div className="space-y-4">
                       <div className="flex items-center justify-between gap-3">
                         <div
@@ -109,7 +109,7 @@ export function Testimonials() {
                           <cite className="block font-medium not-italic text-primary">
                             {item.author}
                           </cite>
-                          <span className="text-xs text-muted">
+                          <span className="text-[13px] text-muted">
                             {item.source}
                           </span>
                         </div>

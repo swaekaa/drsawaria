@@ -137,7 +137,7 @@ export function MobileMenu({ isOpen, pathname, onClose }: MobileMenuProps) {
               </div>
             </div>
 
-            <div className="mt-8 space-y-2 border-t border-border pt-5 text-xs text-muted">
+            <div className="mt-8 space-y-2 border-t border-border pt-5 text-[13px] text-muted">
               <p className="font-semibold uppercase tracking-wider text-foreground">
                 Thane West Clinics
               </p>
