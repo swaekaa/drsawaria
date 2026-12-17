@@ -108,6 +108,7 @@ export default function ContactPage() {
                     )}
                     external
                     variant="accent"
+                    size="sm"
                     fullWidth
                     leftIcon={<MessageCircle className="h-4 w-4" aria-hidden="true" />}
                   >

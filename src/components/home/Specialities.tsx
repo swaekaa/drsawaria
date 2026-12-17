@@ -123,6 +123,7 @@ export function Specialities() {
                   href="/contact#appointment-inquiry"
                   variant="accent"
                   size="sm"
+                  className="w-full sm:w-auto"
                   rightIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
                 >
                   Send Inquiry

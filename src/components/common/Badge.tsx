@@ -11,7 +11,7 @@ interface BadgeProps {
 const BADGE_TONES: Record<BadgeTone, string> = {
   sage: "bg-secondary/25 text-primary border-secondary/50",
   ivory: "bg-background text-foreground border-border",
-  terracotta: "bg-accent/12 text-[#8c523b] border-accent/30",
+  terracotta: "bg-accent/15 text-[#7D4329] border-accent/35",
   forest: "bg-primary text-white border-primary",
 };
 

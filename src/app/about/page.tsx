@@ -76,9 +76,10 @@ export default function AboutPage() {
                 Waghbil.
               </p>
 
-              <div className="flex flex-wrap gap-3 pt-1">
+              <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap">
                 <Button
                   href="/contact#appointment-inquiry"
+                  className="w-full sm:w-auto"
                   leftIcon={<Calendar className="h-4 w-4" aria-hidden="true" />}
                 >
                   Request Consultation
@@ -86,6 +87,7 @@ export default function AboutPage() {
                 <Button
                   href="/clinics"
                   variant="secondary"
+                  className="w-full sm:w-auto"
                   rightIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
                 >
                   View Clinic Timings

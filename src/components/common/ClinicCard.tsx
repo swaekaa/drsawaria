@@ -107,10 +107,11 @@ export function ClinicCard({
         </div>
       </div>
 
-      <div className="mx-6 mb-6 flex flex-wrap gap-3 border-t border-border/80 pt-5 sm:mx-8 sm:mb-8">
+      <div className="mx-6 mb-6 flex flex-col gap-3 border-t border-border/80 pt-5 sm:mx-8 sm:mb-8 sm:flex-row sm:flex-wrap">
         <Button
           href={`/contact?clinic=${clinic.id}#appointment-inquiry`}
           size="sm"
+          className="w-full sm:w-auto"
           leftIcon={<Calendar className="h-4 w-4" aria-hidden="true" />}
         >
           Request Appointment
@@ -122,6 +123,7 @@ export function ClinicCard({
             external
             variant="secondary"
             size="sm"
+            className="w-full sm:w-auto"
             leftIcon={<MessageCircle className="h-4 w-4" aria-hidden="true" />}
           >
             WhatsApp
@@ -134,6 +136,7 @@ export function ClinicCard({
             external
             variant="ghost"
             size="sm"
+            className="w-full sm:w-auto"
             rightIcon={<ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />}
           >
             Directions

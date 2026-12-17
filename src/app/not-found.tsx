@@ -17,9 +17,10 @@ export default function NotFound() {
           homepage, view our Thane West clinics, or submit an appointment
           inquiry.
         </LeadText>
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
           <Button
             href="/"
+            className="w-full sm:w-auto"
             leftIcon={<ArrowLeft className="h-4 w-4" aria-hidden="true" />}
           >
             Back to Home
@@ -27,6 +28,7 @@ export default function NotFound() {
           <Button
             href="/contact#appointment-inquiry"
             variant="secondary"
+            className="w-full sm:w-auto"
             leftIcon={<Calendar className="h-4 w-4" aria-hidden="true" />}
           >
             Request Appointment

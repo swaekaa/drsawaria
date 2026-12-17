@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 
 type ButtonVariant = "primary" | "secondary" | "outline" | "accent" | "ghost";
-type ButtonSize = "sm" | "md" | "lg";
+type ButtonSize = "sm" | "md" | "lg" | "form";
 
 interface BaseButtonProps {
   children: ReactNode;
@@ -36,15 +36,23 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   outline:
     "bg-transparent text-primary border border-primary/35 hover:bg-primary hover:text-white hover:border-primary",
   accent:
-    "bg-accent text-white border border-accent hover:bg-[#b57a62] hover:border-[#b57a62]",
+    "bg-[#A9603F] text-white border border-[#A9603F] hover:bg-[#925032] hover:border-[#925032]",
   ghost:
     "bg-transparent text-primary border border-transparent hover:bg-primary/8",
 };
 
+/**
+ * Standardized button sizes & radii:
+ * - sm (36px, 12px radius): in-card actions
+ * - md (44px, pill radius): standard page & navigation CTAs
+ * - lg (52px, pill radius): hero & primary closing CTAs
+ * - form (48px, 12px radius, 16px text): form submit CTA matching inputs
+ */
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "min-h-9 px-4 py-2 text-sm gap-1.5",
-  md: "min-h-11 px-6 py-2.5 text-[0.9375rem] gap-2",
-  lg: "min-h-12 px-7 py-3 text-base gap-2.5",
+  sm: "h-9 rounded-xl px-4 text-sm gap-1.5",
+  md: "h-11 rounded-full px-6 text-[0.9375rem] gap-2",
+  lg: "h-[52px] rounded-full px-7 text-base gap-2.5",
+  form: "h-12 rounded-xl px-7 text-base gap-2",
 };
 
 export function getButtonClasses({
@@ -59,7 +67,7 @@ export function getButtonClasses({
   className?: string;
 }) {
   return [
-    "inline-flex items-center justify-center rounded-full font-medium tracking-[0.01em] transition-colors duration-200",
+    "inline-flex items-center justify-center whitespace-nowrap font-medium tracking-[0.01em] transition-colors duration-200",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
     "disabled:pointer-events-none disabled:opacity-55 cursor-pointer",
     VARIANT_CLASSES[variant],

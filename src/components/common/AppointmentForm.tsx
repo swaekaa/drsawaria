@@ -43,10 +43,13 @@ function getServerTodayPlaceholder() {
   return undefined;
 }
 
+const FIELD_CLASSES =
+  "h-[46px] w-full rounded-xl border border-border bg-background px-4 text-sm text-foreground placeholder:text-[#5A6760] focus:border-primary focus:bg-surface focus:outline-none";
+
 /**
- * Appointment inquiry form with Zod validation, explicit clinic selection,
- * server-side validation via /api/inquiries, and pre-formatted WhatsApp handoff.
- * Never claims confirmed booking status.
+ * Appointment inquiry form with Zod validation, three grouped fieldsets,
+ * 46px touch-friendly inputs, server validation via /api/inquiries,
+ * and pre-formatted WhatsApp handoff. Never claims confirmed booking status.
  */
 export function AppointmentForm() {
   const searchParams = useSearchParams();
@@ -134,7 +137,9 @@ export function AppointmentForm() {
       }
 
       if (!payload.referenceId || !payload.whatsappUrl) {
-        setServerError("Unexpected server response. Please try calling the clinic.");
+        setServerError(
+          "Unexpected server response. Please try calling the clinic."
+        );
         return;
       }
 
@@ -204,11 +209,12 @@ export function AppointmentForm() {
           </div>
         </dl>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           <Button
             href={submittedState.whatsappUrl}
             external
-            size="lg"
+            size="sm"
+            className="w-full sm:w-auto"
             leftIcon={<MessageCircle className="h-4 w-4" aria-hidden="true" />}
           >
             Send Inquiry via WhatsApp
@@ -218,7 +224,8 @@ export function AppointmentForm() {
               clinic.phone || SITE_CONFIG.contact.primaryPhone
             )}
             variant="secondary"
-            size="lg"
+            size="sm"
+            className="w-full sm:w-auto"
             leftIcon={<Phone className="h-4 w-4" aria-hidden="true" />}
           >
             Call {clinic.phone || SITE_CONFIG.contact.primaryPhone}
@@ -227,6 +234,7 @@ export function AppointmentForm() {
             type="button"
             variant="ghost"
             size="sm"
+            className="w-full sm:w-auto"
             onClick={() => {
               const prevValues = submittedState.values;
               setSubmittedState(null);
@@ -245,7 +253,7 @@ export function AppointmentForm() {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="rounded-2xl border border-border bg-surface p-6 sm:p-8 space-y-6"
+      className="rounded-2xl border border-border bg-surface p-6 sm:p-8 space-y-7"
     >
       <div className="space-y-1.5 border-b border-border/80 pb-4">
         <h2 className="font-serif text-2xl text-foreground sm:text-3xl">
@@ -267,25 +275,26 @@ export function AppointmentForm() {
         </div>
       ) : null}
 
-      {/* Explicit Clinic Selector */}
-      <fieldset className="space-y-2.5">
-        <legend className="text-sm font-medium text-foreground">
-          Select Preferred Clinic <span className="text-accent-deep">*</span>
+      {/* Block 1: Clinic Selection */}
+      <fieldset className="space-y-3">
+        <legend className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-deep">
+          1. Select Preferred Clinic <span aria-hidden="true">*</span>
         </legend>
+
         <div className="grid gap-3 sm:grid-cols-2">
           {CLINIC_LOCATIONS.map((clinic) => {
             const isSelected = selectedClinicId === clinic.id;
             return (
               <label
                 key={clinic.id}
-                className={`flex cursor-pointer flex-col gap-1 rounded-xl border p-4 transition-colors ${
+                className={`flex min-h-[56px] cursor-pointer flex-col justify-center gap-1 rounded-xl border px-4 py-3 transition-colors ${
                   isSelected
                     ? "border-primary bg-surface-sage/70"
                     : "border-border bg-background/60 hover:border-secondary"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-medium text-sm text-foreground">
+                  <span className="text-sm font-medium text-foreground">
                     {clinic.address.building}
                   </span>
                   <input
@@ -295,193 +304,229 @@ export function AppointmentForm() {
                     className="h-4 w-4 accent-[#234B43]"
                   />
                 </div>
-                <span className="text-xs text-muted">
+                <span className="text-xs text-[#5A6760]">
                   {clinic.address.unit}, {clinic.address.area}
                 </span>
               </label>
             );
           })}
         </div>
+
         {errors.preferredClinic ? (
           <p className="flex items-center gap-1.5 text-xs text-red-700" role="alert">
             <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{errors.preferredClinic.message}</span>
           </p>
         ) : null}
+
+        <div className="flex items-start gap-2.5 rounded-xl border border-border/80 bg-background px-4 py-3 text-xs text-[#5A6760]">
+          <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+          <div>
+            <span className="font-medium text-foreground">
+              {selectedClinic.name}:
+            </span>{" "}
+            {selectedClinic.timings
+              .map((t) => `${t.days} (${t.sessions.join(" & ")})`)
+              .join(" | ")}
+          </div>
+        </div>
       </fieldset>
 
-      {/* Selected Clinic Reminder */}
-      <div className="flex items-start gap-2.5 rounded-xl border border-border/80 bg-background px-4 py-3 text-xs text-muted">
-        <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-        <div>
-          <span className="font-medium text-foreground">
-            {selectedClinic.name}:
-          </span>{" "}
-          {selectedClinic.timings
-            .map((t) => `${t.days} (${t.sessions.join(" & ")})`)
-            .join(" | ")}
-        </div>
-      </div>
+      {/* Block 2: Parent & Child Details */}
+      <fieldset className="space-y-4 border-t border-border/80 pt-6">
+        <legend className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-deep">
+          2. Parent &amp; Child Details
+        </legend>
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        {/* Parent / Guardian Name */}
-        <div className="space-y-1.5">
-          <label
-            htmlFor="parentName"
-            className="block text-sm font-medium text-foreground"
-          >
-            Parent / Guardian Name <span className="text-accent-deep">*</span>
-          </label>
-          <input
-            id="parentName"
-            type="text"
-            autoComplete="name"
-            placeholder="Your full name"
-            aria-invalid={Boolean(errors.parentName)}
-            {...register("parentName")}
-            className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted/70 focus:border-primary focus:bg-surface focus:outline-none"
-          />
-          {errors.parentName ? (
-            <p className="text-xs text-red-700" role="alert">
-              {errors.parentName.message}
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div className="space-y-1.5">
+            <label
+              htmlFor="parentName"
+              className="block text-sm font-medium text-foreground"
+            >
+              Parent / Guardian Name <span className="text-accent-deep">*</span>
+            </label>
+            <input
+              id="parentName"
+              type="text"
+              autoComplete="name"
+              placeholder="e.g. Rohan Sharma"
+              aria-describedby="parentName-hint"
+              aria-invalid={Boolean(errors.parentName)}
+              {...register("parentName")}
+              className={FIELD_CLASSES}
+            />
+            <p id="parentName-hint" className="text-xs text-[#5A6760]">
+              Full name of parent or accompanying guardian.
             </p>
-          ) : null}
-        </div>
+            {errors.parentName ? (
+              <p className="text-xs text-red-700" role="alert">
+                {errors.parentName.message}
+              </p>
+            ) : null}
+          </div>
 
-        {/* Contact Number */}
-        <div className="space-y-1.5">
-          <label
-            htmlFor="phone"
-            className="block text-sm font-medium text-foreground"
-          >
-            Contact Number <span className="text-accent-deep">*</span>
-          </label>
-          <input
-            id="phone"
-            type="tel"
-            autoComplete="tel"
-            placeholder="+91 98XXXXXXXX"
-            aria-invalid={Boolean(errors.phone)}
-            {...register("phone")}
-            className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted/70 focus:border-primary focus:bg-surface focus:outline-none"
-          />
-          {errors.phone ? (
-            <p className="text-xs text-red-700" role="alert">
-              {errors.phone.message}
+          <div className="space-y-1.5">
+            <label
+              htmlFor="phone"
+              className="block text-sm font-medium text-foreground"
+            >
+              Contact Number <span className="text-accent-deep">*</span>
+            </label>
+            <input
+              id="phone"
+              type="tel"
+              autoComplete="tel"
+              placeholder="+91 9820012345"
+              aria-describedby="phone-hint"
+              aria-invalid={Boolean(errors.phone)}
+              {...register("phone")}
+              className={FIELD_CLASSES}
+            />
+            <p id="phone-hint" className="text-xs text-[#5A6760]">
+              10-digit Indian mobile number or 022 landline.
             </p>
-          ) : null}
+            {errors.phone ? (
+              <p className="text-xs text-red-700" role="alert">
+                {errors.phone.message}
+              </p>
+            ) : null}
+          </div>
         </div>
 
-        {/* Child's Age (Optional) */}
-        <div className="space-y-1.5">
+        <div className="space-y-1.5 sm:max-w-xs">
           <label
             htmlFor="childAge"
             className="block text-sm font-medium text-foreground"
           >
-            Child&apos;s Age <span className="text-xs text-muted">(Optional)</span>
+            Child&apos;s Age{" "}
+            <span className="text-xs font-normal text-[#5A6760]">(Optional)</span>
           </label>
           <input
             id="childAge"
             type="text"
             placeholder="e.g. 6 months, 3 years"
+            aria-describedby="childAge-hint"
             aria-invalid={Boolean(errors.childAge)}
             {...register("childAge")}
-            className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted/70 focus:border-primary focus:bg-surface focus:outline-none"
+            className={FIELD_CLASSES}
           />
+          <p id="childAge-hint" className="text-xs text-[#5A6760]">
+            Include months or years to help us prepare.
+          </p>
           {errors.childAge ? (
             <p className="text-xs text-red-700" role="alert">
               {errors.childAge.message}
             </p>
           ) : null}
         </div>
+      </fieldset>
 
-        {/* Preferred Date */}
+      {/* Block 3: Preferred Schedule & Note */}
+      <fieldset className="space-y-4 border-t border-border/80 pt-6">
+        <legend className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-deep">
+          3. Preferred Schedule &amp; Note
+        </legend>
+
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div className="space-y-1.5">
+            <label
+              htmlFor="preferredDate"
+              className="block text-sm font-medium text-foreground"
+            >
+              Preferred Date <span className="text-accent-deep">*</span>
+            </label>
+            <input
+              id="preferredDate"
+              type="date"
+              min={todayMin}
+              aria-describedby="preferredDate-hint"
+              aria-invalid={Boolean(errors.preferredDate)}
+              {...register("preferredDate")}
+              className={FIELD_CLASSES}
+            />
+            <p id="preferredDate-hint" className="text-xs text-[#5A6760]">
+              Choose today or an upcoming consultation date.
+            </p>
+            {errors.preferredDate ? (
+              <p className="text-xs text-red-700" role="alert">
+                {errors.preferredDate.message}
+              </p>
+            ) : null}
+          </div>
+
+          <div className="space-y-1.5">
+            <label
+              htmlFor="preferredTime"
+              className="block text-sm font-medium text-foreground"
+            >
+              Preferred Session <span className="text-accent-deep">*</span>
+            </label>
+            <select
+              id="preferredTime"
+              aria-describedby="preferredTime-hint"
+              aria-invalid={Boolean(errors.preferredTime)}
+              {...register("preferredTime")}
+              className={FIELD_CLASSES}
+            >
+              {PREFERRED_TIME_SLOTS.map((slot) => (
+                <option key={slot} value={slot}>
+                  {slot}
+                </option>
+              ))}
+            </select>
+            <p id="preferredTime-hint" className="text-xs text-[#5A6760]">
+              Select morning, evening, or weekend session.
+            </p>
+            {errors.preferredTime ? (
+              <p className="text-xs text-red-700" role="alert">
+                {errors.preferredTime.message}
+              </p>
+            ) : null}
+          </div>
+        </div>
+
         <div className="space-y-1.5">
           <label
-            htmlFor="preferredDate"
+            htmlFor="message"
             className="block text-sm font-medium text-foreground"
           >
-            Preferred Date <span className="text-accent-deep">*</span>
+            Reason for Visit / Note{" "}
+            <span className="text-xs font-normal text-[#5A6760]">(Optional)</span>
           </label>
-          <input
-            id="preferredDate"
-            type="date"
-            min={todayMin}
-            aria-invalid={Boolean(errors.preferredDate)}
-            {...register("preferredDate")}
-            className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground focus:border-primary focus:bg-surface focus:outline-none"
+          <textarea
+            id="message"
+            rows={3}
+            placeholder="e.g. Routine vaccination check or follow-up visit"
+            aria-describedby="message-hint"
+            aria-invalid={Boolean(errors.message)}
+            {...register("message")}
+            className="min-h-[96px] w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground placeholder:text-[#5A6760] focus:border-primary focus:bg-surface focus:outline-none"
           />
-          {errors.preferredDate ? (
+          <p id="message-hint" className="text-xs text-[#5A6760]">
+            Keep notes brief and avoid sharing sensitive medical records.
+          </p>
+          {errors.message ? (
             <p className="text-xs text-red-700" role="alert">
-              {errors.preferredDate.message}
+              {errors.message.message}
             </p>
           ) : null}
         </div>
-      </div>
+      </fieldset>
 
-      {/* Preferred Time Session */}
-      <div className="space-y-1.5">
-        <label
-          htmlFor="preferredTime"
-          className="block text-sm font-medium text-foreground"
-        >
-          Preferred Session <span className="text-accent-deep">*</span>
-        </label>
-        <select
-          id="preferredTime"
-          aria-invalid={Boolean(errors.preferredTime)}
-          {...register("preferredTime")}
-          className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground focus:border-primary focus:bg-surface focus:outline-none"
-        >
-          {PREFERRED_TIME_SLOTS.map((slot) => (
-            <option key={slot} value={slot}>
-              {slot}
-            </option>
-          ))}
-        </select>
-        {errors.preferredTime ? (
-          <p className="text-xs text-red-700" role="alert">
-            {errors.preferredTime.message}
-          </p>
-        ) : null}
-      </div>
-
-      {/* Optional Message */}
-      <div className="space-y-1.5">
-        <label
-          htmlFor="message"
-          className="block text-sm font-medium text-foreground"
-        >
-          Reason for Visit / Note{" "}
-          <span className="text-xs text-muted">(Optional)</span>
-        </label>
-        <textarea
-          id="message"
-          rows={3}
-          placeholder="e.g. Routine vaccination check or follow-up visit. Please do not share sensitive medical records."
-          aria-invalid={Boolean(errors.message)}
-          {...register("message")}
-          className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted/70 focus:border-primary focus:bg-surface focus:outline-none"
-        />
-        {errors.message ? (
-          <p className="text-xs text-red-700" role="alert">
-            {errors.message.message}
-          </p>
-        ) : null}
-      </div>
-
-      <div className="flex flex-col gap-3 border-t border-border/80 pt-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-muted">
+      <div className="flex flex-col gap-3 border-t border-border/80 pt-5">
+        <p className="text-xs text-[#5A6760]">
           Note: Submitting prepares an inquiry only. Appointment slots are
           confirmed directly by the clinic team.
         </p>
         <Button
           type="submit"
-          size="lg"
+          size="form"
           disabled={isSubmitting}
+          className="w-full sm:w-auto sm:self-start"
           leftIcon={<Calendar className="h-4 w-4" aria-hidden="true" />}
         >
-          {isSubmitting ? "Preparing Inquiry..." : "Prepare Appointment Inquiry"}
+          {isSubmitting ? "Submitting..." : "Request Appointment"}
         </Button>
       </div>
     </form>

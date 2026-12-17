@@ -109,7 +109,7 @@ export function Navbar() {
             <div className="hidden sm:block">
               <Button
                 href="/contact#appointment-inquiry"
-                size="sm"
+                size="md"
                 leftIcon={<Calendar className="h-4 w-4" aria-hidden="true" />}
               >
                 Book Appointment

@@ -27,11 +27,12 @@ export function FinalCTA() {
             align="center"
           />
 
-          <div className="flex flex-wrap items-center justify-center gap-3.5 pt-1">
+          <div className="flex flex-col gap-3.5 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
             <Button
               href="/contact#appointment-inquiry"
               variant="primary"
               size="lg"
+              className="w-full sm:w-auto"
               leftIcon={<Calendar className="h-4 w-4" aria-hidden="true" />}
             >
               Book an Appointment
@@ -40,6 +41,7 @@ export function FinalCTA() {
               href="/contact"
               variant="accent"
               size="lg"
+              className="w-full sm:w-auto"
             >
               Contact the Clinic
             </Button>

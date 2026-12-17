@@ -54,13 +54,14 @@ export default function ClinicsPage() {
             description="Both clinics are run independently with their own consultation schedules. Choose the location and timing that works best for your family."
           />
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             {CLINIC_LOCATIONS.map((clinic) => (
               <Button
                 key={clinic.id}
                 href={`#${clinic.id}`}
                 variant="secondary"
                 size="sm"
+                className="w-full sm:w-auto"
               >
                 {clinic.address.building} ({clinic.address.area})
               </Button>
@@ -171,9 +172,10 @@ export default function ClinicsPage() {
                     ) : null}
                   </div>
 
-                  <div className="flex flex-wrap gap-3">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                     <Button
                       href={`/contact?clinic=${clinic.id}#appointment-inquiry`}
+                      className="w-full sm:w-auto"
                       leftIcon={<Calendar className="h-4 w-4" aria-hidden="true" />}
                     >
                       Request Appointment Here
@@ -187,6 +189,7 @@ export default function ClinicsPage() {
                         )}
                         external
                         variant="secondary"
+                        className="w-full sm:w-auto"
                         leftIcon={
                           <MessageCircle className="h-4 w-4" aria-hidden="true" />
                         }
@@ -200,6 +203,7 @@ export default function ClinicsPage() {
                         href={clinic.googleMapsUrl}
                         external
                         variant="outline"
+                        className="w-full sm:w-auto"
                         rightIcon={
                           <ExternalLink className="h-4 w-4" aria-hidden="true" />
                         }

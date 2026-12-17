@@ -41,10 +41,11 @@ export function Hero() {
               </LeadText>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3.5">
+            <div className="flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
               <Button
                 href="/contact#appointment-inquiry"
                 size="lg"
+                className="w-full sm:w-auto"
                 leftIcon={<Calendar className="h-4 w-4" aria-hidden="true" />}
               >
                 Book an Appointment
@@ -53,6 +54,7 @@ export function Hero() {
                 href="#clinics"
                 variant="secondary"
                 size="lg"
+                className="w-full sm:w-auto"
                 rightIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
               >
                 Explore Our Clinics
@@ -101,7 +103,7 @@ export function Hero() {
                     {DOCTOR_PROFILE.title} &bull; L.H. Hiranandani Hospital
                   </p>
                 </div>
-                <Badge tone="terracotta" className="bg-accent text-white border-accent">
+                <Badge tone="terracotta" className="bg-[#A9603F] text-white border-[#A9603F]">
                   {DOCTOR_PROFILE.experienceLabel}
                 </Badge>
               </div>

@@ -95,14 +95,19 @@ export default async function SpecialityDetailPage({
                 {speciality.title}
               </DisplayHeading>
               <LeadText>{speciality.overview}</LeadText>
-              <div className="flex flex-wrap gap-3 pt-2">
+              <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap">
                 <Button
                   href="/contact#appointment-inquiry"
+                  className="w-full sm:w-auto"
                   leftIcon={<Calendar className="h-4 w-4" aria-hidden="true" />}
                 >
                   Request an Appointment
                 </Button>
-                <Button href="/clinics" variant="secondary">
+                <Button
+                  href="/clinics"
+                  variant="secondary"
+                  className="w-full sm:w-auto"
+                >
                   Clinic Locations &amp; Timings
                 </Button>
               </div>
