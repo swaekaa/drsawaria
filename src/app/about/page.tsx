@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  Award,
   Building2,
   Calendar,
   CheckCircle2,
@@ -247,6 +248,11 @@ export default function AboutPage() {
                         {aff.organization}
                       </p>
                       <p className="text-muted">{aff.role}</p>
+                      {aff.schedule ? (
+                        <p className="text-[13px] font-medium text-primary">
+                          {aff.schedule}
+                        </p>
+                      ) : null}
                       <p className="text-[13px] text-muted">
                         {aff.location} &bull;{" "}
                         {aff.status === "current" ? "Current" : "Previous"}
@@ -260,57 +266,265 @@ export default function AboutPage() {
         </Container>
       </Section>
 
+      {/* Awards & Leadership */}
+      {DOCTOR_PROFILE.awards && DOCTOR_PROFILE.awards.length > 0 ? (
+        <Section tone="white" spacing="default" bordered ariaLabelledBy="awards-heading">
+          <Container className="space-y-10">
+            <SectionHeading
+              headingId="awards-heading"
+              eyebrow="Awards & Recognition"
+              title="Honoured for excellence and leadership in paediatrics."
+              description="Recognition across national medical forums and the Thane Paediatric Association."
+            />
+
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+              <div className="space-y-4 lg:col-span-7">
+                {DOCTOR_PROFILE.awards.map((award, index) => (
+                  <Reveal key={award.title} delay={index * 0.05}>
+                    <div className="flex items-start gap-4 rounded-2xl border border-border bg-background p-6">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/35 bg-surface text-accent-deep">
+                        <Award className="h-5 w-5" aria-hidden="true" />
+                      </div>
+                      <div className="space-y-1.5">
+                        <div className="flex flex-wrap items-center gap-2">
+                          {award.year ? (
+                            <Badge tone="terracotta">{award.year}</Badge>
+                          ) : null}
+                          <h3 className="font-serif text-xl text-foreground">
+                            {award.title}
+                          </h3>
+                        </div>
+                        {award.detail ? (
+                          <p className="text-sm leading-relaxed text-muted">
+                            {award.detail}
+                          </p>
+                        ) : null}
+                      </div>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+
+              <Reveal delay={0.1} className="lg:col-span-5">
+                <ImageSlot
+                  src="/images/awards/asia-gcc-award-2026.jpg"
+                  aspectRatio="portrait"
+                  objectFit="contain"
+                  alt="Asia GCC Conference and Awards 2026 certificate awarding Most Influential Healthcare Leader Award to Dr. Namish Sawaria"
+                  placeholderTitle="Asia GCC Award 2026"
+                  placeholderHint="Award certificate"
+                />
+              </Reveal>
+            </div>
+          </Container>
+        </Section>
+      ) : null}
+
+      {/* Charitable Trust & Community Outreach */}
+      {DOCTOR_PROFILE.communityWork ? (
+        <Section tone="ivory" spacing="default" bordered ariaLabelledBy="community-heading">
+          <Container className="space-y-10">
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+              <div className="lg:col-span-7">
+                <SectionHeading
+                  headingId="community-heading"
+                  eyebrow="Community Outreach"
+                  title={DOCTOR_PROFILE.communityWork.organization}
+                  description={DOCTOR_PROFILE.communityWork.description}
+                />
+              </div>
+              <div className="lg:col-span-5 lg:flex lg:justify-end">
+                <Badge tone="forest">
+                  {DOCTOR_PROFILE.communityWork.role} &bull; Free Pediatric Camps
+                </Badge>
+              </div>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-2">
+              <Reveal>
+                <ImageSlot
+                  src="/images/community/janseva-camp-1.jpg"
+                  aspectRatio="landscape"
+                  objectPositionClass="object-[50%_28%]"
+                  alt="Dr. Namish Sawaria distributing supplies and interacting with children during a Jan Seva Se Man Seva Charitable Trust outreach camp"
+                  placeholderTitle="Jan Seva Charitable Camp"
+                  placeholderHint="Community outreach camp"
+                />
+              </Reveal>
+              <Reveal delay={0.06}>
+                <ImageSlot
+                  src="/images/community/janseva-camp-2.jpg"
+                  aspectRatio="landscape"
+                  objectPositionClass="object-[50%_28%]"
+                  alt="Dr. Namish Sawaria and volunteers conducting a free checkup and distribution drive for underprivileged children"
+                  placeholderTitle="Medicine & Aid Distribution"
+                  placeholderHint="Community health drive"
+                />
+              </Reveal>
+            </div>
+          </Container>
+        </Section>
+      ) : null}
+
       {/* Clinic Gallery */}
       <Section tone="white" spacing="default" bordered ariaLabelledBy="gallery-heading">
-        <Container className="space-y-10">
+        <Container className="space-y-12">
           <SectionHeading
             headingId="gallery-heading"
-            eyebrow="Practice Environment"
-            title="Inside our Rosa Manhattan clinic."
-            description="Authentic photographs from our consultation rooms, pediatric examination area, and welcoming waiting lounge near Hiranandani Estate."
+            eyebrow="Practice Environment & Clinic Life"
+            title="Inside our clinics, team, and community events."
+            description="Authentic photographs from our Rosa Manhattan consultation rooms, dedicated clinic staff, Children's Day celebrations, and Healthy Baby Contests."
           />
 
-          <div className="grid gap-6 md:grid-cols-2">
-            <Reveal>
-              <ImageSlot
-                src="/images/clinics/rosa-manhattan-waiting-lounge.jpg"
-                aspectRatio="landscape"
-                imageClassName="scale-[1.08] origin-center group-hover:scale-[1.12]"
-                alt="Waiting lounge with cushioned bench and child-friendly mural at Rosa Manhattan clinic"
-                placeholderTitle="Rosa Manhattan Waiting Lounge"
-                placeholderHint="Waiting lounge"
-              />
-            </Reveal>
-            <Reveal delay={0.06}>
-              <ImageSlot
-                src="/images/clinics/rosa-manhattan-reception.jpg"
-                aspectRatio="landscape"
-                imageClassName="scale-[1.16] origin-[48%_48%] group-hover:scale-[1.2]"
-                alt="Reception desk and framed medical degree certificates at Rosa Manhattan clinic"
-                placeholderTitle="Reception & Credentials"
-                placeholderHint="Reception area"
-              />
-            </Reveal>
-            <Reveal delay={0.1}>
-              <ImageSlot
-                src="/images/clinics/rosa-manhattan-exam-room.jpg"
-                aspectRatio="landscape"
-                imageClassName="scale-[1.12] origin-[45%_55%] group-hover:scale-[1.16]"
-                alt="Pediatric examination room with cushioned examination bed and panda wall art"
-                placeholderTitle="Pediatric Examination Area"
-                placeholderHint="Examination room"
-              />
-            </Reveal>
-            <Reveal delay={0.14}>
-              <ImageSlot
-                src="/images/clinics/rosa-manhattan-consultation-room.jpg"
-                aspectRatio="landscape"
-                imageClassName="scale-[1.14] origin-[52%_52%] group-hover:scale-[1.18]"
-                alt="Dr. Sawaria's consultation desk and child height chart inside Rosa Manhattan clinic"
-                placeholderTitle="Consultation Room"
-                placeholderHint="Consultation room"
-              />
-            </Reveal>
+          <div className="space-y-12">
+            <div className="space-y-5">
+              <h3 className="font-serif text-2xl text-foreground">
+                Rosa Manhattan Consultation &amp; Waiting Spaces
+              </h3>
+              <div className="grid gap-6 md:grid-cols-2">
+                <Reveal>
+                  <ImageSlot
+                    src="/images/clinics/rosa-manhattan-waiting-lounge.jpg"
+                    aspectRatio="landscape"
+                    imageClassName="scale-[1.08] origin-center group-hover:scale-[1.12]"
+                    alt="Waiting lounge with cushioned bench and child-friendly mural at Rosa Manhattan clinic"
+                    placeholderTitle="Rosa Manhattan Waiting Lounge"
+                    placeholderHint="Waiting lounge"
+                  />
+                </Reveal>
+                <Reveal delay={0.06}>
+                  <ImageSlot
+                    src="/images/clinics/rosa-manhattan-reception.jpg"
+                    aspectRatio="landscape"
+                    imageClassName="scale-[1.16] origin-[48%_48%] group-hover:scale-[1.2]"
+                    alt="Reception desk and framed medical degree certificates at Rosa Manhattan clinic"
+                    placeholderTitle="Reception & Credentials"
+                    placeholderHint="Reception area"
+                  />
+                </Reveal>
+                <Reveal delay={0.1}>
+                  <ImageSlot
+                    src="/images/clinics/rosa-manhattan-exam-room.jpg"
+                    aspectRatio="landscape"
+                    imageClassName="scale-[1.12] origin-[45%_55%] group-hover:scale-[1.16]"
+                    alt="Pediatric examination room with cushioned examination bed and panda wall art"
+                    placeholderTitle="Pediatric Examination Area"
+                    placeholderHint="Examination room"
+                  />
+                </Reveal>
+                <Reveal delay={0.14}>
+                  <ImageSlot
+                    src="/images/clinics/rosa-manhattan-consultation-room.jpg"
+                    aspectRatio="landscape"
+                    imageClassName="scale-[1.14] origin-[52%_52%] group-hover:scale-[1.18]"
+                    alt="Dr. Sawaria's consultation desk and child height chart inside Rosa Manhattan clinic"
+                    placeholderTitle="Consultation Room"
+                    placeholderHint="Consultation room"
+                  />
+                </Reveal>
+              </div>
+            </div>
+
+            <div className="space-y-5 border-t border-border/80 pt-10">
+              <h3 className="font-serif text-2xl text-foreground">
+                With Staff &amp; Doctor Colleagues
+              </h3>
+              <div className="grid gap-6 md:grid-cols-2">
+                <Reveal>
+                  <ImageSlot
+                    src="/images/team/clinic-team-1.jpg"
+                    aspectRatio="landscape"
+                    objectPositionClass="object-[50%_22%]"
+                    alt="Dr. Namish Sawaria with clinic staff and colleagues inside the waiting lounge"
+                    placeholderTitle="Clinic Staff & Colleagues"
+                    placeholderHint="Team gathering at the clinic"
+                  />
+                </Reveal>
+                <Reveal delay={0.06}>
+                  <ImageSlot
+                    src="/images/team/clinic-team-2.jpg"
+                    aspectRatio="landscape"
+                    objectPositionClass="object-[50%_22%]"
+                    alt="Dr. Namish Sawaria posing with fellow medical professionals and clinic support staff"
+                    placeholderTitle="Doctors & Care Team"
+                    placeholderHint="Colleagues and team members"
+                  />
+                </Reveal>
+              </div>
+            </div>
+
+            <div className="space-y-5 border-t border-border/80 pt-10">
+              <h3 className="font-serif text-2xl text-foreground">
+                Children&apos;s Day Activities
+              </h3>
+              <div className="grid gap-6 md:grid-cols-2">
+                <Reveal>
+                  <ImageSlot
+                    src="/images/community/childrens-day-mascot.jpg"
+                    aspectRatio="landscape"
+                    objectPositionClass="object-[50%_20%]"
+                    alt="Children and families celebrating Children's Day at the clinic with Dr. Sawaria and a lion mascot"
+                    placeholderTitle="Children's Day Mascot Celebration"
+                    placeholderHint="Children's Day at the clinic"
+                  />
+                </Reveal>
+                <Reveal delay={0.06}>
+                  <ImageSlot
+                    src="/images/community/childrens-day-families.jpg"
+                    aspectRatio="landscape"
+                    objectPositionClass="object-[50%_20%]"
+                    alt="Parents, newborns, and young children with Dr. Sawaria during Children's Day activities at the clinic"
+                    placeholderTitle="Children's Day with Families"
+                    placeholderHint="Clinic Children's Day gathering"
+                  />
+                </Reveal>
+              </div>
+            </div>
+
+            <div className="space-y-5 border-t border-border/80 pt-10">
+              <h3 className="font-serif text-2xl text-foreground">
+                Healthy Baby Contests at the Clinic
+              </h3>
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {[
+                  {
+                    src: "/images/community/healthy-baby-contest-1.jpg",
+                    alt: "Young participants and parents celebrating at the clinic Healthy Baby Contest",
+                  },
+                  {
+                    src: "/images/community/healthy-baby-contest-2.jpg",
+                    alt: "Dr. Namish Sawaria with families during a Healthy Baby Contest ceremony",
+                  },
+                  {
+                    src: "/images/community/healthy-baby-contest-3.jpg",
+                    alt: "Babies and toddlers photographed with proud parents at the clinic Healthy Baby Contest",
+                  },
+                  {
+                    src: "/images/community/healthy-baby-contest-4.jpg",
+                    alt: "Families receiving recognition with Dr. Sawaria during a clinic Healthy Baby Contest",
+                  },
+                  {
+                    src: "/images/community/healthy-baby-contest-5.jpg",
+                    alt: "Healthy Baby Contest gathering with children and clinic team members",
+                  },
+                  {
+                    src: "/images/community/healthy-baby-contest-6.jpg",
+                    alt: "Parents and children smiling alongside Dr. Sawaria at the Healthy Baby Contest",
+                  },
+                ].map((item, idx) => (
+                  <Reveal key={item.src} delay={idx * 0.04}>
+                    <ImageSlot
+                      src={item.src}
+                      aspectRatio="landscape"
+                      objectPositionClass="object-[50%_24%]"
+                      alt={item.alt}
+                      placeholderTitle={`Healthy Baby Contest ${idx + 1}`}
+                      placeholderHint="Clinic Healthy Baby Contest"
+                    />
+                  </Reveal>
+                ))}
+              </div>
+            </div>
           </div>
         </Container>
       </Section>

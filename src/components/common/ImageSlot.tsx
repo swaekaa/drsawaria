@@ -6,6 +6,7 @@ interface ImageSlotProps {
   src?: string;
   alt: string;
   aspectRatio?: "portrait" | "landscape" | "square";
+  objectFit?: "cover" | "contain";
   objectPositionClass?: string;
   imageClassName?: string;
   placeholderTitle: string;
@@ -28,6 +29,7 @@ export function ImageSlot({
   src,
   alt,
   aspectRatio = "portrait",
+  objectFit = "cover",
   objectPositionClass = "object-center",
   imageClassName = "",
   placeholderTitle,
@@ -36,6 +38,7 @@ export function ImageSlot({
   className = "",
 }: ImageSlotProps) {
   const blurDataURL = src ? getBlurDataUrl(src) : undefined;
+  const fitClass = objectFit === "contain" ? "object-contain bg-surface p-2" : "object-cover";
 
   return (
     <div
@@ -51,7 +54,7 @@ export function ImageSlot({
           placeholder={blurDataURL ? "blur" : undefined}
           blurDataURL={blurDataURL}
           sizes="(max-width: 768px) 100vw, 50vw"
-          className={`object-cover transition-transform duration-300 ${objectPositionClass} ${imageClassName}`.trim()}
+          className={`${fitClass} transition-transform duration-300 ${objectPositionClass} ${imageClassName}`.trim()}
         />
       ) : (
         <div

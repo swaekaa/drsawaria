@@ -1,4 +1,4 @@
-import { ArrowRight, Building, GraduationCap, Stethoscope } from "lucide-react";
+import { ArrowRight, Award, Building, GraduationCap, HeartHandshake, Stethoscope } from "lucide-react";
 import { Badge } from "@/components/common/Badge";
 import { Button } from "@/components/common/Button";
 import { Container } from "@/components/common/Container";
@@ -13,6 +13,10 @@ import { DOCTOR_PROFILE } from "@/lib/doctor";
  * Editorial homepage section introducing Dr. Namish Sawaria's verified credentials and background.
  */
 export function DoctorProfile() {
+  const currentAffiliations = DOCTOR_PROFILE.affiliations.filter(
+    (affiliation) => affiliation.status === "current"
+  );
+
   return (
     <Section tone="sage" spacing="default" bordered ariaLabelledBy="doctor-profile-heading">
       <Container>
@@ -75,15 +79,53 @@ export function DoctorProfile() {
               </div>
             </div>
 
-            <div className="flex items-start gap-2.5 text-sm text-muted">
-              <Building className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-              <p>
-                Consultant Pediatrician at{" "}
-                <span className="font-medium text-foreground">
-                  L.H. Hiranandani Hospital, Thane
-                </span>
-                ; previously served with the Thane Municipal Corporation.
-              </p>
+            <div className="space-y-2.5 text-sm text-muted">
+              <div className="flex items-start gap-2.5">
+                <Building className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                <p>
+                  Visiting Consultant at{" "}
+                  {currentAffiliations.map((aff, index) => (
+                    <span key={aff.organization}>
+                      {index > 0 ? " and " : ""}
+                      <span className="font-medium text-foreground">
+                        {aff.organization}, {aff.location}
+                      </span>
+                      {aff.schedule ? ` (${aff.schedule})` : ""}
+                    </span>
+                  ))}
+                  .
+                </p>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <Award className="mt-0.5 h-4 w-4 shrink-0 text-accent-deep" aria-hidden="true" />
+                <p>
+                  Recipient of the{" "}
+                  <span className="font-medium text-foreground">
+                    Asia GCC Healthcare Leader Award (2026)
+                  </span>{" "}
+                  and{" "}
+                  <span className="font-medium text-foreground">
+                    Golden Aim Award for Excellence in Paediatrics (2022)
+                  </span>
+                  .
+                </p>
+              </div>
+              {DOCTOR_PROFILE.communityWork ? (
+                <div className="flex items-start gap-2.5">
+                  <HeartHandshake
+                    className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                    aria-hidden="true"
+                  />
+                  <p>
+                    Founder of{" "}
+                    <span className="font-medium text-foreground">
+                      {DOCTOR_PROFILE.communityWork.organization}
+                    </span>
+                    , organizing regular free checkup camps and medicine
+                    distribution for underprivileged children.
+                  </p>
+                </div>
+              ) : null}
             </div>
 
             <div className="pt-1">

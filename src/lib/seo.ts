@@ -70,10 +70,21 @@ export function buildPhysicianSchema() {
       "@type": "CollegeOrUniversity",
       name: "G.S. Medical College & KEM Hospital, Mumbai",
     },
-    hospitalAffiliation: {
-      "@type": "Hospital",
-      name: "L.H. Hiranandani Hospital, Thane",
-    },
+    hospitalAffiliation: [
+      {
+        "@type": "Hospital",
+        name: "L.H. Hiranandani Hospital, Thane",
+      },
+      {
+        "@type": "Hospital",
+        name: "KIMS Hospital, Thane",
+      },
+    ],
+    ...(DOCTOR_PROFILE.awards && DOCTOR_PROFILE.awards.length > 0
+      ? {
+          award: DOCTOR_PROFILE.awards.map((item) => item.title),
+        }
+      : {}),
     telephone: SITE_CONFIG.contact.primaryPhone,
   };
 }
@@ -84,26 +95,28 @@ export function buildMedicalClinicSchema(clinic: ClinicLocation) {
       ? [
           {
             "@type": "OpeningHoursSpecification",
-            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-            opens: "09:00",
-            closes: "12:30",
+            dayOfWeek: [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+            ],
+            opens: "10:00",
+            closes: "13:00",
           },
           {
             "@type": "OpeningHoursSpecification",
-            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-            opens: "16:00",
-            closes: "19:30",
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: "Saturday",
-            opens: "09:00",
-            closes: "13:30",
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: "Saturday",
-            opens: "16:00",
+            dayOfWeek: [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+            ],
+            opens: "16:30",
             closes: "20:00",
           },
         ]
@@ -111,20 +124,14 @@ export function buildMedicalClinicSchema(clinic: ClinicLocation) {
           {
             "@type": "OpeningHoursSpecification",
             dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-            opens: "10:00",
-            closes: "13:30",
+            opens: "13:00",
+            closes: "14:00",
           },
           {
             "@type": "OpeningHoursSpecification",
             dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-            opens: "18:00",
-            closes: "20:30",
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: ["Saturday", "Sunday"],
-            opens: "11:00",
-            closes: "13:00",
+            opens: "20:00",
+            closes: "21:00",
           },
         ];
 

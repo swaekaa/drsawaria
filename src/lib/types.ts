@@ -48,6 +48,19 @@ export interface DoctorAffiliation {
   organization: string;
   location: string;
   status: "current" | "past";
+  schedule?: string;
+}
+
+export interface DoctorAward {
+  title: string;
+  year?: string;
+  detail?: string;
+}
+
+export interface DoctorCommunityWork {
+  organization: string;
+  role: string;
+  description: string;
 }
 
 export interface DoctorProfile {
@@ -61,6 +74,8 @@ export interface DoctorProfile {
   qualifications: readonly DoctorQualification[];
   coreSpecializations: readonly string[];
   affiliations: readonly DoctorAffiliation[];
+  awards?: readonly DoctorAward[];
+  communityWork?: DoctorCommunityWork;
   biography: readonly string[];
   pendingVerification: readonly string[];
 }

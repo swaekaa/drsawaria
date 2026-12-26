@@ -89,14 +89,16 @@ export default function ContactPage() {
                     className="flex items-center gap-3 font-medium text-white hover:text-secondary transition-colors"
                   >
                     <Phone className="h-4 w-4 text-secondary" aria-hidden="true" />
-                    <span>{SITE_CONFIG.contact.primaryPhone}</span>
+                    <span>
+                      {SITE_CONFIG.contact.primaryPhone} (Cosmos Clinic &amp; WhatsApp)
+                    </span>
                   </a>
                   <a
                     href={formatTelHref(SITE_CONFIG.contact.secondaryPhone)}
                     className="flex items-center gap-3 text-white/90 hover:text-secondary transition-colors"
                   >
                     <Phone className="h-4 w-4 text-secondary" aria-hidden="true" />
-                    <span>{SITE_CONFIG.contact.secondaryPhone} (Landline)</span>
+                    <span>{SITE_CONFIG.contact.secondaryPhone} (Rosa Manhattan Clinic)</span>
                   </a>
                 </div>
 
