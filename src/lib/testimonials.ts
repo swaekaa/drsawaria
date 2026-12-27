@@ -32,16 +32,6 @@ export const PATIENT_TESTIMONIALS: readonly PatientTestimonial[] = [
     permissionConfirmed: true,
   },
   {
-    id: "rajesh-yennam",
-    author: "Rajesh Yennam",
-    quote:
-      "Dr nimish Sir's treatment is superb. His expertise in diagnosis is excellent. Valued to consult the doctor.",
-    rating: 5,
-    source: "Google Review",
-    avatarUrl: "/images/reviews/rajesh-yennam.jpg",
-    permissionConfirmed: true,
-  },
-  {
     id: "nidhi-tiwari",
     author: "Nidhi Tiwari",
     quote:
@@ -49,6 +39,16 @@ export const PATIENT_TESTIMONIALS: readonly PatientTestimonial[] = [
     rating: 5,
     source: "Google Review",
     avatarUrl: "/images/reviews/nidhi-tiwari.png",
+    permissionConfirmed: true,
+  },
+  {
+    id: "rajesh-yennam",
+    author: "Rajesh Yennam",
+    quote:
+      "Dr nimish Sir's treatment is superb. His expertise in diagnosis is excellent. Valued to consult the doctor.",
+    rating: 5,
+    source: "Google Review",
+    avatarUrl: "/images/reviews/rajesh-yennam.jpg",
     permissionConfirmed: true,
   },
   {
