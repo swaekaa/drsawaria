@@ -47,8 +47,8 @@ export function DoctorProfile() {
 
             <LeadText tone="default">{DOCTOR_PROFILE.biography[0]}</LeadText>
 
-            <div className="grid gap-4 rounded-2xl border border-border bg-surface p-5 sm:grid-cols-2">
-              <div className="space-y-2">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-2 rounded-2xl border border-border bg-surface p-5">
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
                   <GraduationCap className="h-4 w-4 text-accent" aria-hidden="true" />
                   <span>Qualifications</span>
@@ -65,7 +65,7 @@ export function DoctorProfile() {
                 </ul>
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-2 rounded-2xl border border-border bg-surface p-5">
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
                   <Stethoscope className="h-4 w-4 text-accent" aria-hidden="true" />
                   <span>Specializations</span>
