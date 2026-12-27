@@ -8,6 +8,7 @@ import {
   HeartHandshake,
   Stethoscope,
 } from "lucide-react";
+import Image from "next/image";
 import { Badge } from "@/components/common/Badge";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { Button } from "@/components/common/Button";
@@ -19,6 +20,7 @@ import { Section } from "@/components/common/Section";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { DisplayHeading, Eyebrow, LeadText } from "@/components/common/Typography";
 import { FinalCTA } from "@/components/home/FinalCTA";
+import { getBlurDataUrl } from "@/lib/blur-placeholders";
 import { DOCTOR_PROFILE } from "@/lib/doctor";
 import {
   buildBreadcrumbSchema,
@@ -277,11 +279,11 @@ export default function AboutPage() {
               description="Recognition across national medical forums and the Thane Paediatric Association."
             />
 
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-              <div className="space-y-4 lg:col-span-7">
+            <div className="grid gap-6 lg:grid-cols-12 lg:items-stretch">
+              <div className="flex flex-col gap-4 lg:col-span-8">
                 {DOCTOR_PROFILE.awards.map((award, index) => (
-                  <Reveal key={award.title} delay={index * 0.05}>
-                    <div className="flex items-start gap-4 rounded-2xl border border-border bg-background p-6">
+                  <Reveal key={award.title} delay={index * 0.05} className="flex flex-1">
+                    <div className="flex w-full items-center gap-4 rounded-2xl border border-border bg-background p-6">
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/35 bg-surface text-accent-deep">
                         <Award className="h-5 w-5" aria-hidden="true" />
                       </div>
@@ -305,15 +307,19 @@ export default function AboutPage() {
                 ))}
               </div>
 
-              <Reveal delay={0.1} className="lg:col-span-5">
-                <ImageSlot
-                  src="/images/awards/asia-gcc-award-2026.jpg"
-                  aspectRatio="portrait"
-                  objectFit="contain"
-                  alt="Asia GCC Conference and Awards 2026 certificate awarding Most Influential Healthcare Leader Award to Dr. Namish Sawaria"
-                  placeholderTitle="Asia GCC Award 2026"
-                  placeholderHint="Award certificate"
-                />
+              <Reveal delay={0.1} className="flex lg:col-span-4">
+                <div className="flex w-full items-center justify-center overflow-hidden rounded-2xl border border-secondary/60 bg-white">
+                  <Image
+                    src="/images/awards/asia-gcc-award-2026.jpg"
+                    alt="Asia GCC Conference and Awards 2026 certificate awarding Most Influential Healthcare Leader Award to Dr. Namish Sawaria"
+                    width={1080}
+                    height={1547}
+                    placeholder="blur"
+                    blurDataURL={getBlurDataUrl("/images/awards/asia-gcc-award-2026.jpg")}
+                    sizes="(max-width: 1024px) 100vw, 33vw"
+                    className="h-auto w-full"
+                  />
+                </div>
               </Reveal>
             </div>
           </Container>
