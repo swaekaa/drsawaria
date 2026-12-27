@@ -4,7 +4,6 @@ import { Button } from "@/components/common/Button";
 import { Container } from "@/components/common/Container";
 import { ImageSlot } from "@/components/common/ImageSlot";
 import { Reveal } from "@/components/common/Reveal";
-import { ScrollParallax } from "@/components/common/ScrollParallax";
 import { Section } from "@/components/common/Section";
 import { DisplayHeading, Eyebrow, LeadText } from "@/components/common/Typography";
 import { DOCTOR_PROFILE } from "@/lib/doctor";
@@ -20,21 +19,21 @@ export function DoctorProfile() {
   return (
     <Section tone="sage" spacing="default" bordered ariaLabelledBy="doctor-profile-heading">
       <Container>
-        <div className="grid items-center gap-10 overflow-x-clip lg:grid-cols-12 lg:gap-14">
-          <Reveal direction="left" className="lg:col-span-5">
-            <ScrollParallax offset={14}>
-              <ImageSlot
-                src="/images/clinics/rosa-manhattan-reception.jpg"
-                aspectRatio="landscape"
-                imageClassName="scale-[1.16] origin-[48%_48%] group-hover:scale-[1.2]"
-                alt="Clinic reception desk and framed medical qualifications of Dr. Namish Sawaria at Rosa Manhattan"
-                placeholderTitle={DOCTOR_PROFILE.fullName}
-                placeholderHint="Clinic reception and medical credentials"
-              />
-            </ScrollParallax>
+        <div className="grid gap-10 overflow-x-clip lg:grid-cols-12 lg:items-stretch lg:gap-12">
+          <Reveal direction="left" className="flex lg:col-span-5">
+            <ImageSlot
+              src="/images/doctor/dr-namish-sawaria-meet.jpg"
+              aspectRatio="portrait"
+              objectPositionClass="object-[49%_40%]"
+              imageClassName="scale-[1.55] origin-[49%_40%] group-hover:scale-[1.59]"
+              className="w-full lg:aspect-auto lg:h-full"
+              alt="Portrait of Dr. Namish Sawaria, Senior Consultant Pediatrician in Thane"
+              placeholderTitle={DOCTOR_PROFILE.fullName}
+              placeholderHint="Portrait of Dr. Namish Sawaria"
+            />
           </Reveal>
 
-          <Reveal direction="right" delay={0.1} className="space-y-6 lg:col-span-7">
+          <Reveal direction="right" delay={0.1} className="flex flex-col justify-between gap-5 lg:col-span-7">
             <div className="space-y-3">
               <Eyebrow>Meet the Doctor</Eyebrow>
               <DisplayHeading id="doctor-profile-heading" as="h2" size="section">
@@ -90,7 +89,7 @@ export function DoctorProfile() {
                       <span className="font-medium text-foreground">
                         {aff.organization}, {aff.location}
                       </span>
-                      {aff.schedule ? ` (${aff.schedule})` : ""}
+                      {aff.schedule ? ` (${aff.schedule.replace(/[()]/g, "")})` : ""}
                     </span>
                   ))}
                   .
