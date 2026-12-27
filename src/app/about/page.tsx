@@ -362,6 +362,50 @@ export default function AboutPage() {
                 />
               </Reveal>
             </div>
+
+            <div className="space-y-5 border-t border-border/80 pt-10">
+              <div className="space-y-1.5">
+                <h3 className="font-serif text-2xl text-foreground">
+                  Charity Camp at Gurudwara
+                </h3>
+                <p className="text-sm text-muted">
+                  Free health checkups, patient awareness consultations, and
+                  essential medicine distribution organized at the Gurudwara.
+                </p>
+              </div>
+              <div className="grid gap-6 md:grid-cols-3">
+                <Reveal>
+                  <ImageSlot
+                    src="/images/community/gurudwara-camp-1.jpg"
+                    aspectRatio="landscape"
+                    objectPositionClass="object-[50%_22%]"
+                    alt="Dr. Namish Sawaria examining a young girl during a free charity health camp at the Gurudwara"
+                    placeholderTitle="Pediatric Checkup at Gurudwara"
+                    placeholderHint="Gurudwara charity health camp"
+                  />
+                </Reveal>
+                <Reveal delay={0.06}>
+                  <ImageSlot
+                    src="/images/community/gurudwara-camp-2.jpg"
+                    aspectRatio="landscape"
+                    objectPositionClass="object-[50%_25%]"
+                    alt="Dr. Namish Sawaria with volunteers and community members at the Gurudwara charity camp medicine counter"
+                    placeholderTitle="Gurudwara Camp Team & Medicines"
+                    placeholderHint="Medical volunteers and supplies"
+                  />
+                </Reveal>
+                <Reveal delay={0.1}>
+                  <ImageSlot
+                    src="/images/community/gurudwara-camp-3.jpg"
+                    aspectRatio="landscape"
+                    objectPositionClass="object-[50%_18%]"
+                    alt="Dr. Namish Sawaria being felicitated during the charity medical camp at the Gurudwara"
+                    placeholderTitle="Community Appreciation at Gurudwara"
+                    placeholderHint="Gurudwara charity camp"
+                  />
+                </Reveal>
+              </div>
+            </div>
           </Container>
         </Section>
       ) : null}
