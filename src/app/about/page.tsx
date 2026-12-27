@@ -366,66 +366,18 @@ export default function AboutPage() {
         </Section>
       ) : null}
 
-      {/* Clinic Gallery */}
+      {/* Team & Community Events Gallery */}
       <Section tone="white" spacing="default" bordered ariaLabelledBy="gallery-heading">
         <Container className="space-y-12">
           <SectionHeading
             headingId="gallery-heading"
-            eyebrow="Practice Environment & Clinic Life"
-            title="Inside our clinics, team, and community events."
-            description="Authentic photographs from our Rosa Manhattan consultation rooms, dedicated clinic staff, Children's Day celebrations, and Healthy Baby Contests."
+            eyebrow="Team & Community Events"
+            title="Care team, Children's Day, and Healthy Baby Contests."
+            description="Authentic photographs with clinic staff and doctor colleagues, Children's Day celebrations, and Healthy Baby Contests."
           />
 
           <div className="space-y-12">
             <div className="space-y-5">
-              <h3 className="font-serif text-2xl text-foreground">
-                Rosa Manhattan Consultation &amp; Waiting Spaces
-              </h3>
-              <div className="grid gap-6 md:grid-cols-2">
-                <Reveal>
-                  <ImageSlot
-                    src="/images/clinics/rosa-manhattan-waiting-lounge.jpg"
-                    aspectRatio="landscape"
-                    imageClassName="scale-[1.08] origin-center group-hover:scale-[1.12]"
-                    alt="Waiting lounge with cushioned bench and child-friendly mural at Rosa Manhattan clinic"
-                    placeholderTitle="Rosa Manhattan Waiting Lounge"
-                    placeholderHint="Waiting lounge"
-                  />
-                </Reveal>
-                <Reveal delay={0.06}>
-                  <ImageSlot
-                    src="/images/clinics/rosa-manhattan-reception.jpg"
-                    aspectRatio="landscape"
-                    imageClassName="scale-[1.16] origin-[48%_48%] group-hover:scale-[1.2]"
-                    alt="Reception desk and framed medical degree certificates at Rosa Manhattan clinic"
-                    placeholderTitle="Reception & Credentials"
-                    placeholderHint="Reception area"
-                  />
-                </Reveal>
-                <Reveal delay={0.1}>
-                  <ImageSlot
-                    src="/images/clinics/rosa-manhattan-exam-room.jpg"
-                    aspectRatio="landscape"
-                    imageClassName="scale-[1.12] origin-[45%_55%] group-hover:scale-[1.16]"
-                    alt="Pediatric examination room with cushioned examination bed and panda wall art"
-                    placeholderTitle="Pediatric Examination Area"
-                    placeholderHint="Examination room"
-                  />
-                </Reveal>
-                <Reveal delay={0.14}>
-                  <ImageSlot
-                    src="/images/clinics/rosa-manhattan-consultation-room.jpg"
-                    aspectRatio="landscape"
-                    imageClassName="scale-[1.14] origin-[52%_52%] group-hover:scale-[1.18]"
-                    alt="Dr. Sawaria's consultation desk and child height chart inside Rosa Manhattan clinic"
-                    placeholderTitle="Consultation Room"
-                    placeholderHint="Consultation room"
-                  />
-                </Reveal>
-              </div>
-            </div>
-
-            <div className="space-y-5 border-t border-border/80 pt-10">
               <h3 className="font-serif text-2xl text-foreground">
                 With Staff &amp; Doctor Colleagues
               </h3>
