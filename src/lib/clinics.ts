@@ -58,14 +58,15 @@ export const CLINIC_LOCATIONS: readonly ClinicLocation[] = [
     isPrimary: false,
     address: {
       building: "Cosmos Regency",
-      unit: "Shop 16",
+      unit: "Shop 16, Block-1",
+      landmark: "Waghbil Rd, Kavesar",
       area: "Waghbil, Thane West",
       city: "Thane",
       state: "Maharashtra",
-      // TODO: Confirm exact PIN code and street landmark for Cosmos Regency
-      postalCode: undefined,
+      postalCode: "400615",
     },
-    formattedAddress: "Cosmos Regency, Shop 16, Waghbil, Thane, Maharashtra",
+    formattedAddress:
+      "Shop 16, Block-1, Cosmos Regency, Waghbil Rd, Kavesar, Thane West, Thane, Maharashtra 400615",
     phone: SITE_CONFIG.contact.primaryPhone,
     whatsappNumber: SITE_CONFIG.contact.whatsappNumber,
     email: SITE_CONFIG.contact.email,
@@ -76,13 +77,13 @@ export const CLINIC_LOCATIONS: readonly ClinicLocation[] = [
       },
     ],
     sundayNote: "Please call +91 9321075099 ahead for weekend timings.",
-    mapQuery: "Cosmos Regency, Shop 16, Waghbil, Thane, Maharashtra",
-    // TODO: Add verified Google Maps Place / Share URL and embed URL for Cosmos Regency
+    mapQuery:
+      "BLOCK-1, COSMOS REGENCY, Waghbil Rd, Kavesar, Thane West, Thane, Maharashtra 400615",
+    // TODO: Add verified Google Maps Place / Share URL and embed URL once listed on Google Maps
     googleMapsUrl: undefined,
     googleMapsEmbedUrl: undefined,
     pendingVerification: [
-      "Confirm full street address, landmark, and PIN code for Cosmos Regency.",
-      "Confirm verified Google Maps Place / Share URL.",
+      "Confirm verified Google Maps Place / Share URL once Cosmos Regency clinic is listed on Google Maps.",
       "Confirm weekend consultation hours for Cosmos Regency.",
     ],
   },
