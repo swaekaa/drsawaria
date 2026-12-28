@@ -237,18 +237,7 @@ export default function ClinicsPage() {
                         className="h-64 w-full border-0"
                       />
                     </div>
-                  ) : (
-                    <div className="rounded-2xl border border-dashed border-secondary bg-surface/70 p-6 text-center">
-                      <p className="font-serif text-lg text-foreground">
-                        Google Maps Pin Pending Verification
-                      </p>
-                      <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
-                        Verified Google Maps directions for{" "}
-                        {clinic.address.building} ({clinic.address.unit},{" "}
-                        {clinic.address.area}) will be embedded once confirmed.
-                      </p>
-                    </div>
-                  )}
+                  ) : null}
                 </Reveal>
               </div>
             </Container>
