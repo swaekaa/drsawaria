@@ -65,16 +65,17 @@ export const SPECIALITIES: readonly SpecialityItem[] = [
   {
     id: "childhood-infections",
     slug: "childhood-infections",
-    title: "Childhood Infections",
+    title: "Childhood Fevers & Infections",
     shortDescription:
-      "Evidence-based pediatric care for viral fevers, pneumonia, typhoid, dengue, and hand, foot, and mouth disease.",
+      "Efficient, experienced pediatric care for all childhood fevers including dengue, malaria, typhoid, viral fevers, and pneumonia.",
     overview:
-      "Prompt, accurate clinical assessment for common and seasonal childhood infections helps support safe recovery and reassures families during acute illness.",
+      "Backed by over 25 years of clinical experience, Dr. Sawaria is highly experienced in evaluating and managing all types of childhood fevers and acute infections, including dengue, malaria, typhoid, seasonal viral fevers, pneumonia, and hand, foot, and mouth disease, supporting prompt diagnosis and safe recovery.",
     conditions: [
-      "Viral infections",
+      "Dengue fever",
+      "Malaria",
+      "Typhoid fever",
+      "Viral & seasonal fevers",
       "Pneumonia",
-      "Typhoid",
-      "Dengue",
       "Hand, foot, and mouth disease",
     ],
     iconName: "thermometer",

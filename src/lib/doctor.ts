@@ -37,6 +37,7 @@ export const DOCTOR_PROFILE: DoctorProfile = {
     "Neonatology & Neonatal Intensive Care",
     "Pediatric Emergency Care",
     "Pediatric Respiratory Disorders",
+    "Childhood Fevers (Dengue, Malaria & Typhoid)",
   ],
   affiliations: [
     {
@@ -115,7 +116,7 @@ export const DOCTOR_PROFILE: DoctorProfile = {
   biography: [
     "Dr. Namish Sawaria is an experienced pediatrician based in Thane with over 25 years of dedicated clinical service caring for newborns, infants, toddlers, and children.",
     "He completed his MBBS, Diploma in Child Health (DCH), and Diplomate of National Board (DNB) in Pediatrics from G.S. Medical College & KEM Hospital, Mumbai.",
-    "With focused training and hands-on experience in neonatology, neonatal intensive care, pediatric emergency care, and pediatric respiratory disorders, he provides thoughtful, timely care for both routine childhood visits and acute illnesses.",
+    "With focused training and over 25 years of hands-on experience in neonatology, neonatal intensive care, pediatric emergency care, and pediatric respiratory disorders, Dr. Sawaria is well-experienced in managing all types of childhood fevers and acute infections including dengue, malaria, typhoid, and seasonal viral illnesses.",
     "Alongside his two private clinics in Thane West, Dr. Sawaria serves as Hon. Paediatrician at Dr. L.H. Hiranandani Hospital and Visiting Consultant Paediatrician at KIMS Hospitals, Currae Hospital, and Tieten Medicity (Tieten Hospital) in Thane, and previously served as a pediatrician with the Thane Municipal Corporation.",
     "Outside clinical practice, he is the founder of Jan Seva Se Man Seva Charitable Trust, conducting regular free paediatric checkup camps and medicine distribution drives for children in underserved communities.",
   ],
