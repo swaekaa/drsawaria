@@ -45,13 +45,42 @@ export const DOCTOR_PROFILE: DoctorProfile = {
       location: "Thane",
       status: "current",
       schedule: "Monday to Saturday, 5:00 PM (by appointment)",
+      address:
+        "Hamilton 'B', Hiranandani Estate, Off Ghodbunder Road, Patlipada, Thane West, Maharashtra 400607",
     },
     {
       role: "Visiting Consultant Paediatrician",
-      organization: "KIMS Hospital",
-      location: "Thane",
+      organization: "KIMS Hospitals",
+      location: "Thane West",
       status: "current",
       schedule: "Tuesday & Friday, 4:00 PM to 6:00 PM",
+      address:
+        "Queens Street, Hiranandani Estate, Opp. Brentford Building, Patlipada, Ghodbunder Road, Thane West, Maharashtra 400607",
+      imageUrl: "/images/hospitals/kims-hospital-thane.jpg",
+      imageAlt:
+        "Exterior view of KIMS Hospitals at Hiranandani Estate, Patlipada, Thane West",
+    },
+    {
+      role: "Visiting Consultant Paediatrician",
+      organization: "Currae Hospital",
+      location: "Thane West",
+      status: "current",
+      address:
+        "Rosa Vista, Ghodbunder Road, Opp. Suraj Water Park, Kavesar, Thane West, Maharashtra 400615",
+      imageUrl: "/images/hospitals/currae-hospital-thane.jpg",
+      imageAlt:
+        "Patient waiting lounge inside Currae Hospital at Rosa Vista, Kavesar, Thane West",
+    },
+    {
+      role: "Visiting Consultant Paediatrician",
+      organization: "Tieten Medicity (Tieten Hospital)",
+      location: "Thane West",
+      status: "current",
+      address:
+        "Tieten Medicity, Ghodbunder Road, Kasarvadavali, Thane West, Thane, Maharashtra 400615",
+      imageUrl: "/images/hospitals/tieten-hospital-thane.jpg",
+      imageAlt:
+        "Exterior view of Tieten Medicity Hospital on Ghodbunder Road, Kasarvadavali, Thane West",
     },
     {
       role: "Pediatrician (Community & Public Health)",
@@ -86,7 +115,7 @@ export const DOCTOR_PROFILE: DoctorProfile = {
     "Dr. Namish Sawaria is an experienced pediatrician based in Thane with over 25 years of dedicated clinical service caring for newborns, infants, toddlers, and children.",
     "He completed his MBBS, Diploma in Child Health (DCH), and Diplomate of National Board (DNB) in Pediatrics from G.S. Medical College & KEM Hospital, Mumbai.",
     "With focused training and hands-on experience in neonatology, neonatal intensive care, pediatric emergency care, and pediatric respiratory disorders, he provides thoughtful, timely care for both routine childhood visits and acute illnesses.",
-    "Alongside his two private clinics in Thane West, Dr. Sawaria serves as a Visiting Consultant Paediatrician at L.H. Hiranandani Hospital and KIMS Hospital in Thane, and previously served as a pediatrician with the Thane Municipal Corporation.",
+    "Alongside his two private clinics in Thane West, Dr. Sawaria serves as a Visiting Consultant Paediatrician at L.H. Hiranandani Hospital, KIMS Hospitals, Currae Hospital, and Tieten Medicity (Tieten Hospital) in Thane, and previously served as a pediatrician with the Thane Municipal Corporation.",
     "Outside clinical practice, he is the founder of Jan Seva Se Man Seva Charitable Trust, conducting regular free paediatric checkup camps and medicine distribution drives for children in underserved communities.",
   ],
   pendingVerification: [

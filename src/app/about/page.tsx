@@ -4,8 +4,10 @@ import {
   Building2,
   Calendar,
   CheckCircle2,
+  Clock,
   GraduationCap,
   HeartHandshake,
+  MapPin,
   Stethoscope,
 } from "lucide-react";
 import Image from "next/image";
@@ -36,6 +38,10 @@ export const metadata = buildPageMetadata({
 });
 
 export default function AboutPage() {
+  const hospitalCards = DOCTOR_PROFILE.affiliations.filter((aff) =>
+    Boolean(aff.imageUrl)
+  );
+
   return (
     <>
       <JsonLd
@@ -268,9 +274,80 @@ export default function AboutPage() {
         </Container>
       </Section>
 
+      {/* Visiting Consultant Hospitals */}
+      {hospitalCards.length > 0 ? (
+        <Section
+          tone="white"
+          spacing="default"
+          bordered
+          ariaLabelledBy="hospitals-heading"
+        >
+          <Container className="space-y-10">
+            <SectionHeading
+              headingId="hospitals-heading"
+              eyebrow="Hospital Affiliations"
+              title="Visiting Consultant at leading Thane hospitals."
+              description="In addition to his private clinics and L.H. Hiranandani Hospital, Dr. Sawaria serves as a Visiting Consultant Paediatrician at KIMS Hospitals, Currae Hospital, and Tieten Medicity in Thane West."
+            />
+
+            <div className="grid gap-6 md:grid-cols-3 md:items-stretch">
+              {hospitalCards.map((hospital, index) => (
+                <Reveal
+                  key={hospital.organization}
+                  delay={index * 0.06}
+                  className="flex"
+                >
+                  <article className="flex h-full w-full flex-col overflow-hidden rounded-2xl border border-border bg-background/60 transition-all duration-300 hover:-translate-y-1 hover:border-primary/35">
+                    <ImageSlot
+                      src={hospital.imageUrl}
+                      aspectRatio="landscape"
+                      objectPositionClass="object-[50%_38%]"
+                      alt={
+                        hospital.imageAlt ||
+                        `${hospital.organization} in ${hospital.location}`
+                      }
+                      placeholderTitle={hospital.organization}
+                      placeholderHint={hospital.location}
+                      className="rounded-none border-0 border-b border-border/80"
+                    />
+                    <div className="flex flex-1 flex-col justify-between gap-4 p-6">
+                      <div className="space-y-2">
+                        <Badge tone="sage">Visiting Consultant</Badge>
+                        <h3 className="font-serif text-xl leading-snug text-foreground">
+                          {hospital.organization}
+                        </h3>
+                        {hospital.schedule ? (
+                          <p className="flex items-start gap-2 text-sm font-medium text-primary">
+                            <Clock
+                              className="mt-0.5 h-4 w-4 shrink-0 text-accent-deep"
+                              aria-hidden="true"
+                            />
+                            <span>{hospital.schedule}</span>
+                          </p>
+                        ) : null}
+                      </div>
+
+                      {hospital.address ? (
+                        <p className="flex items-start gap-2 border-t border-border/70 pt-3.5 text-sm leading-relaxed text-muted">
+                          <MapPin
+                            className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                            aria-hidden="true"
+                          />
+                          <span>{hospital.address}</span>
+                        </p>
+                      ) : null}
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          </Container>
+        </Section>
+      ) : null}
+
       {/* Awards & Leadership */}
       {DOCTOR_PROFILE.awards && DOCTOR_PROFILE.awards.length > 0 ? (
-        <Section tone="white" spacing="default" bordered ariaLabelledBy="awards-heading">
+        <Section tone="sage" spacing="default" bordered ariaLabelledBy="awards-heading">
           <Container className="space-y-10">
             <SectionHeading
               headingId="awards-heading"
@@ -283,7 +360,7 @@ export default function AboutPage() {
               <div className="flex flex-col gap-4 lg:col-span-8">
                 {DOCTOR_PROFILE.awards.map((award, index) => (
                   <Reveal key={award.title} delay={index * 0.05} className="flex flex-1">
-                    <div className="flex w-full items-center gap-4 rounded-2xl border border-border bg-background p-6">
+                    <div className="flex w-full items-center gap-4 rounded-2xl border border-border bg-surface p-6">
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/35 bg-surface text-accent-deep">
                         <Award className="h-5 w-5" aria-hidden="true" />
                       </div>

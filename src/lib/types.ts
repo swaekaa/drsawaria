@@ -49,6 +49,9 @@ export interface DoctorAffiliation {
   location: string;
   status: "current" | "past";
   schedule?: string;
+  address?: string;
+  imageUrl?: string;
+  imageAlt?: string;
 }
 
 export interface DoctorAward {

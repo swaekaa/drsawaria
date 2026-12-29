@@ -70,16 +70,12 @@ export function buildPhysicianSchema() {
       "@type": "CollegeOrUniversity",
       name: "G.S. Medical College & KEM Hospital, Mumbai",
     },
-    hospitalAffiliation: [
-      {
+    hospitalAffiliation: DOCTOR_PROFILE.affiliations
+      .filter((aff) => aff.status === "current")
+      .map((aff) => ({
         "@type": "Hospital",
-        name: "L.H. Hiranandani Hospital, Thane",
-      },
-      {
-        "@type": "Hospital",
-        name: "KIMS Hospital, Thane",
-      },
-    ],
+        name: `${aff.organization}, ${aff.location}`,
+      })),
     ...(DOCTOR_PROFILE.awards && DOCTOR_PROFILE.awards.length > 0
       ? {
           award: DOCTOR_PROFILE.awards.map((item) => item.title),

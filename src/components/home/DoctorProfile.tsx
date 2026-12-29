@@ -85,7 +85,11 @@ export function DoctorProfile() {
                   Visiting Consultant at{" "}
                   {currentAffiliations.map((aff, index) => (
                     <span key={aff.organization}>
-                      {index > 0 ? " and " : ""}
+                      {index === 0
+                        ? ""
+                        : index === currentAffiliations.length - 1
+                          ? ", and "
+                          : ", "}
                       <span className="font-medium text-foreground">
                         {aff.organization}, {aff.location}
                       </span>
