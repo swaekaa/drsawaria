@@ -40,11 +40,12 @@ export const DOCTOR_PROFILE: DoctorProfile = {
   ],
   affiliations: [
     {
-      role: "Visiting Consultant Paediatrician",
-      organization: "L.H. Hiranandani Hospital",
+      role: "Hon. Paediatrician",
+      organization: "Dr. L.H. Hiranandani Hospital",
       location: "Thane",
       status: "current",
-      schedule: "Monday to Saturday, 5:00 PM (by appointment)",
+      schedule: "3:00 PM (by appointment)",
+      emergencyPhone: "8657549681",
       address:
         "Hamilton 'B', Hiranandani Estate, Off Ghodbunder Road, Patlipada, Thane West, Maharashtra 400607",
     },
@@ -115,7 +116,7 @@ export const DOCTOR_PROFILE: DoctorProfile = {
     "Dr. Namish Sawaria is an experienced pediatrician based in Thane with over 25 years of dedicated clinical service caring for newborns, infants, toddlers, and children.",
     "He completed his MBBS, Diploma in Child Health (DCH), and Diplomate of National Board (DNB) in Pediatrics from G.S. Medical College & KEM Hospital, Mumbai.",
     "With focused training and hands-on experience in neonatology, neonatal intensive care, pediatric emergency care, and pediatric respiratory disorders, he provides thoughtful, timely care for both routine childhood visits and acute illnesses.",
-    "Alongside his two private clinics in Thane West, Dr. Sawaria serves as a Visiting Consultant Paediatrician at L.H. Hiranandani Hospital, KIMS Hospitals, Currae Hospital, and Tieten Medicity (Tieten Hospital) in Thane, and previously served as a pediatrician with the Thane Municipal Corporation.",
+    "Alongside his two private clinics in Thane West, Dr. Sawaria serves as Hon. Paediatrician at Dr. L.H. Hiranandani Hospital and Visiting Consultant Paediatrician at KIMS Hospitals, Currae Hospital, and Tieten Medicity (Tieten Hospital) in Thane, and previously served as a pediatrician with the Thane Municipal Corporation.",
     "Outside clinical practice, he is the founder of Jan Seva Se Man Seva Charitable Trust, conducting regular free paediatric checkup camps and medicine distribution drives for children in underserved communities.",
   ],
   pendingVerification: [

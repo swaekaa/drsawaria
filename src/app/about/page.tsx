@@ -8,6 +8,7 @@ import {
   GraduationCap,
   HeartHandshake,
   MapPin,
+  Phone,
   Stethoscope,
 } from "lucide-react";
 import Image from "next/image";
@@ -23,6 +24,7 @@ import { SectionHeading } from "@/components/common/SectionHeading";
 import { DisplayHeading, Eyebrow, LeadText } from "@/components/common/Typography";
 import { FinalCTA } from "@/components/home/FinalCTA";
 import { getBlurDataUrl } from "@/lib/blur-placeholders";
+import { formatTelHref } from "@/lib/config";
 import { DOCTOR_PROFILE } from "@/lib/doctor";
 import {
   buildBreadcrumbSchema,
@@ -40,6 +42,9 @@ export const metadata = buildPageMetadata({
 export default function AboutPage() {
   const hospitalCards = DOCTOR_PROFILE.affiliations.filter((aff) =>
     Boolean(aff.imageUrl)
+  );
+  const honoraryHospital = DOCTOR_PROFILE.affiliations.find(
+    (aff) => aff.status === "current" && !aff.imageUrl
   );
 
   return (
@@ -261,6 +266,17 @@ export default function AboutPage() {
                           {aff.schedule}
                         </p>
                       ) : null}
+                      {aff.emergencyPhone ? (
+                        <p className="text-[13px] text-muted">
+                          Emergency &amp; night calls:{" "}
+                          <a
+                            href={formatTelHref(aff.emergencyPhone)}
+                            className="font-medium text-primary hover:underline underline-offset-4"
+                          >
+                            {aff.emergencyPhone}
+                          </a>
+                        </p>
+                      ) : null}
                       <p className="text-[13px] text-muted">
                         {aff.location} &bull;{" "}
                         {aff.status === "current" ? "Current" : "Previous"}
@@ -286,9 +302,62 @@ export default function AboutPage() {
             <SectionHeading
               headingId="hospitals-heading"
               eyebrow="Hospital Affiliations"
-              title="Visiting Consultant at leading Thane hospitals."
-              description="In addition to his private clinics and L.H. Hiranandani Hospital, Dr. Sawaria serves as a Visiting Consultant Paediatrician at KIMS Hospitals, Currae Hospital, and Tieten Medicity in Thane West."
+              title="Honorary &amp; Visiting Consultant at leading Thane hospitals."
+              description="Alongside his private clinics in Thane West, Dr. Sawaria serves as Hon. Paediatrician at Dr. L.H. Hiranandani Hospital and Visiting Consultant Paediatrician at KIMS Hospitals, Currae Hospital, and Tieten Medicity."
             />
+
+            {honoraryHospital ? (
+              <Reveal>
+                <div className="rounded-2xl border border-primary/20 bg-surface p-6 sm:p-8">
+                  <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+                    <div className="space-y-2.5">
+                      <Badge tone="terracotta">{honoraryHospital.role}</Badge>
+                      <h3 className="font-serif text-2xl text-foreground">
+                        {honoraryHospital.organization}, {honoraryHospital.location}
+                      </h3>
+                      {honoraryHospital.address ? (
+                        <p className="flex items-start gap-2 text-sm leading-relaxed text-muted">
+                          <MapPin
+                            className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                            aria-hidden="true"
+                          />
+                          <span>{honoraryHospital.address}</span>
+                        </p>
+                      ) : null}
+                    </div>
+
+                    <div className="flex flex-col gap-3 rounded-xl border border-border bg-background/80 p-4 sm:min-w-[300px]">
+                      {honoraryHospital.schedule ? (
+                        <p className="flex items-start gap-2 text-sm font-medium text-foreground">
+                          <Clock
+                            className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                            aria-hidden="true"
+                          />
+                          <span>{honoraryHospital.schedule}</span>
+                        </p>
+                      ) : null}
+                      {honoraryHospital.emergencyPhone ? (
+                        <p className="flex items-start gap-2 text-sm text-muted">
+                          <Phone
+                            className="mt-0.5 h-4 w-4 shrink-0 text-accent-deep"
+                            aria-hidden="true"
+                          />
+                          <span>
+                            Emergency &amp; night calls:{" "}
+                            <a
+                              href={formatTelHref(honoraryHospital.emergencyPhone)}
+                              className="font-semibold text-primary hover:underline underline-offset-4"
+                            >
+                              {honoraryHospital.emergencyPhone}
+                            </a>
+                          </span>
+                        </p>
+                      ) : null}
+                    </div>
+                  </div>
+                </div>
+              </Reveal>
+            ) : null}
 
             <div className="grid gap-6 md:grid-cols-3 md:items-stretch">
               {hospitalCards.map((hospital, index) => (

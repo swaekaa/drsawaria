@@ -49,6 +49,7 @@ export interface DoctorAffiliation {
   location: string;
   status: "current" | "past";
   schedule?: string;
+  emergencyPhone?: string;
   address?: string;
   imageUrl?: string;
   imageAlt?: string;

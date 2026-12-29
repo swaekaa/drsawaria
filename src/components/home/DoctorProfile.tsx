@@ -82,18 +82,25 @@ export function DoctorProfile() {
               <div className="flex items-start gap-2.5">
                 <Building className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                 <p>
-                  Visiting Consultant at{" "}
                   {currentAffiliations.map((aff, index) => (
                     <span key={aff.organization}>
                       {index === 0
-                        ? ""
-                        : index === currentAffiliations.length - 1
-                          ? ", and "
-                          : ", "}
+                        ? `${aff.role} at `
+                        : index === 1
+                          ? ", and Visiting Consultant at "
+                          : index === currentAffiliations.length - 1
+                            ? ", and "
+                            : ", "}
                       <span className="font-medium text-foreground">
                         {aff.organization}, {aff.location}
                       </span>
-                      {aff.schedule ? ` (${aff.schedule.replace(/[()]/g, "")})` : ""}
+                      {aff.schedule
+                        ? ` (${aff.schedule.replace(/[()]/g, "")}${
+                            aff.emergencyPhone
+                              ? `; emergency & night calls: ${aff.emergencyPhone}`
+                              : ""
+                          })`
+                        : ""}
                     </span>
                   ))}
                   .
