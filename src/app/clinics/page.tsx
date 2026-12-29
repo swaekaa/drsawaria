@@ -215,17 +215,35 @@ export default function ClinicsPage() {
                 </Reveal>
 
                 <Reveal delay={0.08} className="space-y-6 lg:col-span-6">
-                  <ImageSlot
-                    src={clinic.imageUrl}
-                    aspectRatio="landscape"
-                    imageClassName="scale-[1.08] origin-center group-hover:scale-[1.12]"
-                    alt={
-                      clinic.imageAlt ||
-                      `Placeholder for authentic photograph of ${clinic.name}`
-                    }
-                    placeholderTitle={`${clinic.address.building} Clinic Photo`}
-                    placeholderHint={`Replace with verified photograph of ${clinic.address.building}, ${clinic.address.unit} (public/images/clinics/).`}
-                  />
+                  {clinic.gallery && clinic.gallery.length > 0 ? (
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      {clinic.gallery.map((photo) => (
+                        <ImageSlot
+                          key={photo.src}
+                          src={photo.src}
+                          aspectRatio="square"
+                          objectPositionClass={
+                            photo.objectPositionClass || "object-center"
+                          }
+                          alt={photo.alt}
+                          placeholderTitle={photo.title}
+                          placeholderHint={clinic.name}
+                        />
+                      ))}
+                    </div>
+                  ) : (
+                    <ImageSlot
+                      src={clinic.imageUrl}
+                      aspectRatio="landscape"
+                      imageClassName="scale-[1.08] origin-center group-hover:scale-[1.12]"
+                      alt={
+                        clinic.imageAlt ||
+                        `Placeholder for authentic photograph of ${clinic.name}`
+                      }
+                      placeholderTitle={`${clinic.address.building} Clinic Photo`}
+                      placeholderHint={`Replace with verified photograph of ${clinic.address.building}, ${clinic.address.unit} (public/images/clinics/).`}
+                    />
+                  )}
 
                   {clinic.googleMapsEmbedUrl ? (
                     <div className="overflow-hidden rounded-2xl border border-border bg-surface">

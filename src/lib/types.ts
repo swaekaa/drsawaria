@@ -15,6 +15,13 @@ export interface ClinicAddress {
   postalCode?: string;
 }
 
+export interface ClinicPhoto {
+  src: string;
+  alt: string;
+  title: string;
+  objectPositionClass?: string;
+}
+
 export interface ClinicLocation {
   id: ClinicId;
   slug: string;
@@ -34,6 +41,7 @@ export interface ClinicLocation {
   googleMapsEmbedUrl?: string;
   imageUrl?: string;
   imageAlt?: string;
+  gallery?: readonly ClinicPhoto[];
   pendingVerification: readonly string[];
 }
 

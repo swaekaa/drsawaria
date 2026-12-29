@@ -79,11 +79,40 @@ export const CLINIC_LOCATIONS: readonly ClinicLocation[] = [
     sundayNote: "Please call +91 9321075099 ahead for weekend timings.",
     mapQuery:
       "BLOCK-1, COSMOS REGENCY, Waghbil Rd, Kavesar, Thane West, Thane, Maharashtra 400615",
-    // TODO: Add verified Google Maps Place / Share URL and embed URL once listed on Google Maps
+    // TODO: Add verified Google Maps Place / Share URL and embed URL once Google Business Profile verification completes
     googleMapsUrl: undefined,
     googleMapsEmbedUrl: undefined,
+    imageUrl: "/images/clinics/cosmos-regency-exterior.jpg",
+    imageAlt:
+      "Exterior storefront of Dr. Sawaria's Child & Newborn Clinic at Cosmos Regency, Thane West",
+    gallery: [
+      {
+        src: "/images/clinics/cosmos-regency-exterior.jpg",
+        title: "Clinic Exterior & Signboard",
+        alt: "Illuminated exterior signboard and entrance of Dr. Sawaria's Child & Newborn Clinic at Cosmos Regency",
+        objectPositionClass: "object-[50%_34%]",
+      },
+      {
+        src: "/images/clinics/cosmos-regency-reception.jpg",
+        title: "Reception Desk & Waiting Area",
+        alt: "Reception counter and glass partition inside Dr. Sawaria's Cosmos Regency clinic",
+        objectPositionClass: "object-[50%_50%]",
+      },
+      {
+        src: "/images/clinics/cosmos-regency-consultation.jpg",
+        title: "Consultation Room",
+        alt: "Dr. Sawaria's consultation desk, stethoscope, and awards inside the Cosmos Regency clinic",
+        objectPositionClass: "object-[50%_55%]",
+      },
+      {
+        src: "/images/clinics/cosmos-regency-exam-room.jpg",
+        title: "Pediatric Examination Area",
+        alt: "Pediatric examination bed inside Dr. Sawaria's Cosmos Regency clinic",
+        objectPositionClass: "object-[50%_68%]",
+      },
+    ],
     pendingVerification: [
-      "Confirm verified Google Maps Place / Share URL once Cosmos Regency clinic is listed on Google Maps.",
+      "Confirm verified Google Maps Place / Share URL once Cosmos Regency Google Business Profile verification completes.",
       "Confirm weekend consultation hours for Cosmos Regency.",
     ],
   },
