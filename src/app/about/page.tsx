@@ -193,65 +193,73 @@ export default function AboutPage() {
             title="Academic background and hospital experience."
           />
 
-          <div className="grid gap-6 lg:grid-cols-3">
-            {/* Qualifications */}
-            <Reveal>
-              <div className="flex h-full flex-col rounded-2xl border border-border bg-surface p-6 sm:p-7 space-y-4">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-secondary/50 bg-background text-primary">
-                  <GraduationCap className="h-5 w-5" aria-hidden="true" />
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-stretch">
+            <div className="flex flex-col gap-6 lg:col-span-6">
+              {/* Qualifications */}
+              <Reveal className="flex flex-1">
+                <div className="flex w-full flex-col space-y-4 rounded-2xl border border-border bg-surface p-6 sm:p-7">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-secondary/50 bg-background text-primary">
+                      <GraduationCap className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <h3 className="font-serif text-xl text-foreground">
+                      Medical Qualifications
+                    </h3>
+                  </div>
+                  <ul className="space-y-3 text-sm">
+                    {DOCTOR_PROFILE.qualifications.map((qual) => (
+                      <li
+                        key={qual.degree}
+                        className="border-b border-border/70 pb-3 last:border-none last:pb-0"
+                      >
+                        <p className="font-semibold text-foreground">
+                          {qual.degree}: {qual.fullName}
+                        </p>
+                        <p className="text-[13px] text-muted">{qual.institution}</p>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <h3 className="font-serif text-xl text-foreground">
-                  Medical Qualifications
-                </h3>
-                <ul className="space-y-3 text-sm">
-                  {DOCTOR_PROFILE.qualifications.map((qual) => (
-                    <li
-                      key={qual.degree}
-                      className="border-b border-border/70 pb-3 last:border-none last:pb-0"
-                    >
-                      <p className="font-semibold text-foreground">
-                        {qual.degree}: {qual.fullName}
-                      </p>
-                      <p className="text-[13px] text-muted">{qual.institution}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
+              </Reveal>
 
-            {/* Areas of Expertise */}
-            <Reveal delay={0.06}>
-              <div className="flex h-full flex-col rounded-2xl border border-border bg-surface p-6 sm:p-7 space-y-4">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-secondary/50 bg-background text-primary">
-                  <Stethoscope className="h-5 w-5" aria-hidden="true" />
+              {/* Areas of Expertise */}
+              <Reveal delay={0.06} className="flex flex-1">
+                <div className="flex w-full flex-col space-y-4 rounded-2xl border border-border bg-surface p-6 sm:p-7">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-secondary/50 bg-background text-primary">
+                      <Stethoscope className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <h3 className="font-serif text-xl text-foreground">
+                      Areas of Specialization
+                    </h3>
+                  </div>
+                  <ul className="space-y-3 text-sm text-foreground">
+                    {DOCTOR_PROFILE.coreSpecializations.map((spec) => (
+                      <li key={spec} className="flex items-start gap-2.5">
+                        <CheckCircle2
+                          className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                          aria-hidden="true"
+                        />
+                        <span>{spec}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <h3 className="font-serif text-xl text-foreground">
-                  Areas of Specialization
-                </h3>
-                <ul className="space-y-2.5 text-sm text-foreground">
-                  {DOCTOR_PROFILE.coreSpecializations.map((spec) => (
-                    <li key={spec} className="flex items-start gap-2.5">
-                      <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-primary"
-                        aria-hidden="true"
-                      />
-                      <span>{spec}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
+              </Reveal>
+            </div>
 
             {/* Hospital & Community Experience */}
-            <Reveal delay={0.12}>
-              <div className="flex h-full flex-col rounded-2xl border border-border bg-surface p-6 sm:p-7 space-y-4">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-secondary/50 bg-background text-primary">
-                  <Building2 className="h-5 w-5" aria-hidden="true" />
+            <Reveal delay={0.12} className="flex lg:col-span-6">
+              <div className="flex w-full flex-col space-y-4 rounded-2xl border border-border bg-surface p-6 sm:p-7">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-secondary/50 bg-background text-primary">
+                    <Building2 className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <h3 className="font-serif text-xl text-foreground">
+                    Hospital &amp; Community Roles
+                  </h3>
                 </div>
-                <h3 className="font-serif text-xl text-foreground">
-                  Hospital &amp; Community Roles
-                </h3>
-                <ul className="space-y-3 text-sm">
+                <ul className="flex flex-1 flex-col justify-between gap-3 text-sm">
                   {DOCTOR_PROFILE.affiliations.map((aff) => (
                     <li
                       key={aff.organization}
