@@ -128,8 +128,8 @@ export default function AboutPage() {
       {/* Biography & Medical Philosophy */}
       <Section tone="white" spacing="default" bordered ariaLabelledBy="bio-heading">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-12">
-            <Reveal className="space-y-6 lg:col-span-7">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-12">
+            <Reveal className="flex flex-col justify-between space-y-6 lg:col-span-7">
               <SectionHeading
                 headingId="bio-heading"
                 eyebrow="Professional Biography"
@@ -143,8 +143,8 @@ export default function AboutPage() {
               </div>
             </Reveal>
 
-            <Reveal delay={0.08} className="lg:col-span-5">
-              <div className="rounded-2xl border border-border bg-background p-6 sm:p-8 space-y-5">
+            <Reveal delay={0.08} className="flex flex-col gap-5 lg:col-span-5">
+              <div className="flex flex-1 flex-col justify-center space-y-4 rounded-2xl border border-border bg-background p-6 sm:p-7">
                 <div className="flex items-center gap-2.5 text-primary">
                   <HeartHandshake className="h-5 w-5 text-accent" aria-hidden="true" />
                   <h2 className="font-serif text-2xl text-foreground">
@@ -175,6 +175,35 @@ export default function AboutPage() {
                     <span>
                       Clear, practical explanations for parents regarding
                       medications, warning signs, and follow-up care.
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="rounded-2xl border border-border bg-surface-warm/60 p-6 sm:p-7 space-y-3">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+                  Practice at a Glance
+                </p>
+                <ul className="space-y-2.5 text-sm text-foreground">
+                  <li className="flex items-start gap-2.5">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                    <span>
+                      Two independent Thane West clinics: Rosa Manhattan (near
+                      Hiranandani Estate) &amp; Cosmos Regency (Waghbil).
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                    <span>
+                      Hon. Paediatrician at Dr. L.H. Hiranandani Hospital;
+                      Visiting Consultant at KIMS, Currae &amp; Tieten Hospitals.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <Award className="mt-0.5 h-4 w-4 shrink-0 text-accent-deep" aria-hidden="true" />
+                    <span>
+                      Founder of Jan Seva Se Man Seva Charitable Trust for free
+                      children&apos;s health camps.
                     </span>
                   </li>
                 </ul>
