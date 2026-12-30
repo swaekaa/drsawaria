@@ -78,10 +78,11 @@ export const CLINIC_LOCATIONS: readonly ClinicLocation[] = [
     ],
     sundayNote: "Please call +91 9321075099 ahead for weekend timings.",
     mapQuery:
-      "BLOCK-1, COSMOS REGENCY, Waghbil Rd, Kavesar, Thane West, Thane, Maharashtra 400615",
-    // TODO: Add verified Google Maps Place / Share URL and embed URL once Google Business Profile verification completes
-    googleMapsUrl: undefined,
-    googleMapsEmbedUrl: undefined,
+      "Dr Sawarias child n newborn clinic, shop 16, Cosmos Regency, Ghodbunder Rd, Kavesar, Thane West, Thane, Maharashtra 400607",
+    googleMapsUrl:
+      "https://www.google.com/maps/dir//Dr+Sawarias+child+n+newborn+clinic,+shop+16,+shopping,+Cosmos+Regency,+VIJAY+NAGRI,+Ghodbunder+Rd,+Kavesar,+Thane+West,+Thane,+Maharashtra+400607/@19.2564454,72.9734942,17z/data=!4m8!4m7!1m0!1m5!1m1!1s0x3be7bb39e4075285:0x62613a09503de693!2m2!1d72.9734942!2d19.2564454",
+    googleMapsEmbedUrl:
+      "https://maps.google.com/maps?q=Dr+Sawarias+child+n+newborn+clinic,+shop+16,+Cosmos+Regency,+Ghodbunder+Rd,+Kavesar,+Thane+West,+Maharashtra&ll=19.2564454,72.9734942&t=m&z=16&ie=UTF8&output=embed",
     imageUrl: "/images/clinics/cosmos-regency-exterior.jpg",
     imageAlt:
       "Exterior storefront of Dr. Sawaria's Child & Newborn Clinic at Cosmos Regency, Thane West",
@@ -112,7 +113,6 @@ export const CLINIC_LOCATIONS: readonly ClinicLocation[] = [
       },
     ],
     pendingVerification: [
-      "Confirm verified Google Maps Place / Share URL once Cosmos Regency Google Business Profile verification completes.",
       "Confirm weekend consultation hours for Cosmos Regency.",
     ],
   },
