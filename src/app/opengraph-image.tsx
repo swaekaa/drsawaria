@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { SITE_CONFIG } from "@/lib/config";
 
 export const alt =
   "Dr. Namish Sawaria, Pediatric and Newborn Care in Thane West";
@@ -51,7 +52,7 @@ export default function OpenGraphImage() {
               borderRadius: 999,
             }}
           >
-            drsawaria.com
+            {SITE_CONFIG.domain}
           </span>
         </div>
 

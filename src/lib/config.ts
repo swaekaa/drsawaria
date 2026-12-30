@@ -6,8 +6,8 @@ import type { SiteConfig } from "./types";
  * in this file rather than hardcoding across UI components.
  */
 export const SITE_CONFIG: SiteConfig = {
-  domain: "drsawaria.com",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://drsawaria.com",
+  domain: "drsawaria.online",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://www.drsawaria.online",
   // TODO: Confirm preferred official brand title ("Dr. Sawaria's Clinic" vs "Dr. Sawaria's Child & Newborn Clinic")
   brandName: "Dr. Sawaria's Clinic",
   shortBrandName: "Dr. Sawaria",

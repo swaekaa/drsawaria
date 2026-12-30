@@ -105,7 +105,7 @@ export const CLINIC_LOCATIONS: readonly ClinicLocation[] = [
     sundayNote: "Please call +91 9321075099 ahead for weekend timings.",
     mapQuery:
       "Dr Sawarias child n newborn clinic, shop 16, Cosmos Regency, Ghodbunder Rd, Kavesar, Thane West, Thane, Maharashtra 400607",
-    googleMapsUrl: "https://www.google.com/maps?cid=7089011100133222035",
+    googleMapsUrl: "https://maps.app.goo.gl/UKmRnsYYsmWRfMwK7",
     googleMapsEmbedUrl:
       "https://maps.google.com/maps?cid=7089011100133222035&output=embed",
     imageUrl: "/images/clinics/cosmos-regency-exterior.jpg",
