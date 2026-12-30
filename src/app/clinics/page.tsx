@@ -82,22 +82,23 @@ export default function ClinicsPage() {
             bordered={index % 2 === 0}
             ariaLabelledBy={`clinic-heading-${clinic.id}`}
           >
-            <Container className="space-y-10">
-              <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-                <Reveal className="space-y-6 lg:col-span-6">
-                  <div className="space-y-3">
-                    <Badge tone={clinic.isPrimary ? "terracotta" : "sage"}>
-                      {clinic.label}
-                    </Badge>
-                    <h2
-                      id={`clinic-heading-${clinic.id}`}
-                      className="font-serif text-3xl leading-tight text-foreground sm:text-4xl"
-                    >
-                      {clinic.name}
-                    </h2>
-                  </div>
+            <Container className="space-y-8">
+              <div className="grid gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-10">
+                <Reveal className="flex flex-col justify-between gap-6 lg:col-span-6">
+                  <div className="space-y-6">
+                    <div className="space-y-3">
+                      <Badge tone={clinic.isPrimary ? "terracotta" : "sage"}>
+                        {clinic.label}
+                      </Badge>
+                      <h2
+                        id={`clinic-heading-${clinic.id}`}
+                        className="font-serif text-3xl leading-tight text-foreground sm:text-4xl"
+                      >
+                        {clinic.name}
+                      </h2>
+                    </div>
 
-                  <div className="space-y-5 rounded-2xl border border-border bg-surface p-6 text-sm">
+                    <div className="space-y-5 rounded-2xl border border-border bg-surface p-6 text-sm">
                     <div className="flex items-start gap-3">
                       <MapPin
                         className="mt-0.5 h-5 w-5 shrink-0 text-primary"
@@ -170,6 +171,7 @@ export default function ClinicsPage() {
                         </div>
                       </div>
                     ) : null}
+                    </div>
                   </div>
 
                   <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -214,50 +216,51 @@ export default function ClinicsPage() {
                   </div>
                 </Reveal>
 
-                <Reveal delay={0.08} className="space-y-6 lg:col-span-6">
-                  {clinic.gallery && clinic.gallery.length > 0 ? (
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      {clinic.gallery.map((photo) => (
-                        <ImageSlot
-                          key={photo.src}
-                          src={photo.src}
-                          aspectRatio="square"
-                          objectPositionClass={
-                            photo.objectPositionClass || "object-center"
-                          }
-                          alt={photo.alt}
-                          placeholderTitle={photo.title}
-                          placeholderHint={clinic.name}
-                        />
-                      ))}
-                    </div>
-                  ) : (
-                    <ImageSlot
-                      src={clinic.imageUrl}
-                      aspectRatio="landscape"
-                      imageClassName="scale-[1.08] origin-center group-hover:scale-[1.12]"
-                      alt={
-                        clinic.imageAlt ||
-                        `Placeholder for authentic photograph of ${clinic.name}`
-                      }
-                      placeholderTitle={`${clinic.address.building} Clinic Photo`}
-                      placeholderHint={`Replace with verified photograph of ${clinic.address.building}, ${clinic.address.unit} (public/images/clinics/).`}
-                    />
-                  )}
-
+                <Reveal delay={0.08} className="flex lg:col-span-6">
                   {clinic.googleMapsEmbedUrl ? (
-                    <div className="overflow-hidden rounded-2xl border border-border bg-surface">
+                    <div className="min-h-[340px] w-full overflow-hidden rounded-2xl border border-border bg-surface lg:min-h-full">
                       <iframe
                         title={`Map for ${clinic.name}`}
                         src={clinic.googleMapsEmbedUrl}
                         loading="lazy"
                         referrerPolicy="no-referrer-when-downgrade"
-                        className="h-64 w-full border-0"
+                        className="h-full min-h-[340px] w-full border-0"
                       />
                     </div>
-                  ) : null}
+                  ) : (
+                    <ImageSlot
+                      src={clinic.imageUrl}
+                      aspectRatio="landscape"
+                      className="w-full lg:aspect-auto lg:h-full"
+                      alt={
+                        clinic.imageAlt ||
+                        `Photograph of ${clinic.name}`
+                      }
+                      placeholderTitle={`${clinic.address.building} Clinic Photo`}
+                      placeholderHint={clinic.name}
+                    />
+                  )}
                 </Reveal>
               </div>
+
+              {clinic.gallery && clinic.gallery.length > 0 ? (
+                <div className="grid grid-cols-2 gap-4 border-t border-border/70 pt-8 md:grid-cols-4">
+                  {clinic.gallery.map((photo, pIdx) => (
+                    <Reveal key={photo.src} delay={pIdx * 0.04}>
+                      <ImageSlot
+                        src={photo.src}
+                        aspectRatio="square"
+                        objectPositionClass={
+                          photo.objectPositionClass || "object-center"
+                        }
+                        alt={photo.alt}
+                        placeholderTitle={photo.title}
+                        placeholderHint={clinic.name}
+                      />
+                    </Reveal>
+                  ))}
+                </div>
+              ) : null}
             </Container>
           </Section>
         );

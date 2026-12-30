@@ -44,6 +44,32 @@ export const CLINIC_LOCATIONS: readonly ClinicLocation[] = [
     imageUrl: "/images/clinics/rosa-manhattan-waiting-lounge.jpg",
     imageAlt:
       "Waiting lounge inside Dr. Sawaria's Child & Newborn Clinic at Rosa Manhattan, Thane West",
+    gallery: [
+      {
+        src: "/images/clinics/rosa-manhattan-waiting-lounge.jpg",
+        title: "Waiting Lounge",
+        alt: "Waiting lounge with cushioned bench and child-friendly mural at Rosa Manhattan clinic",
+        objectPositionClass: "object-center",
+      },
+      {
+        src: "/images/clinics/rosa-manhattan-reception.jpg",
+        title: "Reception & Credentials",
+        alt: "Reception desk and framed medical degree certificates at Rosa Manhattan clinic",
+        objectPositionClass: "object-[48%_48%]",
+      },
+      {
+        src: "/images/clinics/rosa-manhattan-exam-room.jpg",
+        title: "Pediatric Examination Area",
+        alt: "Pediatric examination room with cushioned examination bed and panda wall art",
+        objectPositionClass: "object-[45%_55%]",
+      },
+      {
+        src: "/images/clinics/rosa-manhattan-consultation-room.jpg",
+        title: "Consultation Room",
+        alt: "Dr. Sawaria's consultation desk and child height chart inside Rosa Manhattan clinic",
+        objectPositionClass: "object-[52%_52%]",
+      },
+    ],
     pendingVerification: [
       "Confirm Sunday consultation status for Rosa Manhattan.",
       "Confirm verified Google Maps Place / Share URL.",
