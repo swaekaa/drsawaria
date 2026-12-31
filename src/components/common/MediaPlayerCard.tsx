@@ -90,11 +90,17 @@ export function MediaPlayerCard({ item }: MediaPlayerCardProps) {
 
         <div
           className={`flex flex-1 flex-col justify-between gap-4 ${
-            isPodcast ? "p-6 sm:p-7" : "p-4 sm:p-5"
+            isPodcast ? "px-6 pt-6 pb-5 sm:px-7 sm:pt-7 sm:pb-5" : "p-5"
           }`}
         >
           <div className="space-y-2.5">
-            <div className="flex flex-wrap items-center gap-2">
+            <div
+              className={
+                isPodcast
+                  ? "flex flex-wrap items-center gap-2"
+                  : "flex flex-col items-start gap-1.5"
+              }
+            >
               <Badge tone={isPodcast ? "terracotta" : "sage"}>{item.series}</Badge>
               <span className="text-[13px] font-medium text-muted">
                 {item.topic}
@@ -103,7 +109,7 @@ export function MediaPlayerCard({ item }: MediaPlayerCardProps) {
 
             <h3
               className={`font-serif leading-snug text-foreground ${
-                isPodcast ? "text-2xl sm:text-[26px]" : "text-lg"
+                isPodcast ? "text-2xl sm:text-[26px]" : "min-h-[3.125rem] text-lg"
               }`}
             >
               {item.title}
