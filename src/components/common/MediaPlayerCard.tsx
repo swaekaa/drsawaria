@@ -71,18 +71,18 @@ export function MediaPlayerCard({ item }: MediaPlayerCardProps) {
               aria-hidden="true"
               className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent transition-opacity duration-300 group-hover:opacity-90"
             />
-            <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#234B43]/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-white backdrop-blur-sm">
+            <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1 rounded-full border border-white/25 bg-[#234B43]/90 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.07em] text-white backdrop-blur-sm sm:top-3 sm:left-3 sm:gap-1.5 sm:px-3 sm:py-1 sm:text-[11px] sm:tracking-[0.08em]">
               {isPodcast ? (
-                <Headphones className="h-3 w-3 text-secondary" aria-hidden="true" />
+                <Headphones className="h-2.5 w-2.5 text-secondary sm:h-3 sm:w-3" aria-hidden="true" />
               ) : (
-                <Video className="h-3 w-3 text-secondary" aria-hidden="true" />
+                <Video className="h-2.5 w-2.5 text-secondary sm:h-3 sm:w-3" aria-hidden="true" />
               )}
               <span>{item.formatLabel}</span>
             </span>
 
             <span className="absolute inset-0 flex items-center justify-center">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/50 bg-white/95 text-primary shadow-md transition-transform duration-300 group-hover:scale-110">
-                <Play className="ml-0.5 h-6 w-6 fill-current" aria-hidden="true" />
+              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/50 bg-white/95 text-primary shadow-md transition-transform duration-300 group-hover:scale-110 sm:h-12 sm:w-12">
+                <Play className="ml-0.5 h-4 w-4 fill-current sm:h-5 sm:w-5" aria-hidden="true" />
               </span>
             </span>
           </button>
@@ -151,22 +151,27 @@ export function MediaPlayerCard({ item }: MediaPlayerCardProps) {
           aria-modal="true"
           aria-labelledby={modalTitleId}
           onClick={() => setIsOpen(false)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#121C19]/85 p-4 backdrop-blur-sm sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#121C19]/85 p-2 backdrop-blur-sm sm:p-5"
         >
           <div
             onClick={(event) => event.stopPropagation()}
-            className={`w-full overflow-hidden rounded-2xl border border-white/15 bg-[#121C19] shadow-2xl ${
+            style={{
+              width: isPodcast
+                ? "min(96vw, 56rem, calc((100dvh - 4rem) * 16 / 9))"
+                : "min(94vw, 390px, calc((100dvh - 4rem) * 9 / 16.8))",
+            }}
+            className={`overflow-hidden rounded-xl border border-white/15 bg-[#121C19] shadow-2xl sm:rounded-2xl ${
               isPodcast ? "max-w-4xl" : "max-w-[390px]"
             }`}
           >
-            <div className="flex items-center justify-between gap-4 border-b border-white/10 bg-[#1B2A26] px-4 py-3 sm:px-5">
+            <div className="flex items-center justify-between gap-2.5 border-b border-white/10 bg-[#1B2A26] px-3 py-1.5 sm:px-4 sm:py-2.5">
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-secondary">
+                <p className="hidden text-[10px] font-semibold uppercase tracking-[0.12em] text-secondary sm:block">
                   {item.formatLabel}
                 </p>
                 <h4
                   id={modalTitleId}
-                  className="truncate font-serif text-base text-white sm:text-lg"
+                  className="truncate font-serif text-[13px] leading-tight text-white sm:text-base"
                 >
                   {item.title}
                 </h4>
@@ -175,15 +180,15 @@ export function MediaPlayerCard({ item }: MediaPlayerCardProps) {
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label={`Close ${item.title} player`}
-                className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:h-8 sm:w-8"
               >
-                <X className="h-4 w-4" aria-hidden="true" />
+                <X className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
               </button>
             </div>
 
             <div
               className={`w-full bg-black ${
-                isPodcast ? "aspect-video" : "aspect-[9/17.5] max-h-[78vh]"
+                isPodcast ? "aspect-video" : "aspect-[9/16.8]"
               }`}
             >
               <iframe
