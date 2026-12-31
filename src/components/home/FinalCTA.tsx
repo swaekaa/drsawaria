@@ -47,23 +47,27 @@ export function FinalCTA() {
             </Button>
           </div>
 
-          <p className="text-sm text-muted">
-            Prefer to speak directly? Call{" "}
-            <a
-              href={formatTelHref(SITE_CONFIG.contact.primaryPhone)}
-              className="inline-flex items-center gap-1.5 font-medium text-primary underline decoration-accent underline-offset-4 hover:text-accent-deep"
-            >
-              <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{SITE_CONFIG.contact.primaryPhone}</span>
-            </a>{" "}
-            or{" "}
-            <a
-              href={formatTelHref(SITE_CONFIG.contact.secondaryPhone)}
-              className="font-medium text-primary underline decoration-accent underline-offset-4 hover:text-accent-deep"
-            >
-              {SITE_CONFIG.contact.secondaryPhone}
-            </a>
-          </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 text-sm leading-relaxed text-muted">
+            <span className="inline-flex items-center gap-1.5">
+              <Phone className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
+              <span>Prefer to speak directly? Call</span>
+            </span>
+            <span className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+              <a
+                href={formatTelHref(SITE_CONFIG.contact.primaryPhone)}
+                className="font-medium text-primary underline decoration-accent underline-offset-4 transition-colors hover:text-accent-deep"
+              >
+                {SITE_CONFIG.contact.primaryPhone}
+              </a>
+              <span>or</span>
+              <a
+                href={formatTelHref(SITE_CONFIG.contact.secondaryPhone)}
+                className="font-medium text-primary underline decoration-accent underline-offset-4 transition-colors hover:text-accent-deep"
+              >
+                {SITE_CONFIG.contact.secondaryPhone}
+              </a>
+            </span>
+          </div>
         </Reveal>
       </Container>
     </Section>
