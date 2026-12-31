@@ -340,7 +340,7 @@ export default function AboutPage() {
               headingId="hospitals-heading"
               eyebrow="Hospital Affiliations"
               title="Honorary &amp; Visiting Consultant at leading Thane hospitals."
-              description="Alongside his private clinics in Thane West, Dr. Sawaria serves as Hon. Paediatrician at Dr. L.H. Hiranandani Hospital and Visiting Consultant Paediatrician at KIMS Hospitals, Currae Hospital, and Tieten Medicity."
+              description="Alongside his private clinics in Thane West, Dr. Sawaria serves as Hon. Paediatrician at Dr. L.H. Hiranandani Hospital and Visiting Consultant Paediatrician at KIMS Hospitals, Currae Hospital, and Tieten Medicity. For emergency and night care, families can also contact these affiliated hospitals directly."
             />
 
             {honoraryHospital ? (
@@ -429,6 +429,23 @@ export default function AboutPage() {
                               aria-hidden="true"
                             />
                             <span>{hospital.schedule}</span>
+                          </p>
+                        ) : null}
+                        {hospital.emergencyPhone ? (
+                          <p className="flex items-start gap-2 text-sm text-muted">
+                            <Phone
+                              className="mt-0.5 h-4 w-4 shrink-0 text-accent-deep"
+                              aria-hidden="true"
+                            />
+                            <span>
+                              Emergency &amp; night contact:{" "}
+                              <a
+                                href={formatTelHref(hospital.emergencyPhone)}
+                                className="font-semibold text-primary hover:underline underline-offset-4"
+                              >
+                                {hospital.emergencyPhone}
+                              </a>
+                            </span>
                           </p>
                         ) : null}
                       </div>

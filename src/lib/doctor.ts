@@ -56,6 +56,7 @@ export const DOCTOR_PROFILE: DoctorProfile = {
       location: "Thane West",
       status: "current",
       schedule: "Tuesday & Friday, 4:00 PM to 6:00 PM",
+      emergencyPhone: "022-44123500",
       address:
         "Queens Street, Hiranandani Estate, Opp. Brentford Building, Patlipada, Ghodbunder Road, Thane West, Maharashtra 400607",
       imageUrl: "/images/hospitals/kims-hospital-thane.jpg",
@@ -67,6 +68,7 @@ export const DOCTOR_PROFILE: DoctorProfile = {
       organization: "Currae Hospital",
       location: "Thane West",
       status: "current",
+      emergencyPhone: "+91 9699304142",
       address:
         "Rosa Vista, Ghodbunder Road, Opp. Suraj Water Park, Kavesar, Thane West, Maharashtra 400615",
       imageUrl: "/images/hospitals/currae-hospital-thane.jpg",
@@ -78,6 +80,7 @@ export const DOCTOR_PROFILE: DoctorProfile = {
       organization: "Tieten Medicity (Tieten Hospital)",
       location: "Thane West",
       status: "current",
+      emergencyPhone: "+91 9324900188",
       address:
         "Tieten Medicity, Ghodbunder Road, Kasarvadavali, Thane West, Thane, Maharashtra 400615",
       imageUrl: "/images/hospitals/tieten-hospital-thane.jpg",

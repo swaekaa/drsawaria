@@ -10,6 +10,7 @@ import { Section } from "@/components/common/Section";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { CLINIC_LOCATIONS } from "@/lib/clinics";
 import { formatTelHref, formatWhatsAppHref, SITE_CONFIG } from "@/lib/config";
+import { DOCTOR_PROFILE } from "@/lib/doctor";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -121,13 +122,34 @@ export default function ContactPage() {
 
               <div className="rounded-2xl border border-border bg-background p-6 space-y-3 text-sm">
                 <h3 className="font-serif text-xl text-foreground">
-                  Important Notice for Parents
+                  Emergency &amp; Night Care
                 </h3>
                 <p className="text-[13px] leading-relaxed text-muted">
                   Website inquiries and WhatsApp messages are for scheduling and
-                  general clinic coordination. In case of an acute medical
-                  emergency, please seek immediate in-person emergency care.
+                  general clinic coordination. For urgent pediatric concerns or
+                  night emergencies, please contact our affiliated Thane
+                  hospitals directly:
                 </p>
+                <ul className="space-y-2 border-t border-border/70 pt-3 text-[13px]">
+                  {DOCTOR_PROFILE.affiliations
+                    .filter((aff) => aff.status === "current" && aff.emergencyPhone)
+                    .map((aff) => (
+                      <li
+                        key={aff.organization}
+                        className="flex flex-wrap items-center justify-between gap-2"
+                      >
+                        <span className="font-medium text-foreground">
+                          {aff.organization}
+                        </span>
+                        <a
+                          href={formatTelHref(aff.emergencyPhone!)}
+                          className="font-semibold text-primary hover:underline underline-offset-4"
+                        >
+                          {aff.emergencyPhone}
+                        </a>
+                      </li>
+                    ))}
+                </ul>
               </div>
             </aside>
           </div>
