@@ -121,7 +121,8 @@ export function Specialities() {
                 </h3>
                 <p className="text-sm leading-relaxed text-white/80">
                   Reach out to our Thane West clinics for guidance on routine
-                  vaccinations, newborn checks, or acute pediatric visits.
+                  vaccinations, newborn checks, or acute pediatric visits. Online
+                  consultations by appointment are also available.
                 </p>
               </div>
               <div className="mt-6 pt-2">

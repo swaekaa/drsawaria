@@ -46,5 +46,6 @@ export type AppointmentInquiryValues = z.infer<typeof appointmentInquirySchema>;
 export const PREFERRED_TIME_SLOTS = [
   "Morning Session (9:00 AM to 1:00 PM)",
   "Evening Session (4:00 PM to 8:30 PM)",
+  "Online Consultation (By Appointment)",
   "Weekend / Flexible",
 ] as const;

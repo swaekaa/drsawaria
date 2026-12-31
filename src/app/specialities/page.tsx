@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, Info } from "lucide-react";
+import { ArrowRight, CheckCircle2, Info, Video } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
@@ -145,6 +145,38 @@ export default function SpecialitiesPage() {
               );
             })}
           </div>
+
+          <Reveal>
+            <div className="flex flex-col gap-5 rounded-2xl border border-primary/20 bg-surface-sage/50 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+              <div className="flex items-start gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-surface text-primary">
+                  <Video className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div className="space-y-1.5">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+                    Clinic Facilities &amp; Consultation Options
+                  </p>
+                  <h2 className="font-serif text-2xl text-foreground">
+                    Online consultations available by appointment.
+                  </h2>
+                  <p className="max-w-2xl text-sm leading-relaxed text-muted">
+                    Alongside in-clinic pediatric checkups and vaccinations at
+                    Rosa Manhattan and Cosmos Regency, online consultations by
+                    appointment are available for follow-ups and general
+                    pediatric guidance.
+                  </p>
+                </div>
+              </div>
+              <Button
+                href="/contact#appointment-inquiry"
+                size="sm"
+                className="w-full shrink-0 sm:w-auto"
+                rightIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+              >
+                Request Online Slot
+              </Button>
+            </div>
+          </Reveal>
 
           <div className="flex items-start gap-3 rounded-2xl border border-border bg-background p-5 text-[13px] leading-relaxed text-muted sm:text-sm">
             <Info

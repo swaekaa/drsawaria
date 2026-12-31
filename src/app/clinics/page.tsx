@@ -51,7 +51,7 @@ export default function ClinicsPage() {
             size="hero"
             eyebrow="Two Thane West Locations"
             title="Independent clinics near Hiranandani Estate and Waghbil."
-            description="Both clinics are run independently with their own consultation schedules. Choose the location and timing that works best for your family."
+            description="Both clinics are run independently with their own consultation schedules. Choose the location and timing that works best for your family, or request an online consultation by appointment."
           />
 
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">

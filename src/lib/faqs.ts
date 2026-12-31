@@ -8,7 +8,7 @@ export const FAQS: readonly FaqItem[] = [
   {
     id: "book-appointment",
     question: "How can I request an appointment with Dr. Namish Sawaria?",
-    answer: `You can submit an appointment inquiry through our Contact page, send a message via WhatsApp on ${SITE_CONFIG.contact.primaryPhone}, or call your preferred clinic directly (${rosaClinic.phone} for Rosa Manhattan or ${cosmosClinic.phone} for Cosmos Regency). Submitting the online form initiates an inquiry and is confirmed once the clinic team responds.`,
+    answer: `You can submit an appointment inquiry for an in-clinic visit or an online consultation (by appointment) through our Contact page, send a message via WhatsApp on ${SITE_CONFIG.contact.primaryPhone}, or call your preferred clinic directly (${rosaClinic.phone} for Rosa Manhattan or ${cosmosClinic.phone} for Cosmos Regency). Submitting the online form initiates an inquiry and is confirmed once the clinic team responds.`,
     category: "appointments",
   },
   {
