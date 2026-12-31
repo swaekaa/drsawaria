@@ -20,7 +20,7 @@ import type { ClinicId } from "@/lib/types";
 import {
   appointmentInquirySchema,
   type AppointmentInquiryValues,
-  PREFERRED_TIME_SLOTS,
+  CLINIC_SESSION_SLOTS,
 } from "@/lib/validation";
 
 function isClinicId(value: string | null): value is ClinicId {
@@ -83,7 +83,7 @@ export function AppointmentForm() {
       childAge: "",
       preferredClinic: initialClinic,
       preferredDate: "",
-      preferredTime: PREFERRED_TIME_SLOTS[0],
+      preferredTime: CLINIC_SESSION_SLOTS[initialClinic][0],
       message: "",
     },
   });
@@ -91,6 +91,7 @@ export function AppointmentForm() {
   useEffect(() => {
     if (isClinicId(clinicParam)) {
       setValue("preferredClinic", clinicParam);
+      setValue("preferredTime", CLINIC_SESSION_SLOTS[clinicParam][0]);
     }
   }, [clinicParam, setValue]);
 
@@ -100,6 +101,7 @@ export function AppointmentForm() {
       name: "preferredClinic",
     }) ?? initialClinic;
   const selectedClinic = getClinicById(selectedClinicId);
+  const availableSessionSlots = CLINIC_SESSION_SLOTS[selectedClinicId];
 
   const onSubmit = async (data: AppointmentInquiryValues) => {
     setServerError(null);
@@ -300,7 +302,18 @@ export function AppointmentForm() {
                   <input
                     type="radio"
                     value={clinic.id}
-                    {...register("preferredClinic")}
+                    {...register("preferredClinic", {
+                      onChange: (event) => {
+                        const nextClinic = event.target.value;
+                        if (isClinicId(nextClinic)) {
+                          setValue(
+                            "preferredTime",
+                            CLINIC_SESSION_SLOTS[nextClinic][0],
+                            { shouldValidate: true }
+                          );
+                        }
+                      },
+                    })}
                     className="h-4 w-4 accent-[#234B43]"
                   />
                 </div>
@@ -469,16 +482,16 @@ export function AppointmentForm() {
               aria-describedby="preferredTime-hint"
               aria-invalid={Boolean(errors.preferredTime)}
               {...register("preferredTime")}
-              className={FIELD_CLASSES}
+              className={`${FIELD_CLASSES} pr-9`}
             >
-              {PREFERRED_TIME_SLOTS.map((slot) => (
+              {availableSessionSlots.map((slot) => (
                 <option key={slot} value={slot}>
                   {slot}
                 </option>
               ))}
             </select>
             <p id="preferredTime-hint" className="text-[13px] text-[#5A6760]">
-              Select morning, evening, or weekend session.
+              Sessions shown match {selectedClinic.address.building}&apos;s timings.
             </p>
             {errors.preferredTime ? (
               <p className="text-[13px] text-red-700" role="alert">

@@ -43,9 +43,19 @@ export const appointmentInquirySchema = z.object({
 
 export type AppointmentInquiryValues = z.infer<typeof appointmentInquirySchema>;
 
-export const PREFERRED_TIME_SLOTS = [
-  "Morning Session (9:00 AM to 1:00 PM)",
-  "Evening Session (4:00 PM to 8:30 PM)",
-  "Online Consultation (By Appointment)",
-  "Weekend / Flexible",
-] as const;
+export const CLINIC_SESSION_SLOTS = {
+  "rosa-manhattan": [
+    "10:00 AM to 1:00 PM (Mon to Sat)",
+    "4:30 PM to 8:00 PM (Mon to Sat)",
+    "Online Consultation (By Appointment)",
+    "Sunday (Call for Availability)",
+  ],
+  "cosmos-regency": [
+    "1:00 PM to 2:00 PM (Mon to Fri)",
+    "8:00 PM to 9:00 PM (Mon to Fri)",
+    "11:00 AM to 1:00 PM (Sun, Asst. Dr.)",
+    "Online Consultation (By Appointment)",
+  ],
+} as const;
+
+export const PREFERRED_TIME_SLOTS = CLINIC_SESSION_SLOTS["rosa-manhattan"];
