@@ -23,6 +23,7 @@ import { Section } from "@/components/common/Section";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { DisplayHeading, Eyebrow, LeadText } from "@/components/common/Typography";
 import { FinalCTA } from "@/components/home/FinalCTA";
+import { ParentMediaSection } from "@/components/home/ParentMediaSection";
 import { getBlurDataUrl } from "@/lib/blur-placeholders";
 import { formatTelHref } from "@/lib/config";
 import { DOCTOR_PROFILE } from "@/lib/doctor";
@@ -730,6 +731,8 @@ export default function AboutPage() {
           </div>
         </Container>
       </Section>
+
+      <ParentMediaSection tone="ivory" headingId="about-parent-media-heading" />
 
       <FinalCTA />
     </>
