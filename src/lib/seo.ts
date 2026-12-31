@@ -129,6 +129,12 @@ export function buildMedicalClinicSchema(clinic: ClinicLocation) {
             opens: "20:00",
             closes: "21:00",
           },
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: "Sunday",
+            opens: "11:00",
+            closes: "13:00",
+          },
         ];
 
   return {

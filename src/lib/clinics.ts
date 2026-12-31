@@ -101,8 +101,13 @@ export const CLINIC_LOCATIONS: readonly ClinicLocation[] = [
         days: "Monday to Friday",
         sessions: ["1:00 PM to 2:00 PM", "8:00 PM to 9:00 PM"],
       },
+      {
+        days: "Sunday (Assistant Doctor)",
+        sessions: ["11:00 AM to 1:00 PM"],
+      },
     ],
-    sundayNote: "Please call +91 9321075099 ahead for weekend timings.",
+    sundayNote:
+      "Sunday 11:00 AM to 1:00 PM sessions are conducted by an Assistant Doctor. Please call +91 9321075099 ahead for Saturday timings.",
     mapQuery:
       "Dr Sawarias child n newborn clinic, shop 16, Cosmos Regency, Ghodbunder Rd, Kavesar, Thane West, Thane, Maharashtra 400607",
     googleMapsUrl: "https://maps.app.goo.gl/UKmRnsYYsmWRfMwK7",

@@ -21,7 +21,7 @@ export const FAQS: readonly FaqItem[] = [
     id: "clinic-timings",
     question: "What are the consultation timings at each clinic?",
     answer:
-      "At the Rosa Manhattan clinic (near Hiranandani Estate), consultations are held Monday to Saturday from 10:00 AM to 1:00 PM and 4:30 PM to 8:00 PM. At the Cosmos Regency clinic (Waghbil), consultations are held Monday to Friday from 1:00 PM to 2:00 PM and 8:00 PM to 9:00 PM. Please call the respective clinic ahead for Sunday or weekend availability.",
+      "At the Rosa Manhattan clinic (near Hiranandani Estate), Dr. Sawaria consults Monday to Saturday from 10:00 AM to 1:00 PM and 4:30 PM to 8:00 PM. At the Cosmos Regency clinic (Waghbil), consultations are held Monday to Friday from 1:00 PM to 2:00 PM and 8:00 PM to 9:00 PM, with Sunday consultations from 11:00 AM to 1:00 PM led by our Assistant Doctor. Please call ahead for additional weekend availability.",
     category: "timings",
   },
   {
