@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2, ExternalLink, Headphones, Play, Video, X } from "lucide-react";
+import { CheckCircle2, Headphones, Play, Video, X } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import { Badge } from "@/components/common/Badge";
@@ -141,16 +141,6 @@ export function MediaPlayerCard({ item }: MediaPlayerCardProps) {
                   : "Watch Clip"}
             </span>
           </button>
-
-          <a
-            href={item.driveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[13px] font-medium text-muted hover:text-primary hover:underline underline-offset-4"
-          >
-            <span>Open in Drive</span>
-            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
         </div>
       </div>
     </article>
