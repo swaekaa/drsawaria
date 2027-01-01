@@ -28,11 +28,31 @@ export function MediaPlayerCard({ item }: MediaPlayerCardProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isNativeFullscreen, setIsNativeFullscreen] = useState(false);
   const [isExpandedFallback, setIsExpandedFallback] = useState(false);
+  const [frameWidth, setFrameWidth] = useState(0);
   const playerContainerRef = useRef<HTMLDivElement>(null);
+  const frameBoxRef = useRef<HTMLDivElement>(null);
 
   const isPodcast = item.format === "podcast";
   const isFullscreen = isNativeFullscreen || isExpandedFallback;
   const blurDataURL = getBlurDataUrl(item.thumbnailUrl);
+  const minDriveWidth = isPodcast ? 540 : 440;
+  const aspectRatio = isPodcast ? 16 / 9 : 9 / 17.2;
+
+  useEffect(() => {
+    if (!isPlaying) return;
+    const node = frameBoxRef.current;
+    if (!node) return;
+
+    const observer = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      if (entry) {
+        setFrameWidth(entry.contentRect.width);
+      }
+    });
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [isPlaying, isFullscreen]);
 
   useEffect(() => {
     const syncFullscreen = () => {
@@ -121,6 +141,14 @@ export function MediaPlayerCard({ item }: MediaPlayerCardProps) {
     setIsExpandedFallback(true);
   };
 
+  const handlePlay = () => {
+    const currentWidth = playerContainerRef.current?.clientWidth ?? 0;
+    if (currentWidth > 0) {
+      setFrameWidth(currentWidth);
+    }
+    setIsPlaying(true);
+  };
+
   const handleStop = () => {
     const el = playerContainerRef.current;
     const doc = document as Document & {
@@ -158,7 +186,7 @@ export function MediaPlayerCard({ item }: MediaPlayerCardProps) {
       >
         {isPlaying ? (
           <>
-            <div className="absolute top-1.5 right-1.5 z-20 flex items-center gap-0.5 rounded-full border border-white/20 bg-black/70 p-0.5 text-white shadow-sm backdrop-blur-sm">
+            <div className="absolute top-2 right-2 z-20 flex items-center gap-0.5 rounded-full border border-white/25 bg-[#121C19] p-0.5 text-white shadow-sm sm:top-1.5 sm:right-1.5">
               <button
                 type="button"
                 onClick={handleToggleFullscreen}
@@ -168,12 +196,12 @@ export function MediaPlayerCard({ item }: MediaPlayerCardProps) {
                     : `Full screen ${item.title}`
                 }
                 title={isFullscreen ? "Exit full screen" : "Full screen"}
-                className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:h-6 sm:w-6"
               >
                 {isFullscreen ? (
-                  <Minimize2 className="h-3 w-3" aria-hidden="true" />
+                  <Minimize2 className="h-3.5 w-3.5 sm:h-3 sm:w-3" aria-hidden="true" />
                 ) : (
-                  <Maximize2 className="h-3 w-3" aria-hidden="true" />
+                  <Maximize2 className="h-3.5 w-3.5 sm:h-3 sm:w-3" aria-hidden="true" />
                 )}
               </button>
               <button
@@ -181,13 +209,14 @@ export function MediaPlayerCard({ item }: MediaPlayerCardProps) {
                 onClick={handleStop}
                 aria-label={`Close ${item.title} player`}
                 title="Close video"
-                className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:h-6 sm:w-6"
               >
-                <X className="h-3 w-3" aria-hidden="true" />
+                <X className="h-3.5 w-3.5 sm:h-3 sm:w-3" aria-hidden="true" />
               </button>
             </div>
 
             <div
+              ref={frameBoxRef}
               style={
                 isFullscreen
                   ? {
@@ -197,21 +226,49 @@ export function MediaPlayerCard({ item }: MediaPlayerCardProps) {
                     }
                   : undefined
               }
-              className={isFullscreen ? mediaAspectClass : "h-full w-full"}
+              className={
+                isFullscreen
+                  ? `relative overflow-hidden bg-black ${mediaAspectClass}`
+                  : "relative h-full w-full overflow-hidden bg-black"
+              }
             >
-              <iframe
-                src={item.embedUrl}
-                title={item.title}
-                allow="autoplay; fullscreen"
-                allowFullScreen
-                className="h-full w-full border-0 bg-black"
-              />
+              {(() => {
+                const effectiveWidth =
+                  frameWidth || (isPodcast ? 480 : 250);
+                const needsScale = effectiveWidth < minDriveWidth;
+                const scale = needsScale ? effectiveWidth / minDriveWidth : 1;
+                const virtualHeight = Math.round(minDriveWidth / aspectRatio);
+
+                return (
+                  <iframe
+                    src={item.embedUrl}
+                    title={item.title}
+                    allow="autoplay; fullscreen"
+                    allowFullScreen
+                    style={
+                      needsScale
+                        ? {
+                            width: `${minDriveWidth}px`,
+                            height: `${virtualHeight}px`,
+                            transform: `scale(${scale})`,
+                            transformOrigin: "top left",
+                          }
+                        : undefined
+                    }
+                    className={
+                      needsScale
+                        ? "block border-0 bg-black"
+                        : "block h-full w-full border-0 bg-black"
+                    }
+                  />
+                );
+              })()}
             </div>
           </>
         ) : (
           <button
             type="button"
-            onClick={() => setIsPlaying(true)}
+            onClick={handlePlay}
             aria-label={`Play ${item.title}`}
             className="group relative block h-full w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset"
           >
@@ -307,7 +364,7 @@ export function MediaPlayerCard({ item }: MediaPlayerCardProps) {
           ) : (
             <button
               type="button"
-              onClick={() => setIsPlaying(true)}
+              onClick={handlePlay}
               className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-primary hover:underline underline-offset-4"
             >
               <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
