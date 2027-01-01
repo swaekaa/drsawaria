@@ -18,14 +18,22 @@ import type { MediaFeatureItem } from "@/lib/media";
 
 interface MediaPlayerCardProps {
   item: MediaFeatureItem;
+  isPlaying?: boolean;
+  onPlay?: () => void;
+  onStop?: () => void;
 }
 
 /**
  * Interactive video card that plays media inline inside its section frame with
  * compact top-right fullscreen and close controls.
  */
-export function MediaPlayerCard({ item }: MediaPlayerCardProps) {
-  const [isPlaying, setIsPlaying] = useState(false);
+export function MediaPlayerCard({
+  item,
+  isPlaying: controlledPlaying,
+  onPlay,
+  onStop,
+}: MediaPlayerCardProps) {
+  const [internalPlaying, setInternalPlaying] = useState(false);
   const [isNativeFullscreen, setIsNativeFullscreen] = useState(false);
   const [isExpandedFallback, setIsExpandedFallback] = useState(false);
   const [frameWidth, setFrameWidth] = useState(0);
@@ -33,7 +41,10 @@ export function MediaPlayerCard({ item }: MediaPlayerCardProps) {
   const frameBoxRef = useRef<HTMLDivElement>(null);
 
   const isPodcast = item.format === "podcast";
-  const isFullscreen = isNativeFullscreen || isExpandedFallback;
+  const isPlaying = controlledPlaying ?? internalPlaying;
+  const effectiveExpandedFallback = isPlaying && isExpandedFallback;
+  const isFullscreen =
+    isPlaying && (isNativeFullscreen || effectiveExpandedFallback);
   const blurDataURL = getBlurDataUrl(item.thumbnailUrl);
   const minDriveWidth = isPodcast ? 540 : 440;
   const aspectRatio = isPodcast ? 16 / 9 : 9 / 17.2;
@@ -76,7 +87,7 @@ export function MediaPlayerCard({ item }: MediaPlayerCardProps) {
   }, []);
 
   useEffect(() => {
-    if (!isExpandedFallback) return;
+    if (!effectiveExpandedFallback) return;
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -92,7 +103,7 @@ export function MediaPlayerCard({ item }: MediaPlayerCardProps) {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [isExpandedFallback]);
+  }, [effectiveExpandedFallback]);
 
   const handleToggleFullscreen = async () => {
     const el = playerContainerRef.current;
@@ -113,7 +124,7 @@ export function MediaPlayerCard({ item }: MediaPlayerCardProps) {
       return;
     }
 
-    if (isExpandedFallback) {
+    if (effectiveExpandedFallback) {
       setIsExpandedFallback(false);
       return;
     }
@@ -146,7 +157,12 @@ export function MediaPlayerCard({ item }: MediaPlayerCardProps) {
     if (currentWidth > 0) {
       setFrameWidth(currentWidth);
     }
-    setIsPlaying(true);
+    setIsExpandedFallback(false);
+    if (onPlay) {
+      onPlay();
+    } else {
+      setInternalPlaying(true);
+    }
   };
 
   const handleStop = () => {
@@ -167,7 +183,11 @@ export function MediaPlayerCard({ item }: MediaPlayerCardProps) {
     }
 
     setIsExpandedFallback(false);
-    setIsPlaying(false);
+    if (onStop) {
+      onStop();
+    } else {
+      setInternalPlaying(false);
+    }
   };
 
   const mediaAspectClass = isPodcast ? "aspect-video" : "aspect-[9/17.2]";
@@ -177,7 +197,7 @@ export function MediaPlayerCard({ item }: MediaPlayerCardProps) {
       <div
         ref={playerContainerRef}
         className={
-          isExpandedFallback
+          effectiveExpandedFallback
             ? "fixed inset-0 z-50 flex items-center justify-center bg-black p-2"
             : isNativeFullscreen
               ? "flex h-screen w-screen items-center justify-center bg-black"
