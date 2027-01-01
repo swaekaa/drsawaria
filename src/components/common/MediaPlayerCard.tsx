@@ -25,7 +25,7 @@ interface MediaPlayerCardProps {
 
 /**
  * Interactive video card that plays media inline inside its section frame with
- * compact top-right fullscreen and close controls.
+ * a minimal top-right fullscreen and close micro-bar.
  */
 export function MediaPlayerCard({
   item,
@@ -36,9 +36,7 @@ export function MediaPlayerCard({
   const [internalPlaying, setInternalPlaying] = useState(false);
   const [isNativeFullscreen, setIsNativeFullscreen] = useState(false);
   const [isExpandedFallback, setIsExpandedFallback] = useState(false);
-  const [frameWidth, setFrameWidth] = useState(0);
   const playerContainerRef = useRef<HTMLDivElement>(null);
-  const frameBoxRef = useRef<HTMLDivElement>(null);
 
   const isPodcast = item.format === "podcast";
   const isPlaying = controlledPlaying ?? internalPlaying;
@@ -46,24 +44,6 @@ export function MediaPlayerCard({
   const isFullscreen =
     isPlaying && (isNativeFullscreen || effectiveExpandedFallback);
   const blurDataURL = getBlurDataUrl(item.thumbnailUrl);
-  const minDriveWidth = isPodcast ? 800 : 460;
-  const aspectRatio = isPodcast ? 16 / 9 : 9 / 17.2;
-
-  useEffect(() => {
-    if (!isPlaying) return;
-    const node = frameBoxRef.current;
-    if (!node) return;
-
-    const observer = new ResizeObserver((entries) => {
-      const entry = entries[0];
-      if (entry) {
-        setFrameWidth(entry.contentRect.width);
-      }
-    });
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [isPlaying, isFullscreen]);
 
   useEffect(() => {
     const syncFullscreen = () => {
@@ -153,10 +133,6 @@ export function MediaPlayerCard({
   };
 
   const handlePlay = () => {
-    const currentWidth = playerContainerRef.current?.clientWidth ?? 0;
-    if (currentWidth > 0) {
-      setFrameWidth(currentWidth);
-    }
     setIsExpandedFallback(false);
     if (onPlay) {
       onPlay();
@@ -190,109 +166,77 @@ export function MediaPlayerCard({
     }
   };
 
-  const mediaAspectClass = isPodcast ? "aspect-video" : "aspect-[9/17.2]";
+  const mediaAspectClass = isPodcast ? "aspect-video" : "aspect-[9/17.5]";
 
   return (
-    <article className="flex h-full w-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-all duration-300 hover:border-primary/35">
+    <article className="flex h-full w-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-colors duration-300 hover:border-primary/35">
       <div
         ref={playerContainerRef}
         className={
           effectiveExpandedFallback
-            ? "fixed inset-0 z-50 flex items-center justify-center bg-black p-2"
+            ? "fixed inset-0 z-50 flex flex-col items-center justify-center bg-black p-2"
             : isNativeFullscreen
-              ? "flex h-screen w-screen items-center justify-center bg-black"
+              ? "flex h-screen w-screen flex-col items-center justify-center bg-black"
               : `relative w-full overflow-hidden border-b border-border/80 bg-[#121C19] ${mediaAspectClass}`
         }
       >
         {isPlaying ? (
-          <>
-            <div
-              className={`absolute z-20 flex items-center gap-0.5 rounded-full border border-white/25 bg-[#121C19] p-1 text-white shadow-sm ${
-                isFullscreen ? "top-3 right-3" : "top-[5px] right-[5px]"
-              }`}
-            >
-              <button
-                type="button"
-                onClick={handleToggleFullscreen}
-                aria-label={
-                  isFullscreen
-                    ? `Exit full screen for ${item.title}`
-                    : `Full screen ${item.title}`
-                }
-                title={isFullscreen ? "Exit full screen" : "Full screen"}
-                className={`inline-flex cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
-                  isFullscreen ? "h-8 w-8" : "h-6 w-6"
-                }`}
-              >
-                {isFullscreen ? (
-                  <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                ) : (
-                  <Maximize2 className="h-3 w-3" aria-hidden="true" />
-                )}
-              </button>
-              <button
-                type="button"
-                onClick={handleStop}
-                aria-label={`Close ${item.title} player`}
-                title="Close video"
-                className={`inline-flex cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
-                  isFullscreen ? "h-8 w-8" : "h-6 w-6"
-                }`}
-              >
-                <X className={isFullscreen ? "h-3.5 w-3.5" : "h-3 w-3"} aria-hidden="true" />
-              </button>
+          <div
+            style={
+              isFullscreen
+                ? {
+                    width: isPodcast
+                      ? "min(98vw, 72rem, calc(96dvh * 16 / 9))"
+                      : "min(96vw, 28rem, calc(96dvh * 9 / 17.5))",
+                  }
+                : undefined
+            }
+            className={`flex flex-col overflow-hidden bg-black ${
+              isFullscreen ? `${mediaAspectClass} rounded-xl border border-white/15` : "h-full w-full"
+            }`}
+          >
+            <div className="flex h-7 shrink-0 items-center justify-between gap-2 border-b border-white/10 bg-[#121C19] px-2 text-white">
+              <span className="truncate text-[11px] font-medium text-white/80">
+                {item.formatLabel}
+              </span>
+              <div className="flex shrink-0 items-center gap-0.5">
+                <button
+                  type="button"
+                  onClick={handleToggleFullscreen}
+                  aria-label={
+                    isFullscreen
+                      ? `Exit full screen for ${item.title}`
+                      : `Full screen ${item.title}`
+                  }
+                  title={isFullscreen ? "Exit full screen" : "Full screen"}
+                  className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  {isFullscreen ? (
+                    <Minimize2 className="h-3 w-3" aria-hidden="true" />
+                  ) : (
+                    <Maximize2 className="h-3 w-3" aria-hidden="true" />
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleStop}
+                  aria-label={`Close ${item.title} player`}
+                  title="Close video"
+                  className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  <X className="h-3 w-3" aria-hidden="true" />
+                </button>
+              </div>
             </div>
 
-            <div
-              ref={frameBoxRef}
-              style={
-                isFullscreen
-                  ? {
-                      width: isPodcast
-                        ? "min(98vw, 72rem, calc(96dvh * 16 / 9))"
-                        : "min(96vw, 28rem, calc(96dvh * 9 / 17.2))",
-                    }
-                  : undefined
-              }
-              className={
-                isFullscreen
-                  ? `relative overflow-hidden bg-black ${mediaAspectClass}`
-                  : "relative h-full w-full overflow-hidden bg-black"
-              }
-            >
-              {(() => {
-                const effectiveWidth =
-                  frameWidth || (isPodcast ? 480 : 250);
-                const needsScale = effectiveWidth < minDriveWidth;
-                const scale = needsScale ? effectiveWidth / minDriveWidth : 1;
-                const virtualHeight = Math.round(minDriveWidth / aspectRatio);
-
-                return (
-                  <iframe
-                    src={item.embedUrl}
-                    title={item.title}
-                    allow="autoplay; fullscreen"
-                    allowFullScreen
-                    style={
-                      needsScale
-                        ? {
-                            width: `${minDriveWidth}px`,
-                            height: `${virtualHeight}px`,
-                            transform: `scale(${scale})`,
-                            transformOrigin: "top left",
-                          }
-                        : undefined
-                    }
-                    className={
-                      needsScale
-                        ? "block border-0 bg-black"
-                        : "block h-full w-full border-0 bg-black"
-                    }
-                  />
-                );
-              })()}
-            </div>
-          </>
+            <iframe
+              src={item.embedUrl}
+              title={item.title}
+              allow="autoplay; fullscreen"
+              allowFullScreen
+              className="block w-full flex-1 border-0 bg-black"
+            />
+          </div>
         ) : (
           <button
             type="button"
@@ -308,8 +252,8 @@ export function MediaPlayerCard({
               blurDataURL={blurDataURL}
               sizes={
                 isPodcast
-                  ? "(max-width: 1024px) 100vw, 50vw"
-                  : "(max-width: 640px) 100vw, 24vw"
+                  ? "(max-width: 1024px) 100vw, 40vw"
+                  : "(max-width: 640px) 100vw, 31vw"
               }
               className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
             />
