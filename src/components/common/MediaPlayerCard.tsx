@@ -46,7 +46,7 @@ export function MediaPlayerCard({
   const isFullscreen =
     isPlaying && (isNativeFullscreen || effectiveExpandedFallback);
   const blurDataURL = getBlurDataUrl(item.thumbnailUrl);
-  const minDriveWidth = isPodcast ? 540 : 440;
+  const minDriveWidth = isPodcast ? 800 : 460;
   const aspectRatio = isPodcast ? 16 / 9 : 9 / 17.2;
 
   useEffect(() => {
@@ -206,7 +206,11 @@ export function MediaPlayerCard({
       >
         {isPlaying ? (
           <>
-            <div className="absolute top-2 right-2 z-20 flex items-center gap-0.5 rounded-full border border-white/25 bg-[#121C19] p-0.5 text-white shadow-sm sm:top-1.5 sm:right-1.5">
+            <div
+              className={`absolute z-20 flex items-center gap-0.5 rounded-full border border-white/25 bg-[#121C19] p-1 text-white shadow-sm ${
+                isFullscreen ? "top-3 right-3" : "top-[5px] right-[5px]"
+              }`}
+            >
               <button
                 type="button"
                 onClick={handleToggleFullscreen}
@@ -216,12 +220,14 @@ export function MediaPlayerCard({
                     : `Full screen ${item.title}`
                 }
                 title={isFullscreen ? "Exit full screen" : "Full screen"}
-                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:h-6 sm:w-6"
+                className={`inline-flex cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                  isFullscreen ? "h-8 w-8" : "h-6 w-6"
+                }`}
               >
                 {isFullscreen ? (
-                  <Minimize2 className="h-3.5 w-3.5 sm:h-3 sm:w-3" aria-hidden="true" />
+                  <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
                 ) : (
-                  <Maximize2 className="h-3.5 w-3.5 sm:h-3 sm:w-3" aria-hidden="true" />
+                  <Maximize2 className="h-3 w-3" aria-hidden="true" />
                 )}
               </button>
               <button
@@ -229,9 +235,11 @@ export function MediaPlayerCard({
                 onClick={handleStop}
                 aria-label={`Close ${item.title} player`}
                 title="Close video"
-                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:h-6 sm:w-6"
+                className={`inline-flex cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                  isFullscreen ? "h-8 w-8" : "h-6 w-6"
+                }`}
               >
-                <X className="h-3.5 w-3.5 sm:h-3 sm:w-3" aria-hidden="true" />
+                <X className={isFullscreen ? "h-3.5 w-3.5" : "h-3 w-3"} aria-hidden="true" />
               </button>
             </div>
 
