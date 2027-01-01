@@ -8,6 +8,7 @@ export interface MediaFeatureItem {
   summary: string;
   highlights?: readonly string[];
   driveFileId: string;
+  videoUrl: string;
   embedUrl: string;
   driveUrl: string;
   thumbnailUrl: string;
@@ -34,6 +35,7 @@ export const PODCAST_EPISODE: MediaFeatureItem = {
     "When to monitor at home versus seek urgent evaluation",
   ],
   driveFileId: "1dn2seESKnBAQyoyRgjlfw3jdUZz9D4H5",
+  videoUrl: "/videos/podcast-high-fever-fits.mp4",
   embedUrl:
     "https://drive.google.com/file/d/1dn2seESKnBAQyoyRgjlfw3jdUZz9D4H5/preview",
   driveUrl:
@@ -54,6 +56,7 @@ export const VIDEO_CLIPS: readonly MediaFeatureItem[] = [
     summary:
       "Clear medical reassurance for parents on whether typical febrile seizures cause lasting brain injury and what precautions matter.",
     driveFileId: "13jcEzzwn3j3cs2K2qCJKZXTmd309_KxK",
+    videoUrl: "/videos/reel-febrile-seizures.mp4",
     embedUrl:
       "https://drive.google.com/file/d/13jcEzzwn3j3cs2K2qCJKZXTmd309_KxK/preview",
     driveUrl:
@@ -72,6 +75,7 @@ export const VIDEO_CLIPS: readonly MediaFeatureItem[] = [
     summary:
       "Step-by-step guidance on safe lukewarm sponging for a feverish child and common cooling mistakes parents should avoid.",
     driveFileId: "1MVRvnpEGwFo23TUV7gpK_d2vKoQc_HBj",
+    videoUrl: "/videos/reel-fever-sponging.mp4",
     embedUrl:
       "https://drive.google.com/file/d/1MVRvnpEGwFo23TUV7gpK_d2vKoQc_HBj/preview",
     driveUrl:
