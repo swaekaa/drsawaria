@@ -166,7 +166,10 @@ export function MediaPlayerCard({
     }
   };
 
-  const mediaAspectClass = isPodcast ? "aspect-video" : "aspect-[9/17.5]";
+  const posterAspectClass = isPodcast ? "aspect-video" : "aspect-[9/17.2]";
+  const iframeAspectClass = isPodcast
+    ? "aspect-[16/10] min-h-[236px]"
+    : "aspect-[9/17.2]";
 
   return (
     <article className="flex h-full w-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-colors duration-300 hover:border-primary/35">
@@ -177,7 +180,9 @@ export function MediaPlayerCard({
             ? "fixed inset-0 z-50 flex flex-col items-center justify-center bg-black p-2"
             : isNativeFullscreen
               ? "flex h-screen w-screen flex-col items-center justify-center bg-black"
-              : `relative w-full overflow-hidden border-b border-border/80 bg-[#121C19] ${mediaAspectClass}`
+              : `relative w-full overflow-hidden border-b border-border/80 bg-[#121C19] ${
+                  isPlaying ? "" : posterAspectClass
+                }`
         }
       >
         {isPlaying ? (
@@ -186,13 +191,15 @@ export function MediaPlayerCard({
               isFullscreen
                 ? {
                     width: isPodcast
-                      ? "min(98vw, 72rem, calc(96dvh * 16 / 9))"
-                      : "min(96vw, 28rem, calc(96dvh * 9 / 17.5))",
+                      ? "min(98vw, 72rem, calc(88dvh * 16 / 10))"
+                      : "min(96vw, 28rem, calc(88dvh * 9 / 17.2))",
                   }
                 : undefined
             }
             className={`flex flex-col overflow-hidden bg-black ${
-              isFullscreen ? `${mediaAspectClass} rounded-xl border border-white/15` : "h-full w-full"
+              isFullscreen
+                ? "rounded-xl border border-white/15"
+                : "w-full"
             }`}
           >
             <div className="flex h-7 shrink-0 items-center justify-between gap-2 border-b border-white/10 bg-[#121C19] px-2 text-white">
@@ -229,13 +236,15 @@ export function MediaPlayerCard({
               </div>
             </div>
 
-            <iframe
-              src={item.embedUrl}
-              title={item.title}
-              allow="autoplay; fullscreen"
-              allowFullScreen
-              className="block w-full flex-1 border-0 bg-black"
-            />
+            <div className={`w-full bg-black ${iframeAspectClass}`}>
+              <iframe
+                src={item.embedUrl}
+                title={item.title}
+                allow="autoplay; fullscreen"
+                allowFullScreen
+                className="block h-full w-full border-0 bg-black"
+              />
+            </div>
           </div>
         ) : (
           <button
